@@ -203,6 +203,38 @@ class FoundationTests(unittest.TestCase):
                 with self.subTest(override=override):
                     with self.assertRaises(ValueError):
                         validate_trial_evidence(base, {**row, **override}, reference_receipts)
+    def test_installation_architecture_inventory(self):
+        base = ROOT / "docs" / "installation"
+        doc = (base / "README.md").read_text()
+        for prefix, count in (("IA-D", 5), ("IR-", 8), ("IA-", 10)):
+            ids = re.findall(r"^\| (" + prefix + r"\d{2}) \|", doc, re.M)
+            self.assertEqual(ids, [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        for name in ("branch-patterns", "identity", "ownership", "distribution", "discovery", "profiles"):
+            self.assertTrue((base / (name + ".md")).is_file())
+            self.assertIn(f"]({name}.md)", doc)
+        profiles = (base / "profiles.md").read_text()
+        self.assertEqual(re.findall(r"^## Profile ([ABC]) —", profiles, re.M), ["A", "B", "C"])
+        for path, link in (("README.md", "docs/installation/README.md"),
+                           ("docs/README.md", "installation/README.md"),
+                           ("docs/methodology.md", "installation/README.md"),
+                           ("docs/layers/01-persistent-branch.md", "../installation/README.md")):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+
+    def test_illustrative_installation_manifest(self):
+        # Only the educational sample is checked; no universal manifest schema.
+        data = json.loads((ROOT / "docs/examples/installation-manifest.json").read_text())
+        self.assertIs(data["illustrative"], True)
+        self.assertEqual(data["schema_version"], "1")
+        product, install = data["product"], data["installation"]
+        self.assertNotEqual(product["id"], install["id"])
+        self.assertNotEqual(product["source"]["repository"], install["repository"])
+        self.assertEqual(install["namespace"], install["repository"])
+        self.assertEqual(product["source"]["type"], "branch")
+        self.assertRegex(product["source"]["revision"], r"^[0-9a-f]{40}$")
+        self.assertTrue(install["branch"] and install["state_path"])
+        self.assertEqual(data["architecture"]["layers"], [1, 2])
+        self.assertNotIn("installation_sha", install)
+
     def test_local_links(self):
         for path in ROOT.rglob("*.md"):
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):

@@ -1,0 +1,93 @@
+# Installation architecture
+
+Layer 1 design guidance, not an installer, universal schema or mandatory runtime. Use with the [design methodology](../methodology.md), [definition](../definition.md), [Layer 1 recipe](../layers/01-persistent-branch.md) and [principles](../principles.md). Owner-approved [issue #8](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/8).
+
+## Approved design decisions
+
+| ID | Decision |
+|---|---|
+| IA-D01 | Dedicated independent branch is canonical. |
+| IA-D02 | Standard identity responsibilities, flexible file formats. |
+| IA-D03 | Branch discovery and metadata; optional catalog. |
+| IA-D04 | Recommended directory patterns, not mandatory paths. |
+| IA-D05 | Pinned source branches, tags and packages. |
+
+## Entity boundaries
+
+| Entity | Responsibility |
+|---|---|
+| Reference | BNAI architectural methodology; not an installation. |
+| Source product | Reusable engineering capabilities and development history. |
+| Distribution | Exact source revision or artifact selected for adoption. |
+| Installation | Durable adopter-bound instance with independent identity and state. |
+| Execution environment | Authorized host or compute, independent of architecture. |
+
+```mermaid
+flowchart TD
+  P[Reusable source product] --> D[Pinned distribution]
+  D --> A[Project A dedicated installation]
+  D --> B[Project B dedicated installation]
+  A --> EA[Authorized execution]
+  B --> EB[Authorized execution]
+```
+
+A common distribution does not share adopter state, credentials or authority. BNAI does not centrally operate installations.
+
+## Eight installation responsibilities
+
+| ID | Responsibility | Required function | Illustrative artifact |
+|---|---|---|---|
+| IR-01 | Discovery | Explain purpose and operating entry points | README.md |
+| IR-02 | Identity | Bind product, distribution, installation and adopter | install-manifest.json |
+| IR-03 | Capabilities | Versioned engineering operations or procedures | capabilities/ |
+| IR-04 | Configuration | Adopter settings, scope and authorization references | configuration/ |
+| IR-05 | Persistent state | Recoverable adopter records or durable references | state/ |
+| IR-06 | Verification | Applicable checks, criteria and verification path | tests/ |
+| IR-07 | Evidence | Durable revision-bound outcomes and receipts | evidence/ |
+| IR-08 | Lifecycle | Initialization, maintenance, recovery and retirement | lifecycle/ |
+
+All functions must be addressed, not necessarily by eight files. A verification path is required, not an always-running job; an initialized installation may have empty state and no executed receipts yet. These responsibilities cover the complete installation, not the eight distinct responsibilities of the optional [agent operating contract](../agent-contract.md). They are not new layers.
+
+## Installation invariants
+
+These refine the existing six laws and isolation/safety principles, not replace them.
+
+| ID | Invariant |
+|---|---|
+| IA-01 | Recoverable installation identity. |
+| IA-02 | Distinguishable source product and adopter installation identities. |
+| IA-03 | No transfer of unrelated adopter state. |
+| IA-04 | Authority is not inferred from branch ownership or metadata. |
+| IA-05 | Discoverable operating entry point. |
+| IA-06 | Identifiable canonical state location or durable binding. |
+| IA-07 | Explicit product and adopter ownership boundaries. |
+| IA-08 | Upgrades preserve applicable adopter state and historical evidence, or explicitly migrate under approval. |
+| IA-09 | Layers 2–5 remain independently optional. |
+| IA-10 | Recoverable lifecycle and verifiable execution path. |
+
+## Lifecycle vocabulary
+
+| State or activity | Meaning |
+|---|---|
+| Planned | Design approved or proposed; no installation claim. |
+| Initialized | Branch, identity and initial state established; not automatically qualified. |
+| Active | Owner authorizes operation within verified scope. |
+| Suspended | New operations restricted; records and recovery path retained. |
+| Retired | Operation ended; retain history and successor or no-successor notice. |
+| Upgrading | Bounded activity against existing installation; revalidate affected interfaces. |
+| Recovery | Bounded reconciliation or restore; resume only with verified state and authority. |
+
+Descriptive vocabulary, not a mandatory state machine. Activation, suspension, resumption and retirement require applicable authority. Upgrade or branch rename need not change installation identity. Retirement is not deletion. See [lifecycle and recovery](../lifecycle-guide.md).
+
+## Reader routes
+
+| Need | Guide |
+|---|---|
+| Choose topology | [Branch patterns](branch-patterns.md) |
+| Identify source and installation | [Identity](identity.md) |
+| Protect adopter records | [Ownership](ownership.md) |
+| Adopt a distribution | [Distribution](distribution.md) |
+| Locate installation | [Discovery](discovery.md) |
+| Select a layout | [Profiles](profiles.md) |
+
+Layouts and manifests are illustrative. No actual installation, behavioral trial or cross-harness result is claimed. Detailed state algorithms, migrations, adapters and shared-branch extensions remain future scope.

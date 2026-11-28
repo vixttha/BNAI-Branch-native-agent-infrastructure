@@ -8,6 +8,7 @@
 | Goal | Guide |
 |---|---|
 | Design an installation from requirements | [Design methodology](methodology.md) |
+| Design a permanent product installation | [Installation architecture](installation/README.md) |
 | Build a persistent branch | [Layer 1](layers/01-persistent-branch.md) |
 | Define an agent contract | [Layer 2](layers/02-agent-contract.md) |
 | Package specialist skills | [Layer 3](layers/03-skills-plugins.md) |

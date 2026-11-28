@@ -1,9 +1,14 @@
 # Changelog
 
-## v0.0.0.3.2 — methodology and exploratory review (candidate)
+## v0.0.0.3.3 — installation architecture (candidate)
+- Document five owner-approved decisions, eight installation responsibilities, ten invariants, entity and identity boundaries, canonical branch patterns, ownership, distribution, discovery, three illustrative profiles and lifecycle vocabulary.
+- Link guidance to Layer 1 and the design methodology. Add scoped structural checks for the example manifest and architecture inventory; no runtime, universal schema or adopter qualification.
+- Keep VIB compatibility and formal behavioral qualification separate; use the owner-approved cooperative issue #8 lane.
+
+## v0.0.0.3.2 — methodology and exploratory review (merged)
 - Add a practical design methodology, distinguish development, exploratory feedback and formal qualification, and record the bounded checkpoint disposition.
 - Retain the original issue #6 trial protocol, synthetic scenarios, source observations and unexecuted blocked results as deferred formal qualification work. Add negative structural checks for invalid evidence artifacts; no behavioral qualification or integration claim.
-- Keep the owner-requested one-time external exploratory review pending; no model or harness becomes a BNAI dependency.
+- The owner deferred external exploratory review and approved integration; see [closure receipt](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/6#issuecomment-7234395196). No model or harness becomes a BNAI dependency.
 - Keep VIB adoption separately blocked and record the owner-selected cooperative issue #6 lane.
 
 ## v0.0.0.3.1 — qualification journeys and maintainer contract (merged)
