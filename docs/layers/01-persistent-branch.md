@@ -1,6 +1,6 @@
 # Layer 1 — Persistent branch infrastructure
 
-Purpose: reusable, long-lived project-local engineering workspace. Includes implementation or authorized mechanical procedures, installation metadata, adopter-owned state, tests and durable evidence. The branch is not the product's ordinary feature branch.
+Purpose: reusable, long-lived project-local engineering workspace. Includes implementation or authorized mechanical procedures, installation metadata, adopter-owned state, tests and durable evidence. The branch is not the product's ordinary feature branch. Use the [installation architecture](../installation/README.md) for the canonical dedicated branch, eight responsibilities, identity, distribution and ownership boundaries; the following recipe applies that architecture.
 
 ## How to create one
 1. Define the capability, authorized target, minimal commands or procedures, source version, license/notice and evidence criteria. Separate reusable package from adopter records.
@@ -8,7 +8,7 @@ Purpose: reusable, long-lived project-local engineering workspace. Includes impl
 3. Populate reviewed source files only. Initialize empty adopter data rather than copy another project's state. Record source commit/package identity, target repo/branch, schema and compatibility, and where instructions and state live. Provide a minimal discoverable entry point even without a dedicated Layer 2.
 4. Define a bounded operation path (authorized repository API, optional CLI, optional MCP, or another approved interface). Validate targets and input, minimize privileges, isolate secrets, and specify errors and recovery. Source and state revisions are distinct.
 5. Establish tests and receipts. Pin exact input revision, operation, environment, run/attempt where available, outcome and durable artifact digest. Retain required evidence before ephemeral artifact expiry. Never report execution that did not occur.
-6. Qualify in an isolated authorized repository with synthetic fixtures: fresh-session discovery, state recovery, read-only use, authorized write, denied write, stale/concurrent update, interruption, upgrade and recovery. Use public standard GitHub-hosted CI by default for reference qualification; document alternatives.
+6. When the owner selects mature capabilities for actual adopter qualification, qualify in an isolated authorized repository with synthetic fixtures: fresh-session discovery, state recovery, read-only use, authorized write, denied write, stale/concurrent update, interruption, upgrade and recovery. Use public standard GitHub-hosted CI by default for reference qualification; document alternatives.
 7. Adopt and maintain only after owner review. Use non-force changes, expected revision guards and serialization or atomic conditional transactions where supported. A check followed by a write is not atomic. Read back actual state after ambiguous results; never retry blindly.
 8. Upgrade by comparing package revisions and collision risks, preserving adopter data and prior receipts. Retire by freezing writers, retaining exact Git/archive references and evidence, then separately authorizing any deletion.
 

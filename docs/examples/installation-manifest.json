@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "illustrative": true,
+  "product": {
+    "id": "example-engineering-tool",
+    "version": "v1.0.0",
+    "source": {
+      "repository": "example/tool-source",
+      "type": "branch",
+      "ref": "main",
+      "revision": "1111111111111111111111111111111111111111"
+    }
+  },
+  "installation": {
+    "id": "example-installation-001",
+    "namespace": "example/adopter-project",
+    "repository": "example/adopter-project",
+    "branch": "Engineering-Tool",
+    "state_path": "state/"
+  },
+  "architecture": {
+    "layers": [
+      1,
+      2
+    ],
+    "profile": "structured"
+  },
+  "entrypoints": {
+    "documentation": "README.md",
+    "agent_contract": "AGENTS.md"
+  }
+}

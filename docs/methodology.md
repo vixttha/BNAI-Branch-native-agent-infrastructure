@@ -13,7 +13,7 @@ BNAI is a way to design reusable project-bound engineering infrastructure, not a
 | 5. Choose execution and evidence | Where can each operation safely run, and how is its outcome demonstrated? | Host/compute profile, tests, receipt requirements, privacy and cost constraints |
 | 6. Plan recovery and evolution | How does a fresh session find state? How are interrupted operations, upgrades and retirement handled? | Recovery path, compatibility boundary, handoff and owner decisions |
 
-If any essential responsibility cannot be satisfied, record a gap rather than imply a full installation. Use [Layer 1](layers/01-persistent-branch.md) for the substrate, the [optional layer guides](README.md#how-to-guides) for selected interfaces and the [ten pairwise contracts](composition.md#all-ten-pairwise-interaction-contracts) when selected layers interact. Do not require all layers.
+For step 2, follow the [installation architecture](installation/README.md), including identity and ownership boundaries. If any essential responsibility cannot be satisfied, record a gap rather than imply a full installation. Use [Layer 1](layers/01-persistent-branch.md) for the substrate, the [optional layer guides](README.md#how-to-guides) for selected interfaces and the [ten pairwise contracts](composition.md#all-ten-pairwise-interaction-contracts) when selected layers interact. Do not require all layers.
 
 ## Separate reasoning from execution
 

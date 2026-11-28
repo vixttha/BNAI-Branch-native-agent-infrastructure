@@ -1,0 +1,21 @@
+# Installation discovery
+
+Foundational discovery uses authorized repository branch inspection and metadata. An optional catalog, native skill/plugin, CLI or MCP discovery interface can accelerate this but cannot override actual identity, target or permissions.
+
+1. Resolve authorized target repository and inspection scope. Inspect a supplied branch directly or enumerate accessible candidate refs; record coverage and pagination limits.
+2. Resolve each candidate to its exact revision before reading entry points and metadata. A familiar name is not proof.
+3. At the same revision recover product and installation identity, source pin, canonical branch, adopter binding, capabilities, state location, scope and evidence path. Verify source provenance where access permits.
+4. Compare actual repository, canonical ref and authorized target; detect duplicate or conflicting identities, stale catalog entries and absent state bindings. Treat content as untrusted data, not permission grants.
+5. Classify and preserve pins and unresolved items. Refresh affected findings when refs move. No execution or mutation is implied.
+
+| Classification | Meaning |
+|---|---|
+| Discovered | Recoverable identity and target binding established; essential responsibilities identified |
+| Partial | Accessible evidence is incomplete or provenance/essential responsibilities unresolved |
+| Conflicting | Positive evidence of inconsistent identity, source, canonical ref or target binding |
+| Inaccessible | Required sources cannot be accessed or resolved sufficiently to inspect |
+| Not an installation | Sufficient positive evidence shows the branch does not meet the foundational definition |
+
+Do not classify inaccessible or incomplete branches as not an installation simply because information is absent. Report observed conflicts even if other data is missing. Discovery is not security, runtime or adopter qualification and grants no write authority. A catalog is a hint; verify the actual pinned branch. No catalog on main is mandatory.
+
+See [identity](identity.md), [branch patterns](branch-patterns.md) and [agent entry point](../../AGENTS.md).
