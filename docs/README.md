@@ -10,7 +10,7 @@
 | Design an installation from requirements | [Design methodology](methodology.md) |
 | Design a permanent product installation | [Installation architecture](installation/README.md) |
 | Build a persistent branch | [Layer 1](layers/01-persistent-branch.md) |
-| Define an agent contract | [Layer 2](layers/02-agent-contract.md) |
+| Define an agent contract | [Agent Operating Contract architecture](agent-contract/README.md) · [Layer 2](layers/02-agent-contract.md) |
 | Package specialist skills | [Layer 3](layers/03-skills-plugins.md) |
 | Expose deterministic commands | [Layer 4](layers/04-cli.md) |
 | Expose MCP tools | [Layer 5](layers/05-mcp.md) |

@@ -1,6 +1,11 @@
 # Changelog
 
-## v0.0.0.3.3 — installation architecture (candidate)
+## v0.0.0.3.4 — Agent Operating Contract architecture (candidate)
+- Document eight approved decisions, eight contract responsibilities, ten functional identity components, six information categories, four permission categories, five workflows, four context-loading tiers, recovery/handoff, three profiles and twelve invariants.
+- Include a practical fictional documentation-maintenance example; integrate Layer 2 and methodology guidance with scoped structural checks. No new runtime, universal schema, enforcement engine or behavioral qualification.
+- Use the owner-approved cooperative issue #12 lane; VIB compatibility and installation/conformance backlog remain separate.
+
+## v0.0.0.3.3 — installation architecture (merged)
 - Document five owner-approved decisions, eight installation responsibilities, ten invariants, entity and identity boundaries, canonical branch patterns, ownership, distribution, discovery, three illustrative profiles and lifecycle vocabulary.
 - Link guidance to Layer 1 and the design methodology. Add scoped structural checks for the example manifest and architecture inventory; no runtime, universal schema or adopter qualification.
 - Keep VIB compatibility and formal behavioral qualification separate; use the owner-approved cooperative issue #8 lane.

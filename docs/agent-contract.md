@@ -2,6 +2,8 @@
 
 The second BNAI layer is the optional dedicated repository-resident agent operating contract. Minimal identity, authority and recovery responsibilities still apply to Layer 1. It identifies what the agent must understand before operating the first layer. It is not an authorization credential or an instruction hierarchy that overrides the host.
 
+For the expanded design methodology, see [Agent Operating Contract architecture](agent-contract/README.md), including identity, authority, instructions, activation, workflows, context loading, continuity and profiles. This page retains the original artifact mapping and pinned historical observations.
+
 ## Distinct artifact responsibilities
 
 | Responsibility | Example artifacts | Purpose |
