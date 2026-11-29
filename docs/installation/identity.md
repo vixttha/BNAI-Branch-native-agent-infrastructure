@@ -1,5 +1,7 @@
 # Installation identity
 
+For continuity, relocation and replacement, see [Installation Lifecycle Architecture](../installation-lifecycle/continuity.md).
+
 Identity answers what is installed, where it belongs and which exact state is being inspected. It does not grant authority. Human-readable records, JSON or existing product manifests may satisfy these responsibilities.
 
 | Identity | Required information | Change boundary |

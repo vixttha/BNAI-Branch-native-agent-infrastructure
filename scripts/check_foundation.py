@@ -389,5 +389,85 @@ class FoundationTests(unittest.TestCase):
                         headings = re.findall(r"^#{1,6} (.+)$", dest.read_text(), re.M)
                         slugs = [re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings]
                         self.assertIn(anchor, slugs, f"{path}: {target}")
+
+    def test_installation_lifecycle_inventory(self):
+        base = ROOT / "docs/installation-lifecycle"
+        read = lambda name: (base / (name + ".md")).read_text()
+        for name, prefix, count in (("README", "ILC-D", 15), ("README", "ILC-I", 15),
+                                    ("states", "ILC-", 14), ("verification", "ILC-R", 12)):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", read(name), re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        for name in ("boundaries", "states", "initialization", "maintenance", "compatibility",
+                     "upgrades", "migrations", "recovery", "suspension", "continuity",
+                     "retirement", "verification", "profiles"):
+            self.assertTrue((base / (name + ".md")).is_file())
+            self.assertIn(f"]({name}.md)", read("README"))
+        for state in ("Planned", "Initialized", "Active", "Suspended", "Retired"):
+            self.assertEqual(len(re.findall(r"^\| " + state + r" \|", read("states"), re.M)), 1)
+        for boundary in ("Product development", "Distribution", "Adopter installation",
+                         "Agent activation", "Capability execution", "Persistent state"):
+            self.assertEqual(len(re.findall(r"^\| " + boundary + r" \|", read("boundaries"), re.M)), 1)
+        for classification in ("Compatible", "Conditionally compatible", "Migration required",
+                               "Incompatible", "Unknown"):
+            self.assertIn(f"| {classification} |", read("compatibility"))
+        self.assertEqual(re.findall(r"^## Profile ([ABC]) —", read("profiles"), re.M), list("ABC"))
+        self.assertEqual(re.findall(r"^## Worked example ([ABCD]) —", read("profiles"), re.M), list("ABCD"))
+        for path, link in (("README.md", "docs/installation-lifecycle/README.md"),
+                           ("AGENTS.md", "docs/installation-lifecycle/README.md"),
+                           ("GATE.md", "docs/installation-lifecycle/README.md"),
+                           ("LIFECYCLE.md", "docs/installation-lifecycle/README.md"),
+                           ("docs/README.md", "installation-lifecycle/README.md"),
+                           ("docs/methodology.md", "installation-lifecycle/README.md"),
+                           ("docs/installation/README.md", "../installation-lifecycle/README.md"),
+                           ("docs/layers/01-persistent-branch.md", "../installation-lifecycle/README.md")):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+
+    def test_installation_lifecycle_illustrative_records(self):
+        base = ROOT / "docs/examples"
+        operation, upgrade, migration = (
+            json.loads((base / (name + ".json")).read_text())
+            for name in ("lifecycle-operation", "upgrade-plan", "migration-plan")
+        )
+        for record in (operation, upgrade, migration):
+            self.assertIs(record["illustrative"], True)
+            self.assertEqual(record["schema_version"], "1")
+            for key in ("product_id", "installation_id", "repository", "branch", "operation_id",
+                        "current_source_revision", "incoming_source_revision", "installation_revision",
+                        "state_revision"):
+                self.assertEqual(record[key], operation[key])
+                self.assertTrue(record[key])
+            for key in ("current_source_revision", "incoming_source_revision", "installation_revision",
+                        "state_revision"):
+                self.assertRegex(record[key], r"^[0-9a-f]{40}$")
+            self.assertEqual(record["status"], "planned")
+            self.assertEqual(record["authorization"], "not_assessed")
+            self.assertEqual(record["execution_status"], "not_run")
+            self.assertIsNone(record["observed_effects"])
+            self.assertEqual(record["verification"], {"status": "not_run", "evidence": []})
+            self.assertTrue(record["limitations"])
+        self.assertNotEqual(operation["current_source_revision"], operation["incoming_source_revision"])
+        self.assertEqual(operation["intended_source_revision"], upgrade["incoming_source_revision"])
+        self.assertEqual(operation["activity"], "ILC-06")
+        self.assertEqual(operation["upgrade_plan"], "upgrade-plan.json")
+        self.assertEqual(operation["migration_plan"], upgrade["migration_plan"])
+        self.assertEqual(upgrade["migration_plan"], "migration-plan.json")
+        self.assertEqual(upgrade["compatibility"]["schema"], "migration_required")
+        self.assertEqual(upgrade["compatibility"]["environment"], "unknown")
+        self.assertEqual(upgrade["publication"], "not_authorized")
+        self.assertIsNone(upgrade["resulting_installation_revision"])
+        self.assertIsNone(operation["resulting_installation_revision"])
+        self.assertIsNone(migration["resulting_state_revision"])
+        self.assertNotEqual(migration["source_schema"], migration["destination_schema"])
+        self.assertEqual(migration["reversibility"], "not_assessed")
+        self.assertEqual(migration["recovery"]["reference"], operation["state_revision"])
+        self.assertEqual(upgrade["recovery"]["reference"], operation["installation_revision"])
+        changed = {row["path"]: row for row in upgrade["changes"]}
+        self.assertEqual(len(changed), len(upgrade["changes"]))
+        self.assertEqual(changed[migration["target_path"]]["action"], "proposed_migration")
+        for path in ("state/history.json", "configuration/settings.json"):
+            self.assertEqual(changed[path]["ownership"], "adopter-controlled")
+            self.assertEqual(changed[path]["action"], "preserve")
+        self.assertTrue(migration["preserve"] and migration["integrity_checks"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

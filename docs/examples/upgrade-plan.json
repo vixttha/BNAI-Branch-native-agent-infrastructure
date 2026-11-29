@@ -1,0 +1,62 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "product_id": "example-feature-catalog",
+  "installation_id": "example-install-001",
+  "repository": "example-adopter/project",
+  "branch": "feature-catalog",
+  "operation_id": "example-upgrade-001",
+  "current_source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "incoming_source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "installation_revision": "cccccccccccccccccccccccccccccccccccccccc",
+  "state_revision": "dddddddddddddddddddddddddddddddddddddddd",
+  "status": "planned",
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "limitations": [
+    "Fictional identities and revisions; no actual authority, effects or verification."
+  ],
+  "compatibility": {
+    "schema": "migration_required",
+    "environment": "unknown"
+  },
+  "changes": [
+    {
+      "path": "implementation/catalog.py",
+      "ownership": "product-controlled",
+      "action": "reviewed_replace"
+    },
+    {
+      "path": "state/features.json",
+      "ownership": "adopter-controlled",
+      "action": "proposed_migration"
+    },
+    {
+      "path": "state/history.json",
+      "ownership": "adopter-controlled",
+      "action": "preserve"
+    },
+    {
+      "path": "configuration/settings.json",
+      "ownership": "adopter-controlled",
+      "action": "preserve"
+    },
+    {
+      "path": "catalog/index.md",
+      "ownership": "generated",
+      "action": "regenerate"
+    }
+  ],
+  "migration_plan": "migration-plan.json",
+  "recovery": {
+    "reference": "cccccccccccccccccccccccccccccccccccccccc",
+    "limitations": "Fictional pin; recoverability not assessed"
+  },
+  "publication": "not_authorized",
+  "resulting_installation_revision": null
+}

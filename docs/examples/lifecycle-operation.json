@@ -1,0 +1,30 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "product_id": "example-feature-catalog",
+  "installation_id": "example-install-001",
+  "repository": "example-adopter/project",
+  "branch": "feature-catalog",
+  "operation_id": "example-upgrade-001",
+  "current_source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "incoming_source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "installation_revision": "cccccccccccccccccccccccccccccccccccccccc",
+  "state_revision": "dddddddddddddddddddddddddddddddddddddddd",
+  "status": "planned",
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "limitations": [
+    "Fictional identities and revisions; no actual authority, effects or verification."
+  ],
+  "activity": "ILC-06",
+  "intent": "Adopt selected distribution after migration assessment",
+  "upgrade_plan": "upgrade-plan.json",
+  "migration_plan": "migration-plan.json",
+  "intended_source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "resulting_installation_revision": null
+}

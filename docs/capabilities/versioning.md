@@ -1,5 +1,7 @@
 # Capability versioning and compatibility
 
+For installation-level compatibility and evolution, see [Installation Lifecycle Architecture](../installation-lifecycle/compatibility.md).
+
 Identify applicable product version, capability version, interface version, implementation revision and input/output schema version. These are distinct responsibilities, not necessarily distinct version numbers. Product-bound versioning suits capabilities evolving together; independent versions suit operations evolving at different rates. No required SemVer or separate release for every capability. Preserve stable logical identity across compatible changes and identify replacements.
 
 | Change | Compatibility consideration |

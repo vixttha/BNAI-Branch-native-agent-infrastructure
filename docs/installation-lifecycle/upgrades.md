@@ -1,0 +1,16 @@
+# Ownership-aware upgrades
+
+Bind exact current/incoming distribution, installation, target and state revisions; identify intended result, authority, compatibility, license/provenance, changed and retained paths/bindings, recovery and verification. A plan is not a receipt.
+
+Apply [five ownership classes](../installation/ownership.md). Replace approved product-controlled material; preserve or explicitly migrate adopter-controlled identity, settings, records and historical evidence; reconcile joint material; regenerate appropriate derived views but retain historical receipts; revalidate external references. Where appropriate compare original distribution, current installation and incoming distribution. Distinguish local modifications, upstream changes and collisions; explicitly retain, merge, replace, migrate or separately authorize removal. Unknown baseline or ownership blocks destructive changes; no mandatory merge algorithm.
+
+## Execution
+1. Discover and pin exact revisions; assess [compatibility](compatibility.md).
+2. Plan scope, preservation, recovery and checks; resolve conflicts.
+3. Verify authority before any write including staging.
+4. Stage when risk requires; simple authorized changes may use protected direct publication. Verify staged effects before promotion.
+5. Recheck current pins and authority; use actual non-force revision guards, serialization or transactions as applicable. Check-then-write is not atomic; a Git guard does not cover external services. If protection is unavailable, restrict to inspection.
+6. Read back actual source, installation, state and external effects; verify preservation and affected contracts.
+7. Reconcile partial or uncertain effects before retry. Failed verification is not acceptance; restrict affected operations and assess recovery.
+
+Reuse [concurrency](../persistent-state/concurrency.md), [operations](../persistent-state/operations.md) and [recovery](recovery.md). No mandatory separate gates or upgrade engine. [Illustrative plan](../examples/upgrade-plan.json) and [operation](../examples/lifecycle-operation.json) have not executed.
