@@ -235,6 +235,37 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(data["architecture"]["layers"], [1, 2])
         self.assertNotIn("installation_sha", install)
 
+    def test_agent_contract_architecture_inventory(self):
+        base = ROOT / "docs" / "agent-contract"
+        doc = (base / "README.md").read_text()
+        for prefix, count in (("AOC-D", 8), ("AOC-", 8), ("AOC-I", 12)):
+            ids = re.findall(r"^\| (" + prefix + r"\d{2}) \|", doc, re.M)
+            self.assertEqual(ids, [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        for name in ("identity", "instructions", "authority", "activation", "workflows",
+                     "context-loading", "continuity", "profiles"):
+            self.assertTrue((base / (name + ".md")).is_file())
+            self.assertIn(f"]({name}.md)", doc)
+        for path, link in (("README.md", "docs/agent-contract/README.md"),
+                           ("docs/README.md", "agent-contract/README.md"),
+                           ("docs/agent-contract.md", "agent-contract/README.md"),
+                           ("docs/methodology.md", "agent-contract/README.md"),
+                           ("docs/layers/02-agent-contract.md", "../agent-contract/README.md")):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+
+    def test_agent_contract_design_patterns(self):
+        base = ROOT / "docs" / "agent-contract"
+        read = lambda name: (base / (name + ".md")).read_text()
+        self.assertEqual(re.findall(r"^\| (ID-\d{2}) \|", read("identity"), re.M),
+                         [f"ID-{i:02d}" for i in range(1, 11)])
+        self.assertEqual(re.findall(r"^\| (W\d) \|", read("workflows").split("Each procedure")[0], re.M),
+                         [f"W{i}" for i in range(1, 6)])
+        self.assertEqual(re.findall(r"^\| (T\d) —", read("context-loading"), re.M),
+                         [f"T{i}" for i in range(1, 5)])
+        self.assertEqual(re.findall(r"^\| ([A-D]) —", read("authority"), re.M), list("ABCD"))
+        self.assertEqual(re.findall(r"^## Profile ([ABC]) —", read("profiles"), re.M), list("ABC"))
+        self.assertIn("Fictional design", read("profiles"))
+        self.assertIn("Worked example", read("profiles"))
+
     def test_local_links(self):
         for path in ROOT.rglob("*.md"):
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
