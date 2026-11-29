@@ -1,0 +1,25 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "product_id": "example-documentation",
+  "discovery_level": "product",
+  "capabilities": [
+    {
+      "capability_id": "documentation.inspect-links",
+      "capability_version": "1.0.0",
+      "definition_revision": "1111111111111111111111111111111111111111",
+      "definition_path": "capability-definition.json",
+      "purpose": "Inspect internal documentation links",
+      "categories": [
+        "inspection",
+        "validation"
+      ],
+      "effects": [
+        "read",
+        "compute"
+      ],
+      "availability": "not_assessed",
+      "authorization": "not_assessed"
+    }
+  ]
+}

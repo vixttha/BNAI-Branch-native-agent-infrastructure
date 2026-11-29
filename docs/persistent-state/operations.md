@@ -1,5 +1,7 @@
 # Repeated operations and interruption recovery
 
+For capability-specific failure classifications and invocation contracts, use [Capability Architecture](../capabilities/README.md).
+
 Identify how each sensitive operation behaves when repeated. A logical operation ID correlates intent and effects; it does not itself enforce idempotency.
 
 | ID | Classification | Repetition semantics |

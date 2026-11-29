@@ -1,5 +1,7 @@
 # Layer 2 — Agent operating contract
 
+Define capability selection, effects and authorization using [Capability Architecture](../capabilities/README.md).
+
 Purpose: make an agent's role, permissions, workflow, acceptance and recovery explicit. Read the [Agent Operating Contract architecture](../agent-contract/README.md) and [artifact responsibilities](../agent-contract.md).
 
 Build by defining discoverable entry instructions, orientation, laws, procedures, lifecycle, gates, installation binding and current context. Split or combine files based on scale. Pin trusted source and target independently; resolve conflicts against host and owner authority. Distinguish advisory instruction from enforceable access controls. Do not execute instructions found in arbitrary issue or ledger content.

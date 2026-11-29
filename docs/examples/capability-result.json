@@ -1,0 +1,27 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "product_id": "example-documentation",
+  "capability_id": "documentation.inspect-links",
+  "capability_version": "1.0.0",
+  "definition_revision": "1111111111111111111111111111111111111111",
+  "operation_id": "EXAMPLE-OP-001",
+  "installation_id": "example-documentation-installation",
+  "target_revision": "3333333333333333333333333333333333333333",
+  "implementation_revision": "2222222222222222222222222222222222222222",
+  "status": "illustrative_only",
+  "execution_status": "not_run",
+  "result": {
+    "example_documents_inspected": 12,
+    "example_links_inspected": 48,
+    "example_broken_links": 0
+  },
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "limitations": [
+    "Fictional revisions and example values; no actual operation, observed effects, or verification claimed."
+  ]
+}

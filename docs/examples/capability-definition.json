@@ -1,0 +1,60 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "product_id": "example-documentation",
+  "capability_id": "documentation.inspect-links",
+  "capability_version": "1.0.0",
+  "definition_revision": "1111111111111111111111111111111111111111",
+  "purpose": "Inspect internal documentation links",
+  "categories": [
+    "inspection",
+    "validation"
+  ],
+  "execution_model": "mechanical",
+  "inputs": [
+    {
+      "name": "target_revision",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "document_paths",
+      "type": "array",
+      "required": true
+    }
+  ],
+  "preconditions": [
+    "authorized target read",
+    "compatible inspection implementation"
+  ],
+  "effects": [
+    "read",
+    "compute"
+  ],
+  "excluded_effects": [
+    "canonical state mutation",
+    "external fetching"
+  ],
+  "authority": "authorized-target-read required; not granted by this example",
+  "dependencies": [
+    "pinned documents",
+    "internal link resolution procedure"
+  ],
+  "implementation": {
+    "status": "illustrative_only",
+    "revision": "2222222222222222222222222222222222222222"
+  },
+  "outputs": [
+    "inspected_paths",
+    "findings",
+    "limitations"
+  ],
+  "verification": [
+    "actual-target-revision",
+    "inspected-document-paths",
+    "observed-link-findings"
+  ],
+  "repetition": "read-only",
+  "failure_policy": "report invalid input, unavailable scope or uncertain findings",
+  "lifecycle": "illustrative definition; no support claim"
+}

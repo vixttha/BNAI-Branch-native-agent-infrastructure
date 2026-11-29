@@ -1,5 +1,7 @@
 # Layer 4 — LLM-first CLI
 
+Bind command semantics, actual effects and versioned contracts using [Capability Architecture](../capabilities/README.md).
+
 Purpose: deterministic, model-independent mechanical interfaces that humans and agents can both operate. A CLI is optional; code should not require paid inference simply to perform deterministic work.
 
 Build against a shared validated core. Provide version/help/capability discovery, typed input, stable JSON result/error schemas, meaningful exit codes, noninteractive operation, bounded timeout/cancellation, explicit workspace and target, dry run where applicable, no implicit overwrite, stale revision checks, safe retry guidance and artifact receipts. Preserve human help. Document unsupported operations and dependencies.
