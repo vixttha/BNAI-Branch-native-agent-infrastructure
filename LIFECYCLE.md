@@ -5,3 +5,5 @@ Start and stop BNAI Mode using [AGENTS.md](AGENTS.md). Re-resolve reference main
 For adopter evolution use [Installation Lifecycle Architecture](docs/installation-lifecycle/README.md); the reference and adopter lifecycles remain separate. For adopters, follow the [Layer 1 installation and lifecycle guide](docs/layers/01-persistent-branch.md). Do not install BNAI itself as a prerequisite. This reference maintains a version file, changelog, reviewed main, historical Git commits and pinned source examples; no operational adopter ledger in the reference tree. A separately qualified VIB installation may manage development versions on its own dedicated branch; see [maintainer contract](AGENTS.md).
 
 Candidate changes live on separate review branches. Merge and release require owner approval. Preserve prior valid license grants, evidence and history; no force updates or silent deletion.
+
+Independent installations evolve independently; revalidate affected relationships and reconcile coordinated effects using [Multi-Installation Architecture](docs/multi-installation/README.md). No relationship implicitly transfers identity, authority or qualification.

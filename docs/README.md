@@ -28,3 +28,5 @@
 
 ## Maintain the specification
 [Locked documentation strategy](documentation-strategy.md) · [Contributions](../CONTRIBUTING.md) · [Version history](../CHANGELOG.md) · [Home](../README.md).
+
+Read [Multi-Installation Architecture](multi-installation/README.md) for independent installation cooperation, relationships, authority and recovery.

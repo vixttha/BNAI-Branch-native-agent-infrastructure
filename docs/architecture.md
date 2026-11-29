@@ -39,3 +39,5 @@ Use machine-readable discovery and stable structured success/error schemas, mean
 
 ## Continue reading
 [Guide index](README.md) · [Lifecycle and recovery](lifecycle-guide.md) · [Illustrative interface contract](interface-example.md).
+
+[Multi-Installation Architecture](multi-installation/README.md) extends independent Layer 1 installations with explicit relationships and cross-cutting cooperation contracts; it adds no layer or mandatory runtime.

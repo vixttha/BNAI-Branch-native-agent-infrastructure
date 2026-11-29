@@ -58,3 +58,5 @@ These refine existing laws and invariants, not replace them.
 - [Profiles](profiles.md)
 
 Reuse [authority](../agent-contract/README.md), [state](../persistent-state/README.md) and [capabilities](../capabilities/README.md). Keep installation state, activities and request readiness separate. Issues #5, #10 and #11 remain separate. Definition and structural verification only; no actual adopter operation, behavioral or cross-harness qualification is claimed.
+
+Revalidate affected relationships after independent lifecycle changes using [Multi-Installation Architecture](../multi-installation/lifecycle.md); do not implicitly transfer authority, identity or qualification.

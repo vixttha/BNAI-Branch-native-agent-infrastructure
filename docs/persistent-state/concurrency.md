@@ -19,3 +19,5 @@ Two agents observe state revision 10. Agent A conditionally writes against revis
 Expected revision must protect the relevant resource and consistency boundary. A per-file revision may not protect a multi-file invariant; a Git ref guard may protect one branch update but not a separate service. Prefer atomic publication of related records where supported; otherwise define staged operations, recoverable partial states and readback. No cross-system atomicity is implied. Never force overwrite or bypass a denial.
 
 If an operation outcome is uncertain, inspect actual state before retry. If a lease/lock is used, define ownership, expiry, recovery and actual enforcement; a stale lock label alone is not protection. No universal lock service or multi-agent engine is required. See [operations](operations.md), [synchronization](synchronization.md).
+
+For [shared-resource contention](../multi-installation/concurrency.md), identify all actual writers and consistency boundaries, not merely installation branches. No cross-system atomicity is implied.

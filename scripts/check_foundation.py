@@ -469,5 +469,108 @@ class FoundationTests(unittest.TestCase):
             self.assertEqual(changed[path]["action"], "preserve")
         self.assertTrue(migration["preserve"] and migration["integrity_checks"])
 
+    def test_multi_installation_architecture_inventory(self):
+        base = ROOT / "docs/multi-installation"
+        read = lambda name: (base / (name + ".md")).read_text()
+        for name, prefix, count in (
+            ("README", "MI-D", 15), ("README", "MI-I", 15),
+            ("relationships", "REL-", 8), ("contracts", "MIC-", 12),
+        ):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", read(name), re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        guides = ("topology", "discovery", "relationships", "dependencies",
+                  "compatibility", "authority", "information", "contracts",
+                  "coordination", "concurrency", "conflicts", "recovery",
+                  "lifecycle", "verification", "profiles")
+        self.assertEqual({p.stem for p in base.glob("*.md")}, {"README", *guides})
+        for name in guides:
+            self.assertIn(f"]({name}.md)", read("README"))
+        self.assertEqual(re.findall(r"^(\d+)\. ", read("coordination"), re.M),
+                         [str(i) for i in range(1, 9)])
+        self.assertEqual(re.findall(r"^\| Profile ([ABC]) —", read("profiles"), re.M), list("ABC"))
+        self.assertEqual(re.findall(r"^## Example ([A-E]) —", read("profiles"), re.M), list("ABCDE"))
+        for path, link in (
+            ("README.md", "docs/multi-installation/README.md"),
+            ("AGENTS.md", "docs/multi-installation/README.md"),
+            ("GATE.md", "docs/multi-installation/README.md"),
+            ("LIFECYCLE.md", "docs/multi-installation/README.md"),
+            ("docs/README.md", "multi-installation/README.md"),
+            ("docs/architecture.md", "multi-installation/README.md"),
+            ("docs/methodology.md", "multi-installation/README.md"),
+            ("docs/layers/01-persistent-branch.md", "../multi-installation/README.md"),
+            ("docs/installation/README.md", "../multi-installation/README.md"),
+            ("docs/installation/discovery.md", "../multi-installation/discovery.md"),
+            ("docs/installation/identity.md", "../multi-installation/discovery.md"),
+            ("docs/agent-contract/authority.md", "../multi-installation/authority.md"),
+            ("docs/agent-contract/instructions.md", "../multi-installation/conflicts.md"),
+            ("docs/persistent-state/canonical-state.md", "../multi-installation/information.md"),
+            ("docs/persistent-state/concurrency.md", "../multi-installation/concurrency.md"),
+            ("docs/capabilities/composition.md", "../multi-installation/README.md"),
+            ("docs/installation-lifecycle/README.md", "../multi-installation/lifecycle.md"),
+        ):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+        self.assertNotIn("Cross-installation dependency resolution is future scope.",
+                         (ROOT / "docs/capabilities/composition.md").read_text())
+
+    def test_multi_installation_illustrative_records(self):
+        base = ROOT / "docs/examples"
+        catalog, request, workflow = (
+            json.loads((base / (name + ".json")).read_text())
+            for name in ("installation-relationships", "cooperation-request", "coordinated-workflow")
+        )
+        for sample in (catalog, request, workflow, *workflow["operations"]):
+            self.assertIs(sample["illustrative"], True)
+            self.assertEqual(sample["authorization"], "not_assessed")
+            self.assertEqual(sample["execution_status"], "not_run")
+            self.assertIsNone(sample["observed_effects"])
+            self.assertEqual(sample["verification"], {"status": "not_run", "evidence": []})
+        installs = {row["installation_id"]: row for row in catalog["installations"]}
+        self.assertEqual(len(installs), len(catalog["installations"]))
+        self.assertEqual(len(installs), 2)
+        self.assertEqual(len({row["canonical_branch"] for row in installs.values()}), 2)
+        for row in installs.values():
+            self.assertEqual(row["namespace"], "fictional-example")
+            for key in ("installation_revision", "distribution_revision", "state_revision"):
+                self.assertRegex(row[key], r"^[0-9a-f]{40}$")
+        self.assertEqual(workflow["participants"], catalog["installations"])
+        relationships = {row["id"]: row for row in catalog["relationships"]}
+        self.assertEqual(len(relationships), len(catalog["relationships"]))
+        self.assertEqual({row["dependency"] for row in relationships.values()}, {"required", "optional"})
+        for row in relationships.values():
+            self.assertIn(row["provider"], installs)
+            self.assertIn(row["requester"], installs)
+            self.assertNotEqual(row["provider"], row["requester"])
+            self.assertEqual(row["compatibility"], "unknown")
+            self.assertEqual(row["authority"], "not_assessed")
+        rel = relationships[request["relationship_id"]]
+        self.assertEqual(request["provider"], installs[rel["provider"]])
+        self.assertEqual(request["requester"], installs[rel["requester"]])
+        self.assertEqual(request["capability"], rel["capability"])
+        self.assertEqual(request["compatibility"], "unknown")
+        self.assertEqual(request["workflow_id"], workflow["workflow_id"])
+        self.assertEqual(request["target"], workflow["target"])
+        self.assertRegex(request["target"]["revision"], r"^[0-9a-f]{40}$")
+        operations = {op["id"]: op for op in workflow["operations"]}
+        self.assertEqual(len(operations), len(workflow["operations"]))
+        op = operations[request["operation_id"]]
+        self.assertEqual(op["request_id"], request["request_id"])
+        self.assertEqual(op["relationship_id"], request["relationship_id"])
+        seen = set()
+        for item in workflow["operations"]:
+            self.assertIn(item["installation_id"], installs)
+            self.assertTrue(set(item["prerequisites"]) <= seen)
+            self.assertTrue(set(item.get("optional_inputs", [])) <= seen)
+            for required in item["prerequisites"]:
+                self.assertEqual(operations[required]["dependency"], "required")
+            for optional in item.get("optional_inputs", []):
+                self.assertEqual(operations[optional]["dependency"], "optional")
+            if "relationship_id" in item:
+                relation = relationships[item["relationship_id"]]
+                self.assertEqual(item["installation_id"], relation["provider"])
+                self.assertEqual(item["capability"], relation["capability"])
+                self.assertEqual(item["dependency"], relation["dependency"])
+            seen.add(item["id"])
+        self.assertTrue(workflow["recovery_conditions"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

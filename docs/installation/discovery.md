@@ -19,3 +19,5 @@ Foundational discovery uses authorized repository branch inspection and metadata
 Do not classify inaccessible or incomplete branches as not an installation simply because information is absent. Report observed conflicts even if other data is missing. Discovery is not security, runtime or adopter qualification and grants no write authority. A catalog is a hint; verify the actual pinned branch. No catalog on main is mandatory.
 
 See [identity](identity.md), [branch patterns](branch-patterns.md) and [agent entry point](../../AGENTS.md).
+
+For targeted multi-installation discovery, optional indexes, coverage and namespaced bindings see [multi-installation discovery](../multi-installation/discovery.md).
