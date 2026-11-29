@@ -1,0 +1,175 @@
+{
+  "illustrative": true,
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "schema_version": "1",
+  "description": "Intended representation only; not an observed installation.",
+  "plan_id": "plan-01",
+  "product": {
+    "id": "fictional-engineering-tool",
+    "version": "v1.0.0"
+  },
+  "distribution": {
+    "id": "dist-01",
+    "repository": "fictional/tool-source",
+    "type": "branch",
+    "ref": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "provenance": "fictional placeholder; not verified"
+  },
+  "architecture": {
+    "layers": [
+      1,
+      2
+    ],
+    "profile": "structured"
+  },
+  "installation": {
+    "id": "install-01",
+    "namespace": "fictional/adopter",
+    "repository": "fictional/adopter",
+    "branch": "Engineering-Tool"
+  },
+  "target_baseline": "2222222222222222222222222222222222222222",
+  "intended_material": [
+    {
+      "material_id": "readme",
+      "source_path": "README.md",
+      "destination_path": "README.md",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "mode": "100644",
+      "ownership": "product-controlled",
+      "action": "add"
+    },
+    {
+      "material_id": "agent",
+      "source_path": "AGENTS.md",
+      "destination_path": "AGENTS.md",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "mode": "100644",
+      "ownership": "product-controlled",
+      "action": "add"
+    },
+    {
+      "material_id": "license",
+      "source_path": "LICENSE",
+      "destination_path": "LICENSE",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "cccccccccccccccccccccccccccccccccccccccc"
+      },
+      "mode": "100644",
+      "ownership": "product-controlled",
+      "action": "add"
+    },
+    {
+      "material_id": "notice",
+      "source_path": "NOTICE.md",
+      "destination_path": "NOTICE.md",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "dddddddddddddddddddddddddddddddddddddddd"
+      },
+      "mode": "100644",
+      "ownership": "product-controlled",
+      "action": "add"
+    },
+    {
+      "material_id": "skill",
+      "source_path": "skills/review.md",
+      "destination_path": "skills/review.md",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "mode": "100644",
+      "ownership": "product-controlled",
+      "action": "add"
+    }
+  ],
+  "actual_installed_material": null,
+  "actual_installation_revision": null,
+  "preservation": [
+    {
+      "path": "configuration/settings.json",
+      "ownership": "adopter-controlled",
+      "action": "preserve",
+      "expected_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "ffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    {
+      "path": "state/records.json",
+      "ownership": "adopter-controlled",
+      "action": "preserve",
+      "expected_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "9999999999999999999999999999999999999999"
+      }
+    },
+    {
+      "path": "notes/local.md",
+      "ownership": "jointly managed",
+      "action": "preserve",
+      "original_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "8888888888888888888888888888888888888888"
+      },
+      "expected_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "7777777777777777777777777777777777777777"
+      }
+    }
+  ],
+  "local_deviations": [
+    {
+      "path": "notes/local.md",
+      "ownership": "jointly managed",
+      "original_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "8888888888888888888888888888888888888888"
+      },
+      "intended_retained_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "7777777777777777777777777777777777777777"
+      },
+      "observed_identity": null,
+      "policy": "preserve and reconcile"
+    }
+  ],
+  "configuration": {
+    "path": "configuration/settings.json",
+    "action": "preserve"
+  },
+  "state": {
+    "path": "state/records.json",
+    "action": "preserve",
+    "external_revision": null
+  },
+  "licenses": {
+    "paths": [
+      "LICENSE",
+      "NOTICE.md"
+    ],
+    "status": "fictional; terms not assessed"
+  },
+  "entrypoints": {
+    "documentation": "README.md",
+    "agent_contract": "AGENTS.md",
+    "verification": "README.md",
+    "lifecycle": "README.md"
+  },
+  "disposition": "planned"
+}

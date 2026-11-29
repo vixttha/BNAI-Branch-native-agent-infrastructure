@@ -572,5 +572,126 @@ class FoundationTests(unittest.TestCase):
             seen.add(item["id"])
         self.assertTrue(workflow["recovery_conditions"])
 
+    def test_installation_workflow_inventory(self):
+        base = ROOT / "docs/installation-workflows"
+        read = lambda name: (base / (name + ".md")).read_text()
+        for name, prefix, count in (
+            ("README", "IWF-D", 15), ("README", "IWF-I", 12),
+            ("distribution-manifest", "PM-", 18),
+        ):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", read(name), re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        guides = ("shared-workflow", "human-workflow", "agent-workflow",
+                  "distribution-manifest", "installation-manifest", "installation-plan",
+                  "file-identity", "preservation", "publication", "recovery-verification", "profiles")
+        self.assertEqual({p.stem for p in base.glob("*.md")}, {"README", *guides})
+        for name in guides:
+            self.assertIn(f"]({name}.md)", read("README"))
+        self.assertEqual(re.findall(r"^(\d+)\. ", read("shared-workflow"), re.M),
+                         [str(i) for i in range(1, 13)])
+        self.assertEqual(re.findall(r"^\| Profile [ABC] — (\w+) \|", read("profiles"), re.M),
+                         ["Minimal", "Structured", "Extended"])
+        self.assertEqual(re.findall(r"^## Example ([A-E]) —", read("profiles"), re.M), list("ABCDE"))
+        for path, link in (
+            ("README.md", "docs/installation-workflows/README.md"),
+            ("AGENTS.md", "docs/installation-workflows/README.md"),
+            ("GATE.md", "docs/installation-workflows/README.md"),
+            ("LIFECYCLE.md", "docs/installation-workflows/README.md"),
+            ("docs/README.md", "installation-workflows/README.md"),
+            ("docs/methodology.md", "installation-workflows/README.md"),
+            ("docs/layers/01-persistent-branch.md", "../installation-workflows/README.md"),
+            ("docs/installation/README.md", "../installation-workflows/README.md"),
+            ("docs/installation/distribution.md", "../installation-workflows/distribution-manifest.md"),
+            ("docs/installation/ownership.md", "../installation-workflows/preservation.md"),
+            ("docs/installation-lifecycle/initialization.md", "../installation-workflows/README.md"),
+        ):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+        for name in ("portable-distribution-manifest", "installation-plan", "portable-installation-manifest"):
+            self.assertIn(f"](../examples/{name}.json)", read("profiles"))
+
+    def test_portable_installation_illustrative_records(self):
+        base = ROOT / "docs/examples"
+        source, plan, installed = (
+            json.loads((base / (name + ".json")).read_text())
+            for name in ("portable-distribution-manifest", "installation-plan", "portable-installation-manifest")
+        )
+        for record in (source, plan, installed):
+            self.assertIs(record["illustrative"], True)
+            self.assertEqual(record["authorization"], "not_assessed")
+            self.assertEqual(record["execution_status"], "not_run")
+            self.assertIsNone(record["observed_effects"])
+            self.assertEqual(record["verification"], {"status": "not_run", "evidence": []})
+            self.assertEqual(record["schema_version"], "1")
+            for key in ("product", "distribution", "architecture", "licenses"):
+                self.assertEqual(record[key], source[key])
+        self.assertEqual(plan["installation"], installed["installation"])
+        self.assertEqual(plan["plan_id"], installed["plan_id"])
+        self.assertEqual(plan["target"]["repository"], installed["installation"]["repository"])
+        self.assertEqual(plan["target"]["branch"], installed["installation"]["branch"])
+        self.assertEqual(plan["target"]["baseline"], installed["target_baseline"])
+        pins = (source["distribution"]["revision"], plan["target"]["baseline"])
+        self.assertEqual(len(set(pins)), 2)
+        for pin in pins:
+            self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        self.assertIsNone(plan["actual_installation_revision"])
+        self.assertIsNone(installed["actual_installation_revision"])
+        self.assertIsNone(installed["actual_installed_material"])
+        self.assertEqual(installed["disposition"], "planned")
+        materials = {m["id"]: m for m in source["materials"]}
+        self.assertEqual(len(materials), len(source["materials"]))
+        selected = plan["selected_material"]
+        self.assertEqual(len(selected), len(set(selected)))
+        self.assertTrue(set(selected) <= materials.keys())
+        self.assertEqual({m["selection"] for m in materials.values()}, {"required", "conditional", "optional"})
+        self.assertTrue({m["id"] for m in materials.values() if m["selection"] == "required"} <= set(selected))
+        for m in materials.values():
+            if m["selection"] == "conditional":
+                self.assertIn(m["id"], plan["conditions"])
+                self.assertIn(m["id"], selected)
+        self.assertEqual(plan["mappings"], installed["intended_material"])
+        self.assertEqual([m["material_id"] for m in plan["mappings"]], selected)
+        self.assertEqual(source["excluded"], plan["excluded"])
+        self.assertEqual(plan["preservation"], installed["preservation"])
+        def relative(path):
+            self.assertNotIn("\\", path)
+            self.assertNotIn(":", path)
+            self.assertTrue(all(p not in ("", ".", "..") for p in path.split("/")))
+        def identity(value):
+            self.assertEqual(value["algorithm"], "git-sha1-blob")
+            self.assertRegex(value["value"], r"^[0-9a-f]{40}$")
+        paths = []
+        for mapping in plan["mappings"]:
+            material = materials[mapping["material_id"]]
+            self.assertEqual(mapping["source_path"], material["path"])
+            for key in ("content_identity", "ownership", "mode"):
+                self.assertEqual(mapping[key], material[key])
+            self.assertEqual(mapping["ownership"], "product-controlled")
+            self.assertEqual(mapping["action"], "add")
+            identity(mapping["content_identity"])
+            relative(mapping["source_path"])
+            paths.append(mapping["destination_path"])
+        self.assertTrue(set(source["licenses"]["paths"]) <= set(paths))
+        self.assertTrue(set(source["entrypoints"].values()) <= set(paths))
+        self.assertEqual(source["entrypoints"], installed["entrypoints"])
+        for p in plan["preservation"]:
+            self.assertIn(p["ownership"], ("adopter-controlled", "jointly managed"))
+            self.assertEqual(p["action"], "preserve")
+            identity(p["expected_identity"])
+            paths.append(p["path"])
+        for path in paths:
+            relative(path)
+        folded = [p.casefold() for p in paths]
+        self.assertEqual(len(set(folded)), len(folded))
+        self.assertFalse(any(b.startswith(a + "/") for a in folded for b in folded))
+        self.assertTrue(set(paths).isdisjoint(x["path"] for x in plan["excluded"]))
+        for key in ("configuration", "state"):
+            self.assertEqual(plan[key], installed[key])
+            self.assertIn(plan[key]["path"], [p["path"] for p in plan["preservation"]])
+        for deviation in installed["local_deviations"]:
+            saved = next(p for p in plan["preservation"] if p["path"] == deviation["path"])
+            self.assertEqual(deviation["original_identity"], saved["original_identity"])
+            self.assertEqual(deviation["intended_retained_identity"], saved["expected_identity"])
+            self.assertIsNone(deviation["observed_identity"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -24,3 +24,5 @@ Branches and tags can move. A package digest identifies bytes, not publisher aut
 8. Establish discoverable metadata and initial record. Resolve actual installation revision externally. Optional catalog updates require separate approval.
 
 If repeated, discover the existing instance and decide whether this is a no-op, upgrade, repair or separately authorized new installation. Do not duplicate state or identities. Read back uncertain outcomes before retrying. Adoption/activation requires owner review and verification suitable for intended use. Formal qualification of mature capabilities is separate from reference development. See [branch patterns](branch-patterns.md), [ownership](ownership.md) and [lifecycle](../lifecycle-guide.md).
+
+For reusable material selection and exact file identity see [Portable manifest responsibilities](../installation-workflows/distribution-manifest.md).

@@ -38,3 +38,5 @@ Verify no unrelated state leaked; source and target identities match; applicable
 [Guide index](../README.md) · [Composition and interfaces](../composition.md) · [Lifecycle and recovery](../lifecycle-guide.md) · [Illustrative receipt](../interface-example.md). Apply only the selected layers and qualify the actual product, not this example.
 
 Keep each canonical installation on its own dedicated branch. Apply [Multi-Installation Architecture](../multi-installation/README.md) to explicit relationships and shared targets; branch isolation alone does not protect shared writes.
+
+For practical installation use [Installation Workflows & Portable Manifests](../installation-workflows/README.md).

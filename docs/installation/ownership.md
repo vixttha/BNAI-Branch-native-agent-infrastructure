@@ -17,3 +17,5 @@ Declare responsibility and update policy for each relevant path or binding in pr
 Before import, inventory contents and exclude previous adopter ledgers, credentials, private information, unrelated records and unsafe generated artifacts. Initialize adopter state independently; never copy a product's development ledger into an unrelated project. Preserve license and provenance.
 
 Before upgrade, pin current and incoming source, installation and external state; identify added/changed/removed paths by class, compatibility, conflict and recovery reference. Preserve state and history; require approval for migration or deletion. Prefer isolated staging and conditional/serialized writes where supported; read-then-write is not atomic. Read back uncertain outcomes. See [lifecycle](../lifecycle-guide.md) and [distribution](distribution.md).
+
+For practical local modification preservation see [Ownership and retained deviations](../installation-workflows/preservation.md).
