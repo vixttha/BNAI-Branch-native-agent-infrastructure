@@ -266,6 +266,51 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("Fictional design", read("profiles"))
         self.assertIn("Worked example", read("profiles"))
 
+    def test_persistent_state_architecture_inventory(self):
+        base = ROOT / "docs" / "persistent-state"
+        doc = (base / "README.md").read_text()
+        for prefix, count in (("PS-D", 10), ("PS-", 9), ("PS-I", 15)):
+            ids = re.findall(r"^\| (" + prefix + r"\d{2}) \|", doc, re.M)
+            self.assertEqual(ids, [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        for name in ("canonical-state", "storage-patterns", "identity", "transitions",
+                     "synchronization", "concurrency", "operations", "history",
+                     "recovery", "representations", "profiles"):
+            self.assertTrue((base / (name + ".md")).is_file())
+            self.assertIn(f"]({name}.md)", doc)
+        for path, link in (("README.md", "docs/persistent-state/README.md"),
+                           ("docs/README.md", "persistent-state/README.md"),
+                           ("docs/methodology.md", "persistent-state/README.md"),
+                           ("docs/lifecycle-guide.md", "persistent-state/README.md"),
+                           ("docs/layers/01-persistent-branch.md", "../persistent-state/README.md"),
+                           ("docs/agent-contract/continuity.md", "../persistent-state/README.md")):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+
+    def test_persistent_state_patterns_and_examples(self):
+        base = ROOT / "docs" / "persistent-state"
+        read = lambda name: (base / (name + ".md")).read_text()
+        for name, prefix, count in (("transitions", "ST-", 8),
+                                    ("synchronization", "SY-", 5),
+                                    ("concurrency", "CC-", 5),
+                                    ("operations", "OP-", 5)):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", read(name), re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        self.assertEqual(re.findall(r"^\| ([A-D]) \|", read("storage-patterns"), re.M), list("ABCD"))
+        self.assertEqual(re.findall(r"^## Profile ([ABC]) —", read("profiles"), re.M), list("ABC"))
+        self.assertEqual(re.findall(r"^## Worked example ([ABC]) —", read("profiles"), re.M), list("ABC"))
+        record = json.loads((ROOT / "docs/examples/state-record.json").read_text())
+        operation = json.loads((ROOT / "docs/examples/state-operation.json").read_text())
+        for example in (record, operation):
+            self.assertIs(example["illustrative"], True)
+            self.assertEqual(example["schema_version"], "1")
+            self.assertEqual(example["installation_id"], "example-installation-001")
+            self.assertEqual(example["evidence"], [])
+        self.assertEqual(record["status"], "in_progress")
+        self.assertEqual(record["relationships"], [{"type": "implements", "record_id": "FEATURE-001"}])
+        self.assertEqual(operation["target"], record["relationships"][0]["record_id"])
+        self.assertEqual(operation["status"], "outcome_unknown")
+        self.assertIsInstance(record["revision"], int)
+        self.assertIsInstance(operation["expected_revision"], int)
+
     def test_local_links(self):
         for path in ROOT.rglob("*.md"):
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):

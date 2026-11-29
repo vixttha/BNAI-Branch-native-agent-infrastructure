@@ -2,6 +2,8 @@
 
 This guide applies to adopter installations, not BNAI itself. Source packages, adopter state and this reference have separate identities. Consult [version history](../CHANGELOG.md) and [VERSION](../VERSION); pin the reference and product documentation to the exact applicable commit, not simply latest main. Read [Layer 1](layers/01-persistent-branch.md) for installation and [composition](composition.md) for optional interfaces.
 
+Use [Persistent State Architecture](persistent-state/README.md) for canonical state, historical records, synchronization, safe repetition and snapshots.
+
 ## Upgrade preflight
 Confirm owner scope, current source SHA, current adopter state SHA, target branch, incoming package SHA, schema compatibility, license and collision risks. List files and data that change or remain. Preserve a verified recovery reference before writing. If the product has not established compatible saved-data versions or migration behavior, stop and qualify them with synthetic data; BNAI has no universal compatibility guarantee.
 

@@ -1,6 +1,11 @@
 # Changelog
 
-## v0.0.0.3.4 — Agent Operating Contract architecture (candidate)
+## v0.0.0.3.5 — Persistent State Architecture (candidate)
+- Document ten approved decisions, nine state categories, four information classifications, four storage patterns, record identity, eight transition responsibilities, five synchronization policies, five concurrency approaches, five repetition classifications, history, recovery, representations, three profiles and fifteen invariants.
+- Include three fictional worked examples and two illustrative structured records; connect Layer 1, continuity, lifecycle and methodology. Add narrowly scoped structural verification, not a universal runtime, schema or recovery qualification.
+- Use cooperative issue #14; VIB compatibility and installation/conformance backlog remain separate.
+
+## v0.0.0.3.4 — Agent Operating Contract architecture (merged)
 - Document eight approved decisions, eight contract responsibilities, ten functional identity components, six information categories, four permission categories, five workflows, four context-loading tiers, recovery/handoff, three profiles and twelve invariants.
 - Include a practical fictional documentation-maintenance example; integrate Layer 2 and methodology guidance with scoped structural checks. No new runtime, universal schema, enforcement engine or behavioral qualification.
 - Use the owner-approved cooperative issue #12 lane; VIB compatibility and installation/conformance backlog remain separate.

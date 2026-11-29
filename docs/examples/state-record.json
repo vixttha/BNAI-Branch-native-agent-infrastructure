@@ -1,0 +1,17 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "record_id": "TASK-001",
+  "record_type": "operational-task",
+  "installation_id": "example-installation-001",
+  "revision": 3,
+  "status": "in_progress",
+  "relationships": [
+    {
+      "type": "implements",
+      "record_id": "FEATURE-001"
+    }
+  ],
+  "evidence": [],
+  "next_action": "Verify authorized changes"
+}

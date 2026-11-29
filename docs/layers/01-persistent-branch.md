@@ -1,6 +1,6 @@
 # Layer 1 — Persistent branch infrastructure
 
-Purpose: reusable, long-lived project-local engineering workspace. Includes implementation or authorized mechanical procedures, installation metadata, adopter-owned state, tests and durable evidence. The branch is not the product's ordinary feature branch. Use the [installation architecture](../installation/README.md) for the canonical dedicated branch, eight responsibilities, identity, distribution and ownership boundaries; the following recipe applies that architecture.
+Purpose: reusable, long-lived project-local engineering workspace. Includes implementation or authorized mechanical procedures, installation metadata, adopter-owned state, tests and durable evidence. The branch is not the product's ordinary feature branch. See [Persistent State Architecture](../persistent-state/README.md) for canonical authority, storage, revisions, synchronization, concurrency and recovery. Use the [installation architecture](../installation/README.md) for the canonical dedicated branch, eight responsibilities, identity, distribution and ownership boundaries; the following recipe applies that architecture.
 
 ## How to create one
 1. Define the capability, authorized target, minimal commands or procedures, source version, license/notice and evidence criteria. Separate reusable package from adopter records.
