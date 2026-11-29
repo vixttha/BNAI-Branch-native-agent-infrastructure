@@ -16,6 +16,7 @@
 | Package specialist skills | [Layer 3](layers/03-skills-plugins.md) |
 | Expose deterministic commands | [Layer 4](layers/04-cli.md) |
 | Expose MCP tools | [Layer 5](layers/05-mcp.md) |
+| Evolve an installation | [Installation Lifecycle Architecture](installation-lifecycle/README.md) |
 | Upgrade or recover | [Lifecycle and recovery](lifecycle-guide.md#upgrade-preflight) |
 | Choose compute | [Execution profiles](execution.md) |
 

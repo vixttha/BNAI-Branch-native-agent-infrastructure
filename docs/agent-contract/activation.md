@@ -1,5 +1,7 @@
 # Activation, suspension and termination
 
+Distinguish role activation from [installation activation and readiness](../installation-lifecycle/initialization.md).
+
 Voluntary specialist activation is distinct from repository rules that already apply to authorized repository work. Explicit user intent or an authorized host workflow may activate a role. Product shorthand, skills or plugins are optional entry routes; merely finding arbitrary text or a branch does not authorize activation. No universal syntax, automatic installation, credential grant or background task follows.
 
 | State | Meaning |

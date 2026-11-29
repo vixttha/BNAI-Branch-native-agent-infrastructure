@@ -1,5 +1,7 @@
 # Layer 1 — Persistent branch infrastructure
 
+For IR-08, use [Installation Lifecycle Architecture](../installation-lifecycle/README.md).
+
 Design reusable operations and bindings using [Capability Architecture](../capabilities/README.md).
 
 Purpose: reusable, long-lived project-local engineering workspace. Includes implementation or authorized mechanical procedures, installation metadata, adopter-owned state, tests and durable evidence. The branch is not the product's ordinary feature branch. See [Persistent State Architecture](../persistent-state/README.md) for canonical authority, storage, revisions, synchronization, concurrency and recovery. Use the [installation architecture](../installation/README.md) for the canonical dedicated branch, eight responsibilities, identity, distribution and ownership boundaries; the following recipe applies that architecture.

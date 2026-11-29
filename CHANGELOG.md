@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.7 — Installation Lifecycle Architecture (candidate)
+- Document fifteen owner-approved decisions, six lifecycle boundaries, five descriptive states, fourteen activities, twelve operation responsibilities and fifteen invariants.
+- Define initialization, readiness, maintenance, compatibility, ownership-aware upgrades, migration, revision safeguards, recovery, suspension, continuity, retirement and evidence; add four fictional examples and three linked planning records.
+- Integrate IR-08 and bounded structural checks; no new runtime, dependencies, adopter qualification or VIB assignment. Cooperative issue #18; preserve issues #5, #10 and #11.
+
 ## v0.0.0.3.6 — Capability Architecture (candidate)
 - Document twelve approved decisions, ten categories, fourteen definition responsibilities, four execution models, independent interfaces, three discovery levels, six effect classifications, eight input and nine output responsibilities, nine execution responsibilities, five composition patterns, dependencies, ten failure classifications, compatibility, five evidence categories, navigation, three profiles and fifteen invariants.
 - Include three fictional worked examples and three linked illustrative JSON records. Integrate existing layers, authority, persistent state, methodology and navigation; add bounded structural checks without runtime, universal schema or actual capability qualification.

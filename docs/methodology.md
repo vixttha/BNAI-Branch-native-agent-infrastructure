@@ -1,5 +1,7 @@
 # Design methodology
 
+For step 6, use [Installation Lifecycle Architecture](installation-lifecycle/README.md) to plan evolution and preserve installation identity, state, authority and evidence.
+
 When defining engineering operations and their interfaces in steps 2–5, use [Capability Architecture](capabilities/README.md).
 
 BNAI is a way to design reusable project-bound engineering infrastructure, not a way to build or host an AI model. Begin with the owner's engineering problem, not an agent harness or a list of tools. This guide connects the existing [definition](definition.md), [architecture](architecture.md), [composition](composition.md) and [lifecycle](lifecycle-guide.md) into a usable design process. It is guidance, not a mandatory schema or runtime.

@@ -1,5 +1,7 @@
 # Five-layer reference architecture
 
+For IR-08 within Layer 1, use [Installation Lifecycle Architecture](installation-lifecycle/README.md); lifecycle boundaries are not additional layers.
+
 | Layer | Responsibility | Requirement |
 |---|---|---|
 | 1. Persistent branch infrastructure | Installation, shared mechanical core, versioned state, tests and evidence | Foundational |

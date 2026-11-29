@@ -1,5 +1,7 @@
 # Source distribution and adoption
 
+For lifecycle upgrade discovery and adoption, see [compatibility](../installation-lifecycle/compatibility.md) and [upgrades](../installation-lifecycle/upgrades.md).
+
 A distribution supplies reusable product material, not adopter identity or authority. Select a trusted origin and preserve license and notices.
 
 | Distribution type | Record |

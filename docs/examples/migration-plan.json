@@ -1,0 +1,44 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "product_id": "example-feature-catalog",
+  "installation_id": "example-install-001",
+  "repository": "example-adopter/project",
+  "branch": "feature-catalog",
+  "operation_id": "example-upgrade-001",
+  "current_source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "incoming_source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "installation_revision": "cccccccccccccccccccccccccccccccccccccccc",
+  "state_revision": "dddddddddddddddddddddddddddddddddddddddd",
+  "status": "planned",
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "limitations": [
+    "Fictional identities and revisions; no actual authority, effects or verification."
+  ],
+  "source_schema": "1",
+  "destination_schema": "2",
+  "target_path": "state/features.json",
+  "transformation": "Add explicit status from reviewed existing values; block unknown mapping.",
+  "preserve": [
+    "feature IDs",
+    "dependency references",
+    "historical decisions"
+  ],
+  "integrity_checks": [
+    "stable IDs",
+    "resolvable relationships",
+    "record preservation"
+  ],
+  "reversibility": "not_assessed",
+  "recovery": {
+    "reference": "dddddddddddddddddddddddddddddddddddddddd",
+    "limitations": "Fictional state reference; restoration not assessed"
+  },
+  "resulting_state_revision": null
+}

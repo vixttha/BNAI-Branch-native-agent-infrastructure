@@ -1,5 +1,7 @@
 # Snapshots and authorized restoration
 
+For installation-specific application, see [lifecycle recovery](../installation-lifecycle/recovery.md); this guide remains canonical for state restoration.
+
 A snapshot identifies a recoverable state, not necessarily a complete independent backup. A Git revision may suffice for repository-native history but cannot guarantee recovery if the entire repository is unavailable. Choose recovery mechanisms for actual failure modes; no universal backup service.
 
 | Snapshot responsibility | Purpose |

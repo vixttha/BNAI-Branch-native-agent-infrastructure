@@ -1,5 +1,7 @@
 # Persistent infrastructure lifecycle
 
+For consolidated adopter lifecycle responsibilities, see [Installation Lifecycle Architecture](installation-lifecycle/README.md).
+
 This guide applies to adopter installations, not BNAI itself. Source packages, adopter state and this reference have separate identities. Consult [version history](../CHANGELOG.md) and [VERSION](../VERSION); pin the reference and product documentation to the exact applicable commit, not simply latest main. Read [Layer 1](layers/01-persistent-branch.md) for installation and [composition](composition.md) for optional interfaces.
 
 Use [Persistent State Architecture](persistent-state/README.md) for canonical state, historical records, synchronization, safe repetition and snapshots.

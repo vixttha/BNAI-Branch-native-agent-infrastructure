@@ -1,5 +1,7 @@
 # Product and adopter ownership
 
+For lifecycle change planning, use [ownership-aware upgrades](../installation-lifecycle/upgrades.md) and [migrations](../installation-lifecycle/migrations.md).
+
 Ownership here means maintenance responsibility and update policy, not legal ownership or a new license grant. Consult actual product license and notices.
 
 | Class | Initial installation | Upgrade |

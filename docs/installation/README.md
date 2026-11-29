@@ -1,5 +1,7 @@
 # Installation architecture
 
+For IR-08, use [Installation Lifecycle Architecture](../installation-lifecycle/README.md). Its five descriptive states and separate activities refine the existing vocabulary without replacing it.
+
 For IR-03, use [Capability Architecture](../capabilities/README.md).
 
 Layer 1 design guidance, not an installer, universal schema or mandatory runtime. Use with the [design methodology](../methodology.md), [definition](../definition.md), [Layer 1 recipe](../layers/01-persistent-branch.md) and [principles](../principles.md). Owner-approved [issue #8](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/8).
