@@ -1,6 +1,11 @@
 # Changelog
 
-## v0.0.0.3.5 — Persistent State Architecture (candidate)
+## v0.0.0.3.6 — Capability Architecture (candidate)
+- Document twelve approved decisions, ten categories, fourteen definition responsibilities, four execution models, independent interfaces, three discovery levels, six effect classifications, eight input and nine output responsibilities, nine execution responsibilities, five composition patterns, dependencies, ten failure classifications, compatibility, five evidence categories, navigation, three profiles and fifteen invariants.
+- Include three fictional worked examples and three linked illustrative JSON records. Integrate existing layers, authority, persistent state, methodology and navigation; add bounded structural checks without runtime, universal schema or actual capability qualification.
+- Use cooperative issue #16; VIB compatibility and installation/conformance backlog remain separate.
+
+## v0.0.0.3.5 — Persistent State Architecture (merged)
 - Document ten approved decisions, nine state categories, four information classifications, four storage patterns, record identity, eight transition responsibilities, five synchronization policies, five concurrency approaches, five repetition classifications, history, recovery, representations, three profiles and fifteen invariants.
 - Include three fictional worked examples and two illustrative structured records; connect Layer 1, continuity, lifecycle and methodology. Add narrowly scoped structural verification, not a universal runtime, schema or recovery qualification.
 - Use cooperative issue #14; VIB compatibility and installation/conformance backlog remain separate.

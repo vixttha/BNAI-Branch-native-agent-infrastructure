@@ -1,5 +1,7 @@
 # Illustrative interface contract
 
+For shared capability semantics and result responsibilities, use [Capability Architecture](capabilities/README.md).
+
 This is an educational example, not an installed API, real run or universal BNAI schema. The [JSON Schema](examples/inspection-receipt.schema.json) describes a minimal read-only inspection receipt. The [sample JSON](examples/inspection-receipt.json) uses fictional SHAs. A real producer must report actual revisions and outcomes. For the observed product inventory use the separate [example catalog](../examples/catalog.json) and [human-readable guide](../examples/README.md).
 
 ## Producer and consumer

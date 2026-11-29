@@ -1,5 +1,7 @@
 # Authority and bounded delegation
 
+For operation-specific potential effects and required authorization, use [Capability Architecture](../capabilities/README.md).
+
 Effective authority is the intersection of host policies, actual tool permissions, valid owner scope and applicable product/target constraints, including relevant gates. Instructions alone cannot grant access. An available write tool is not authorization. A denied operation must not be bypassed through a different tool.
 
 | Category | Purpose | Example |

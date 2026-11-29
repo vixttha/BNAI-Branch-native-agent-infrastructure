@@ -1,5 +1,7 @@
 # Agent Operating Contract architecture
 
+For specialist capability selection and operation definitions, use [Capability Architecture](../capabilities/README.md).
+
 Layer 2 is an optional, dedicated, versioned operating specification for an engineering product. It connects an existing capable agent to the responsibilities of a specific Layer 1 installation. It is not a model, harness, permission credential, persona or runtime. Minimal Layer 1 instructions remain necessary even without Layer 2. See [installation architecture](../installation/README.md), [methodology](../methodology.md) and [existing artifact responsibilities](../agent-contract.md). Owner-approved [issue #12](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/12).
 
 ## Approved decisions

@@ -311,6 +311,73 @@ class FoundationTests(unittest.TestCase):
         self.assertIsInstance(record["revision"], int)
         self.assertIsInstance(operation["expected_revision"], int)
 
+    def test_capability_architecture_inventory(self):
+        base = ROOT / "docs" / "capabilities"
+        read = lambda name: (base / (name + ".md")).read_text()
+        for name, prefix, count in (
+            ("README", "CAP-D", 12), ("README", "CAP-", 10),
+            ("README", "CAP-I", 15), ("definition", "CD-", 14),
+            ("discovery", "DL-", 3), ("effects", "CE-", 6),
+            ("contracts", "IN-", 8), ("contracts", "OUT-", 9),
+            ("lifecycle", "CL-", 9), ("composition", "CP-", 5),
+            ("failures", "CF-", 10), ("verification", "VE-", 5),
+        ):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", read(name), re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        for name in ("definition", "execution-models", "interfaces", "discovery",
+                     "effects", "contracts", "lifecycle", "composition", "failures",
+                     "versioning", "verification", "navigation", "profiles"):
+            self.assertTrue((base / (name + ".md")).is_file())
+            self.assertIn(f"]({name}.md)", read("README"))
+        self.assertEqual(re.findall(r"^\| ([A-D]) \|", read("execution-models"), re.M), list("ABCD"))
+        for heading in ("Profile", "Worked example"):
+            self.assertEqual(re.findall(r"^## " + heading + r" ([ABC]) —", read("profiles"), re.M), list("ABC"))
+        for path, link in (("README.md", "docs/capabilities/README.md"),
+                           ("AGENTS.md", "docs/capabilities/README.md"),
+                           ("GATE.md", "docs/capabilities/README.md"),
+                           ("docs/README.md", "capabilities/README.md"),
+                           ("docs/methodology.md", "capabilities/README.md"),
+                           ("docs/interface-example.md", "capabilities/README.md"),
+                           ("docs/installation/README.md", "../capabilities/README.md"),
+                           ("docs/agent-contract/README.md", "../capabilities/README.md"),
+                           ("docs/agent-contract/authority.md", "../capabilities/README.md"),
+                           ("docs/persistent-state/operations.md", "../capabilities/README.md")):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+        for path in (ROOT / "docs/layers").glob("*.md"):
+            self.assertIn("](../capabilities/README.md)", path.read_text())
+
+    def test_capability_illustrative_examples(self):
+        base = ROOT / "docs/examples"
+        definition, catalog, result = (
+            json.loads((base / ("capability-" + name + ".json")).read_text())
+            for name in ("definition", "catalog", "result")
+        )
+        for sample in (definition, catalog, result):
+            self.assertIs(sample["illustrative"], True)
+            self.assertEqual(sample["schema_version"], "1")
+            self.assertEqual(sample["product_id"], "example-documentation")
+        self.assertEqual(catalog["discovery_level"], "product")
+        self.assertEqual(len(catalog["capabilities"]), 1)
+        entry = catalog["capabilities"][0]
+        self.assertEqual(entry["definition_path"], "capability-definition.json")
+        self.assertEqual(json.loads((base / entry["definition_path"]).read_text()), definition)
+        for key in ("capability_id", "capability_version", "definition_revision"):
+            self.assertEqual(entry[key], definition[key])
+            self.assertEqual(result[key], definition[key])
+        for key in ("purpose", "categories", "effects"):
+            self.assertEqual(entry[key], definition[key])
+        self.assertEqual(entry["availability"], "not_assessed")
+        self.assertEqual(entry["authorization"], "not_assessed")
+        self.assertEqual(definition["implementation"]["status"], "illustrative_only")
+        self.assertEqual(result["implementation_revision"], definition["implementation"]["revision"])
+        for revision in (definition["definition_revision"], result["implementation_revision"], result["target_revision"]):
+            self.assertRegex(revision, r"^[0-9a-f]{40}$")
+        self.assertEqual(result["status"], "illustrative_only")
+        self.assertEqual(result["execution_status"], "not_run")
+        self.assertIsNone(result["observed_effects"])
+        self.assertEqual(result["verification"], {"status": "not_run", "evidence": []})
+        self.assertTrue(result["limitations"])
+
     def test_local_links(self):
         for path in ROOT.rglob("*.md"):
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
