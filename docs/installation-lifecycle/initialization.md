@@ -16,3 +16,5 @@ Establish the eight existing [installation responsibilities](../installation/REA
 Inspect refs, collisions and ownership; verify scope, license, source and target pins before writing; preserve unrelated information. Follow [adoption sequence](../installation/distribution.md). Read back actual branch, identity, state and source. Repeat initialization by discovering/reconciling existing instance (no-op, repair, upgrade or separately authorized new instance), not blind recreation.
 
 Activation requires current identity, source/state/target revisions, valid scope, actual permissions, configuration, dependencies and intended operation prerequisites. Use [authority](../agent-contract/authority.md) and [readiness](../capabilities/discovery.md). Restrict affected operations if blocked; ordinary activation does not authorize every capability or activate an agent session. Initialized does not imply qualification.
+
+Apply [Installation Workflows & Portable Manifests](../installation-workflows/README.md) for interface-specific procedures; existing lifecycle semantics remain unchanged.

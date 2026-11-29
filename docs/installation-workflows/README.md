@@ -1,0 +1,53 @@
+# Installation Workflows & Portable Manifests
+
+Practical application of Layer 1 [Installation Architecture](../installation/README.md), not a new layer, installer or mandatory format. Owner-approved cooperative [issue #10](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/10). Existing authority, state, capability, lifecycle and multi-installation architecture remain authoritative.
+
+## Decisions
+| ID | Decision |
+|---|---|
+| IWF-D01 | Shared responsibilities, interface-specific workflows |
+| IWF-D02 | Provider-neutral methodology with accessible examples |
+| IWF-D03 | Harness-neutral authorized interfaces |
+| IWF-D04 | Trusted, explicitly selected and pinned distributions |
+| IWF-D05 | Explicit target and baseline selection |
+| IWF-D06 | Standard responsibilities, flexible representations |
+| IWF-D07 | Three logical records, flexible physical representation |
+| IWF-D08 | Explicit required, conditional and optional material |
+| IWF-D09 | Distribution-appropriate exact content identity |
+| IWF-D10 | Existing five ownership classifications |
+| IWF-D11 | Revision-bound preview and scoped authorization |
+| IWF-D12 | Ownership-aware handling and actual safeguards |
+| IWF-D13 | Discover, reconcile and safely resume |
+| IWF-D14 | Scoped verification and actual readback |
+| IWF-D15 | Reuse existing Minimal, Structured and Extended profiles |
+
+## Invariants
+| ID | Invariant |
+|---|---|
+| IWF-I01 | Equivalent applicable human and agent installation responsibilities |
+| IWF-I02 | Trusted and sufficiently identified distribution |
+| IWF-I03 | Explicit target identity and baseline before consequential writes |
+| IWF-I04 | Explicit and recoverable selected material |
+| IWF-I05 | Distinguishable distribution, plan and installed-instance information |
+| IWF-I06 | No silent omission of required material |
+| IWF-I07 | Preservation of adopter-controlled state and unrelated records |
+| IWF-I08 | Authorized destination path containment |
+| IWF-I09 | Actual applicable publication safeguards |
+| IWF-I10 | No blind installation recreation or overwrite |
+| IWF-I11 | Distinguishable planned and actual effects |
+| IWF-I12 | No automatic activation or qualification from initialization |
+
+## Reader routes
+- [shared workflow](shared-workflow.md)
+- [human workflow](human-workflow.md)
+- [agent workflow](agent-workflow.md)
+- [distribution manifest](distribution-manifest.md)
+- [installation manifest](installation-manifest.md)
+- [installation plan](installation-plan.md)
+- [file identity](file-identity.md)
+- [preservation](preservation.md)
+- [publication](publication.md)
+- [recovery verification](recovery-verification.md)
+- [profiles](profiles.md)
+
+All eight installation responsibilities remain applicable; layers 2–5 independently optional. Definition and structural verification only; issue #11 reusable adopter conformance and issue #5 VIB compatibility remain separate. No actual installation or advanced qualification.

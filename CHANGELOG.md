@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.9 — Installation Workflows & Portable Manifests (candidate)
+- Define fifteen approved decisions, twelve invariants, eighteen manifest responsibilities, twelve shared workflow responsibilities, three logical records, human and agent procedures, revision-bound preview, file safety, preservation, publication and recovery.
+- Reuse three installation profiles; add five fictional examples, three linked illustrative records and two additive structural checks. No actual installation, mandatory schema/runtime or advanced qualification.
+- Cooperative issue #10; preserve separate issues #5 and #11, all earlier architecture and evidence.
+
 ## v0.0.0.3.8 — Multi-Installation Architecture (candidate)
 - Define fifteen approved decisions and invariants, eight relationship types, twelve cooperation responsibilities, eight coordination responsibilities, independent topology, discovery, dependencies, compatibility, authority, information, contention, conflicts, recovery and lifecycle revalidation.
 - Add three profiles, five fictional examples and three linked illustrative records. Add bounded structural checks; no runtime, mandatory interface, new dependency or executed cooperation claim.

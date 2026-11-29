@@ -57,3 +57,5 @@ Exploratory feedback is not a certification gate for every development checkpoin
 See [acceptance gates](../GATE.md), [qualification journeys](qualification-journeys.md) and [principles](principles.md).
 
 For multiple installations, select only relevant relationships and scoped dependencies; bind identity, authority, shared resources, compatibility, verification and recovery using [Multi-Installation Architecture](multi-installation/README.md).
+
+Apply practical adoption using [Installation Workflows & Portable Manifests](installation-workflows/README.md).

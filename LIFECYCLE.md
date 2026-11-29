@@ -7,3 +7,5 @@ For adopter evolution use [Installation Lifecycle Architecture](docs/installatio
 Candidate changes live on separate review branches. Merge and release require owner approval. Preserve prior valid license grants, evidence and history; no force updates or silent deletion.
 
 Independent installations evolve independently; revalidate affected relationships and reconcile coordinated effects using [Multi-Installation Architecture](docs/multi-installation/README.md). No relationship implicitly transfers identity, authority or qualification.
+
+For initial adoption use [Installation Workflows & Portable Manifests](docs/installation-workflows/README.md). Initialization is not activation or qualification.

@@ -1,0 +1,115 @@
+{
+  "illustrative": true,
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "schema_version": "1",
+  "description": "Fictional distribution; all pins and content identities are placeholders.",
+  "product": {
+    "id": "fictional-engineering-tool",
+    "version": "v1.0.0"
+  },
+  "distribution": {
+    "id": "dist-01",
+    "repository": "fictional/tool-source",
+    "type": "branch",
+    "ref": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "provenance": "fictional placeholder; not verified"
+  },
+  "architecture": {
+    "layers": [
+      1,
+      2
+    ],
+    "profile": "structured"
+  },
+  "materials": [
+    {
+      "id": "readme",
+      "path": "README.md",
+      "selection": "required",
+      "ownership": "product-controlled",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "mode": "100644"
+    },
+    {
+      "id": "agent",
+      "path": "AGENTS.md",
+      "selection": "conditional",
+      "ownership": "product-controlled",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "mode": "100644",
+      "condition": "layer 2 selected"
+    },
+    {
+      "id": "license",
+      "path": "LICENSE",
+      "selection": "required",
+      "ownership": "product-controlled",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "cccccccccccccccccccccccccccccccccccccccc"
+      },
+      "mode": "100644"
+    },
+    {
+      "id": "notice",
+      "path": "NOTICE.md",
+      "selection": "required",
+      "ownership": "product-controlled",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "dddddddddddddddddddddddddddddddddddddddd"
+      },
+      "mode": "100644"
+    },
+    {
+      "id": "reference-guidance",
+      "path": "reference/review.md",
+      "selection": "optional",
+      "ownership": "product-controlled",
+      "content_identity": {
+        "algorithm": "git-sha1-blob",
+        "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "mode": "100644",
+      "role": "ordinary-reference-guidance"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "state/foreign-ledger.json",
+      "reason": "foreign adopter state"
+    },
+    {
+      "path": "configuration/private.json",
+      "reason": "private configuration"
+    }
+  ],
+  "licenses": {
+    "paths": [
+      "LICENSE",
+      "NOTICE.md"
+    ],
+    "status": "fictional; terms not assessed"
+  },
+  "entrypoints": {
+    "documentation": "README.md",
+    "agent_contract": "AGENTS.md",
+    "verification": "README.md",
+    "lifecycle": "README.md"
+  },
+  "dependencies": [],
+  "preservation_policy": "exclude foreign state; retain adopter values and reconcile local modifications"
+}
