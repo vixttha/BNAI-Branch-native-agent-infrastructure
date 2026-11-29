@@ -1,0 +1,11 @@
+{
+  "illustrative": true,
+  "schema_version": "1",
+  "operation_id": "OP-001",
+  "installation_id": "example-installation-001",
+  "operation": "update-record",
+  "target": "FEATURE-001",
+  "expected_revision": 10,
+  "status": "outcome_unknown",
+  "evidence": []
+}
