@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.8 — Multi-Installation Architecture (candidate)
+- Define fifteen approved decisions and invariants, eight relationship types, twelve cooperation responsibilities, eight coordination responsibilities, independent topology, discovery, dependencies, compatibility, authority, information, contention, conflicts, recovery and lifecycle revalidation.
+- Add three profiles, five fictional examples and three linked illustrative records. Add bounded structural checks; no runtime, mandatory interface, new dependency or executed cooperation claim.
+- Cooperative issue #20; preserve separate issues #5, #10 and #11 and prior evidence.
+
 ## v0.0.0.3.7 — Installation Lifecycle Architecture (candidate)
 - Document fifteen owner-approved decisions, six lifecycle boundaries, five descriptive states, fourteen activities, twelve operation responsibilities and fifteen invariants.
 - Define initialization, readiness, maintenance, compatibility, ownership-aware upgrades, migration, revision safeguards, recovery, suspension, continuity, retirement and evidence; add four fictional examples and three linked planning records.

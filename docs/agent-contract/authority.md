@@ -39,3 +39,5 @@ Represent through suitable existing mechanisms; no universal database or schema.
 6. Verify effects and retain appropriate evidence. Recheck changed state before later mutations.
 
 Routine authorized edits or tests inside an approved assignment do not require per-file approvals unless an applicable constraint requires them. A changed target, expanded scope or expired delegation may require a new decision. Engineering acceptance is not production approval. For BNAI maintenance, owner approval of exact integration remains reserved. See [workflows](workflows.md) and [continuity](continuity.md).
+
+For cross-installation operations apply [independent operation authority](../multi-installation/authority.md). Requests and relationships do not confer permission; verify the applicable requester, provider and target constraints.

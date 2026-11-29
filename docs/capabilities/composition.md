@@ -25,7 +25,7 @@ Describe ordering, input/output mappings, compatibility, permitted effects, reso
 | Environment | Compatible compute or storage |
 | Authority | Valid delegation or required approval |
 
-Identify required vs optional dependencies, compatible revisions, actual availability, boundaries and missing-dependency disposition. Detect unresolved cycles or unavailable mandatory prerequisites before affected execution; do not auto-install, buy services, grant permissions or activate other products. Cross-installation dependency resolution is future scope. See [discovery](discovery.md), [execution models](execution-models.md) and [persistent-state concurrency](../persistent-state/concurrency.md).
+Identify required vs optional dependencies, compatible revisions, actual availability, boundaries and missing-dependency disposition. Detect unresolved cycles or unavailable mandatory prerequisites before affected execution; do not auto-install, buy services, grant permissions or activate other products. For cross-installation dependencies and coordination, apply [Multi-Installation Architecture](../multi-installation/README.md). See [discovery](discovery.md), [execution models](execution-models.md) and [persistent-state concurrency](../persistent-state/concurrency.md).
 
 ## Illustrative composition
 

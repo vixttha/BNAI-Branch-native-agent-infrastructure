@@ -1,0 +1,48 @@
+{
+  "illustrative": true,
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "description": "Fictional planned request, no actual permission or effects.",
+  "request_id": "request-01",
+  "workflow_id": "workflow-01",
+  "operation_id": "operation-01",
+  "relationship_id": "relationship-01",
+  "requester": {
+    "namespace": "fictional-example",
+    "installation_id": "development-01",
+    "product_id": "example-development",
+    "repository": "fictional/example-project",
+    "canonical_branch": "development-installation",
+    "installation_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "distribution_revision": "dddddddddddddddddddddddddddddddddddddddd",
+    "state_revision": "ffffffffffffffffffffffffffffffffffffffff"
+  },
+  "provider": {
+    "namespace": "fictional-example",
+    "installation_id": "catalog-01",
+    "product_id": "example-catalog",
+    "repository": "fictional/example-project",
+    "canonical_branch": "catalog-installation",
+    "installation_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "distribution_revision": "cccccccccccccccccccccccccccccccccccccccc",
+    "state_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "capability": "feature.read",
+  "target": {
+    "repository": "fictional/example-project",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "compatibility": "unknown",
+  "information_boundary": "read only authorized feature definition; no unrelated disclosure",
+  "expected_effects": [
+    "read feature definition"
+  ],
+  "safeguards": "verify bindings and authority, re-pin on drift; no mutation",
+  "disposition": "planned; block dependent work if unavailable or unknown"
+}

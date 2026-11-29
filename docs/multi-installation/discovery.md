@@ -1,0 +1,7 @@
+# Discovery and namespaced addressing
+
+Use direct references, targeted branch inspection, accessible enumeration, optional indexes or relationship traversal. Verify the actual installation metadata, branch revision, target, coverage and pagination. Reconcile duplicate identities, stale indexes and absent state. An index is a discovery hint, not authority or proof. Retain discovered, partial, conflicting, inaccessible and not an installation classifications from [installation discovery](../installation/discovery.md). Partial or inaccessible coverage cannot establish absence.
+
+Resolve applicable address responsibilities: namespace, stable installation ID, product ID, repository binding (provider-stable identity where possible), canonical branch, exact installation revision, installed distribution revision, state revision, capability ID and target binding. A minimal reference can omit fields not needed for its purpose; consequential effects require the applicable verified bindings. Mutable locators are not revision pins. Distinguish each revision role; do not embed a Git commit's own future SHA in itself. Verified rename preserves continuity; an independent clone does not inherit identity. No fixed syntax, global ID service or mandatory registry.
+
+Separate installation discovery from product, installation and session capability discovery; availability, readiness and authority are independent. Re-pin affected evidence when bindings move. See [identity](../installation/identity.md) and [relationships](relationships.md).

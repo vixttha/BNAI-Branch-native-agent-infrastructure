@@ -1,0 +1,101 @@
+{
+  "illustrative": true,
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "description": "Fictional planned operations; recovery conditions are hypothetical, not receipts.",
+  "workflow_id": "workflow-01",
+  "participants": [
+    {
+      "namespace": "fictional-example",
+      "installation_id": "catalog-01",
+      "product_id": "example-catalog",
+      "repository": "fictional/example-project",
+      "canonical_branch": "catalog-installation",
+      "installation_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "distribution_revision": "cccccccccccccccccccccccccccccccccccccccc",
+      "state_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "namespace": "fictional-example",
+      "installation_id": "development-01",
+      "product_id": "example-development",
+      "repository": "fictional/example-project",
+      "canonical_branch": "development-installation",
+      "installation_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "distribution_revision": "dddddddddddddddddddddddddddddddddddddddd",
+      "state_revision": "ffffffffffffffffffffffffffffffffffffffff"
+    }
+  ],
+  "target": {
+    "repository": "fictional/example-project",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "operations": [
+    {
+      "id": "operation-01",
+      "request_id": "request-01",
+      "relationship_id": "relationship-01",
+      "installation_id": "catalog-01",
+      "capability": "feature.read",
+      "dependency": "required",
+      "prerequisites": [],
+      "expected_effect": "read definition",
+      "illustrative": true,
+      "authorization": "not_assessed",
+      "execution_status": "not_run",
+      "observed_effects": null,
+      "verification": {
+        "status": "not_run",
+        "evidence": []
+      }
+    },
+    {
+      "id": "operation-02",
+      "relationship_id": "relationship-02",
+      "installation_id": "catalog-01",
+      "capability": "context.read",
+      "dependency": "optional",
+      "prerequisites": [],
+      "expected_effect": "read optional context",
+      "illustrative": true,
+      "authorization": "not_assessed",
+      "execution_status": "not_run",
+      "observed_effects": null,
+      "verification": {
+        "status": "not_run",
+        "evidence": []
+      }
+    },
+    {
+      "id": "operation-03",
+      "installation_id": "development-01",
+      "capability": "assignment.plan",
+      "prerequisites": [
+        "operation-01"
+      ],
+      "optional_inputs": [
+        "operation-02"
+      ],
+      "expected_effect": "prepare advisory assignment plan only",
+      "illustrative": true,
+      "authorization": "not_assessed",
+      "execution_status": "not_run",
+      "observed_effects": null,
+      "verification": {
+        "status": "not_run",
+        "evidence": []
+      }
+    }
+  ],
+  "recovery_conditions": [
+    "If provider revision changes, re-pin and reassess compatibility.",
+    "If actual effect is uncertain, read back and reconcile before repetition.",
+    "Preserve independently verified valid work; block dependent effects until prerequisites verified."
+  ]
+}

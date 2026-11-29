@@ -55,3 +55,5 @@ The proposed design is not proof of installation, agent compatibility or executi
 Exploratory feedback is not a certification gate for every development checkpoint. Select formal qualification only when the owner agrees the relevant capability is sufficiently mature, the target and scope are defined, and the evidence can be observed. Never relabel blocked or unrun tests as passing. Preserve previous evidence, defer unresolved qualification explicitly and revalidate affected claims when scope or revisions change. No automatic maturity claim or mandatory model, harness, runtime or paid compute follows from these stages.
 
 See [acceptance gates](../GATE.md), [qualification journeys](qualification-journeys.md) and [principles](principles.md).
+
+For multiple installations, select only relevant relationships and scoped dependencies; bind identity, authority, shared resources, compatibility, verification and recovery using [Multi-Installation Architecture](multi-installation/README.md).

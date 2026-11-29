@@ -19,3 +19,5 @@ Resolve installation Git SHA externally and pin reads there. Do not embed a comm
 The [illustrative manifest](../examples/installation-manifest.json) uses fictional repository names and a fictional full-length commit. It is not a universal schema, authority grant, tested installation or command. Layer choices are descriptive; schema version identifies the example format only.
 
 For missing identity or provenance, use [discovery classifications](discovery.md), report missing information and block affected writes. Owner authorization and provider enforcement remain separate.
+
+Resolve cross-installation references using [namespaced addressing](../multi-installation/discovery.md); a shared owner, repository or branch name does not establish identity or authority.

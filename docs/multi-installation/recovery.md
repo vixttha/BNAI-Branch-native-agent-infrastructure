@@ -1,0 +1,5 @@
+# Partial and uncertain effects
+
+Reuse the ten [capability failure classifications](../capabilities/failures.md) and OP-01–05 [repetition semantics](../persistent-state/operations.md). Correlate workflow and operation identities with actual completed, failed, incomplete, stale and unknown effects. Preserve valid independent completed work and its evidence; block dependent effects. A lost response is unknown, not failure or success.
+
+Read back the actual target and recipient before retry. Recheck authority, compatibility, current revisions and prerequisites; reconcile remaining work and revalidate affected evidence when revisions change. Resume only verified remaining safe work. Do not blindly roll back, repeat completed external effects or resubmit stale requests. Compensation needs its own applicable permission and verification. A successful local operation is not workflow completion. No cross-system atomicity unless a real mechanism provides it. See [state recovery](../persistent-state/recovery.md).

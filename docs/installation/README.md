@@ -95,3 +95,5 @@ Descriptive vocabulary, not a mandatory state machine. Activation, suspension, r
 | Select a layout | [Profiles](profiles.md) |
 
 Layouts and manifests are illustrative. No actual installation, behavioral trial or cross-harness result is claimed. Detailed state algorithms, migrations, adapters and shared-branch extensions remain future scope.
+
+For coexistence and cooperation of independently bound installations, see [Multi-Installation Architecture](../multi-installation/README.md).
