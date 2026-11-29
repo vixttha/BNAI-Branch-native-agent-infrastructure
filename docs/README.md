@@ -32,3 +32,5 @@
 Read [Multi-Installation Architecture](multi-installation/README.md) for independent installation cooperation, relationships, authority and recovery.
 
 For human/agent adoption and portable manifests read [Installation Workflows & Portable Manifests](installation-workflows/README.md).
+
+For scoped adopter assessment read [Reusable Adopter Conformance](adopter-conformance/README.md).

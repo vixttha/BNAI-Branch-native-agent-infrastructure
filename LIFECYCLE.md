@@ -9,3 +9,5 @@ Candidate changes live on separate review branches. Merge and release require ow
 Independent installations evolve independently; revalidate affected relationships and reconcile coordinated effects using [Multi-Installation Architecture](docs/multi-installation/README.md). No relationship implicitly transfers identity, authority or qualification.
 
 For initial adoption use [Installation Workflows & Portable Manifests](docs/installation-workflows/README.md). Initialization is not activation or qualification.
+
+For scoped conformance conclusions, use [Reusable Adopter Conformance](docs/adopter-conformance/README.md): retain original historical results and revalidate affected claims after relevant changes; do not infer activation or qualification from installation or structural CI.

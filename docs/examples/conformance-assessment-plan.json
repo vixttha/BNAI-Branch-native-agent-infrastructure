@@ -1,0 +1,111 @@
+{
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "format_version": "1",
+  "specification": {
+    "id": "fictional-catalog-conformance",
+    "version": "1"
+  },
+  "reference": {
+    "repository": "fictional/bnai-reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "product": {
+    "id": "fictional-catalog-tool",
+    "version": "1.0.0"
+  },
+  "distribution": {
+    "repository": "fictional/catalog-source",
+    "revision": "2222222222222222222222222222222222222222"
+  },
+  "architecture": {
+    "profile": "structured",
+    "layers": [
+      1,
+      2
+    ]
+  },
+  "claim": {
+    "id": "bounded-catalog-claim",
+    "scope": "Identity, selected Layer 2 contract discovery, and declared deterministic index output only",
+    "full_installation": false
+  },
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "conformance-assessment-plan",
+  "assessment_id": "fictional-assessment-01",
+  "installation": {
+    "id": "fictional-install-01",
+    "namespace": "fictional/adopter",
+    "repository": "fictional/adopter",
+    "branch": "Catalog-Tool"
+  },
+  "target": {
+    "repository": "fictional/adopter",
+    "branch": "Catalog-Tool",
+    "baseline": "3333333333333333333333333333333333333333",
+    "state_revision": "4444444444444444444444444444444444444444"
+  },
+  "coverage": [
+    {
+      "check_id": "identity",
+      "check_version": "1",
+      "classification": "foundational",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "rationale": "applicable in fictional bounded claim: independent installation within claim"
+    },
+    {
+      "check_id": "contract-discovery",
+      "check_version": "1",
+      "classification": "conditional",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "rationale": "applicable in fictional bounded claim: Layer 2 selected"
+    },
+    {
+      "check_id": "native-skill",
+      "check_version": "1",
+      "classification": "conditional",
+      "significance": "mandatory",
+      "applicability": "not-applicable",
+      "rationale": "fictional design selects Layers 1 + 2 only; no Layer 3 native skill"
+    },
+    {
+      "check_id": "deterministic-index",
+      "check_version": "1",
+      "classification": "product-specific",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "rationale": "applicable in fictional bounded claim: product declares deterministic index output"
+    }
+  ],
+  "selected_checks": [
+    "identity",
+    "contract-discovery",
+    "deterministic-index"
+  ],
+  "fixtures": [
+    {
+      "id": "fictional-catalog-fixture",
+      "version": "1",
+      "origin": "fictional reproducible canonical records A and B; no actual generated fixture",
+      "initial_state": "two canonical records A and B, adopter notes, no generated index",
+      "ownership": "canonical records and notes adopter-controlled; generated index generated",
+      "isolation": "proposed isolated synthetic fixture; not created",
+      "inputs": "records A and B with stable IDs, generator v1",
+      "expected_effects": "index sorted by ID with fixed serialization and resolvable references; canonical records and notes unchanged",
+      "negative_conditions": "missing reference or unexpected modification",
+      "cleanup": "only separately authorized fixture cleanup",
+      "privacy": "synthetic only"
+    }
+  ],
+  "candidate_evidence": [],
+  "execution_profile": "proposed read-only inspection plus separately authorized isolated public runner fixture; no actual execution",
+  "intended_effects": "read-only inspection and proposed isolated fixture only",
+  "safeguards": "not assessed; actual authority and isolation required before any work",
+  "recovery": "read actual effects before retry; stop if unknown",
+  "actual_revisions": null
+}

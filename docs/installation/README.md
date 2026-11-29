@@ -99,3 +99,5 @@ Layouts and manifests are illustrative. No actual installation, behavioral trial
 For coexistence and cooperation of independently bound installations, see [Multi-Installation Architecture](../multi-installation/README.md).
 
 For practical human/agent adoption see [Installation Workflows & Portable Manifests](../installation-workflows/README.md). Existing identities, invariants and profiles remain unchanged.
+
+For assessment of applicable responsibilities use [Reusable Adopter Conformance](../adopter-conformance/README.md). Installation architecture and identity requirements remain unchanged.

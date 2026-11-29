@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.10 — Reusable Adopter Conformance (candidate)
+- Define eighteen approved decisions, fourteen domains, sixteen check responsibilities, twelve scenario families, ten assessment responsibilities, sixteen invariants and three logical records; preserve existing journeys, evidence categories and five result values.
+- Reuse three profiles; add five fictional examples, three linked unexecuted illustrative records and two additive structural checks. No universal framework, actual adopter execution or advanced qualification.
+- Cooperative issue #11; preserve issue #5, prior architecture, licensing and historical evidence.
+
 ## v0.0.0.3.9 — Installation Workflows & Portable Manifests (candidate)
 - Define fifteen approved decisions, twelve invariants, eighteen manifest responsibilities, twelve shared workflow responsibilities, three logical records, human and agent procedures, revision-bound preview, file safety, preservation, publication and recovery.
 - Reuse three installation profiles; add five fictional examples, three linked illustrative records and two additive structural checks. No actual installation, mandatory schema/runtime or advanced qualification.

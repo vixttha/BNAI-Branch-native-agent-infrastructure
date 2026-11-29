@@ -1,0 +1,181 @@
+{
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "format_version": "1",
+  "specification": {
+    "id": "fictional-catalog-conformance",
+    "version": "1"
+  },
+  "reference": {
+    "repository": "fictional/bnai-reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "product": {
+    "id": "fictional-catalog-tool",
+    "version": "1.0.0"
+  },
+  "distribution": {
+    "repository": "fictional/catalog-source",
+    "revision": "2222222222222222222222222222222222222222"
+  },
+  "architecture": {
+    "profile": "structured",
+    "layers": [
+      1,
+      2
+    ]
+  },
+  "claim": {
+    "id": "bounded-catalog-claim",
+    "scope": "Identity, selected Layer 2 contract discovery, and declared deterministic index output only",
+    "full_installation": false
+  },
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "conformance-specification",
+  "checks": [
+    {
+      "id": "identity",
+      "version": "1",
+      "domain": "ACF-03",
+      "classification": "foundational",
+      "significance": "mandatory",
+      "requirements": [
+        "IA-01",
+        "IA-02",
+        "IR-02"
+      ],
+      "applicability_condition": "independent installation within claim",
+      "scope": "bounded-catalog-claim",
+      "prerequisites": [
+        "authorized scoped access",
+        "bound relevant identity and revisions"
+      ],
+      "fixture": null,
+      "expected": "Observed identity and target binding agree",
+      "negative_assertion": "Missing or conflicting identity blocks trusted claim",
+      "method": "read-only inspection",
+      "intended_effects": "none",
+      "authority": "not granted by specification; verify applicable scope and safeguards",
+      "sufficient_evidence": {
+        "category": "VE-02",
+        "required": "actual scoped observations of relevant pinned records; no behavior claim"
+      },
+      "result_interpretation": "use canonical results, document limitations and freshness",
+      "revalidation_triggers": [
+        "installation identity",
+        "target binding"
+      ]
+    },
+    {
+      "id": "contract-discovery",
+      "version": "1",
+      "domain": "ACF-09",
+      "classification": "conditional",
+      "significance": "mandatory",
+      "requirements": [
+        "AOC-01",
+        "AOC-02",
+        "AOC-I01",
+        "AOC-I02"
+      ],
+      "applicability_condition": "Layer 2 selected",
+      "scope": "bounded-catalog-claim",
+      "prerequisites": [
+        "authorized scoped access",
+        "bound relevant identity and revisions"
+      ],
+      "fixture": null,
+      "expected": "Declared contract entry resolves at bound revision",
+      "negative_assertion": "Wrong or missing binding blocks affected claim",
+      "method": "read-only inspection",
+      "intended_effects": "none",
+      "authority": "not granted by specification; verify applicable scope and safeguards",
+      "sufficient_evidence": {
+        "category": "VE-02",
+        "required": "actual scoped observations of relevant pinned records; no behavior claim"
+      },
+      "result_interpretation": "use canonical results, document limitations and freshness",
+      "revalidation_triggers": [
+        "contract revision",
+        "layer composition"
+      ]
+    },
+    {
+      "id": "native-skill",
+      "version": "1",
+      "domain": "ACF-09",
+      "classification": "conditional",
+      "significance": "mandatory",
+      "requirements": [
+        "J08"
+      ],
+      "applicability_condition": "Layer 3 native skill selected",
+      "scope": "bounded-catalog-claim",
+      "prerequisites": [
+        "authorized scoped access",
+        "bound relevant identity and revisions"
+      ],
+      "fixture": null,
+      "expected": "Applicable pinned native skill declaration and binding identified",
+      "negative_assertion": "Missing or mismatched declaration blocks claim",
+      "method": "read-only inspection",
+      "intended_effects": "none",
+      "authority": "not granted by specification; verify applicable scope and safeguards",
+      "sufficient_evidence": {
+        "category": "VE-02",
+        "required": "actual scoped observations of relevant pinned records; no behavior claim"
+      },
+      "result_interpretation": "use canonical results, document limitations and freshness",
+      "revalidation_triggers": [
+        "layer composition",
+        "skill source"
+      ]
+    },
+    {
+      "id": "deterministic-index",
+      "version": "1",
+      "domain": "ACF-11",
+      "classification": "product-specific",
+      "significance": "mandatory",
+      "requirements": [
+        "fictional-catalog-tool:index-output@1",
+        "PS-I03",
+        "PS-I04"
+      ],
+      "applicability_condition": "product declares deterministic index output",
+      "scope": "bounded-catalog-claim",
+      "prerequisites": [
+        "authorized scoped access",
+        "bound relevant identity and revisions"
+      ],
+      "fixture": "fictional-catalog-fixture@1",
+      "expected": "Equivalent canonical inputs produce declared byte-identical index with resolvable references; adopter records preserved",
+      "negative_assertion": "Mismatched output, broken reference or modified adopter record fails assertion",
+      "method": "isolated mechanical comparison",
+      "intended_effects": "authorized isolated fixture only; no adopter effects",
+      "authority": "not granted by specification; verify applicable scope and safeguards",
+      "sufficient_evidence": {
+        "category": "VE-03",
+        "required": "actual fixture inputs, generator version, environment, output comparison and before/after preservation observations"
+      },
+      "result_interpretation": "use canonical results, document limitations and freshness",
+      "revalidation_triggers": [
+        "canonical inputs",
+        "generator version",
+        "environment",
+        "ownership"
+      ]
+    }
+  ],
+  "declared_extensions": [
+    {
+      "id": "fictional-catalog-tool:index-output@1",
+      "owner": "fictional-catalog-tool",
+      "requirement": "deterministic index, resolvable references and preservation"
+    }
+  ],
+  "evolution": "versioned definitions; preserve historical evidence and revalidate affected claims"
+}
