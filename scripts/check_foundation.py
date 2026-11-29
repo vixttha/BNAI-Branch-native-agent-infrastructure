@@ -648,6 +648,26 @@ class FoundationTests(unittest.TestCase):
             if m["selection"] == "conditional":
                 self.assertIn(m["id"], plan["conditions"])
                 self.assertIn(m["id"], selected)
+        # This fictional optional item is ordinary documentation, not a Layer 3 skill.
+        self.assertEqual(source["architecture"]["layers"], [1, 2])
+        self.assertEqual(source["architecture"]["profile"], "structured")
+        guidance = materials["reference-guidance"]
+        self.assertEqual(guidance["selection"], "optional")
+        self.assertEqual(guidance["path"], "reference/review.md")
+        self.assertEqual(guidance["role"], "ordinary-reference-guidance")
+        self.assertIn("reference-guidance", selected)
+        self.assertNotIn("skill", materials)
+        self.assertFalse(any(m["path"].startswith("skills/") for m in materials.values()))
+        guidance_mapping = next(m for m in plan["mappings"]
+                                if m["material_id"] == "reference-guidance")
+        self.assertEqual(guidance_mapping["source_path"], guidance["path"])
+        self.assertEqual(guidance_mapping["destination_path"], guidance["path"])
+        self.assertEqual(guidance_mapping["role"], guidance["role"])
+        self.assertNotIn(guidance["path"], source["entrypoints"].values())
+        example = (ROOT / "docs/installation-workflows/profiles.md").read_text()
+        self.assertIn("optional ordinary reference guidance (`reference/review.md`)", example)
+        self.assertIn("not a native skill or plugin", example)
+        self.assertIn("selects Layers 1 + 2 only", example)
         self.assertEqual(plan["mappings"], installed["intended_material"])
         self.assertEqual([m["material_id"] for m in plan["mappings"]], selected)
         self.assertEqual(source["excluded"], plan["excluded"])

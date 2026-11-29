@@ -45,7 +45,7 @@
     "agent",
     "license",
     "notice",
-    "skill"
+    "reference-guidance"
   ],
   "conditions": {
     "agent": "satisfied in fictional design: layer 2 selected"
@@ -100,16 +100,17 @@
       "action": "add"
     },
     {
-      "material_id": "skill",
-      "source_path": "skills/review.md",
-      "destination_path": "skills/review.md",
+      "material_id": "reference-guidance",
+      "source_path": "reference/review.md",
+      "destination_path": "reference/review.md",
       "content_identity": {
         "algorithm": "git-sha1-blob",
         "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
       },
       "mode": "100644",
       "ownership": "product-controlled",
-      "action": "add"
+      "action": "add",
+      "role": "ordinary-reference-guidance"
     }
   ],
   "excluded": [

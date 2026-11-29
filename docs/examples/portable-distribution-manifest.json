@@ -75,15 +75,16 @@
       "mode": "100644"
     },
     {
-      "id": "skill",
-      "path": "skills/review.md",
+      "id": "reference-guidance",
+      "path": "reference/review.md",
       "selection": "optional",
       "ownership": "product-controlled",
       "content_identity": {
         "algorithm": "git-sha1-blob",
         "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
       },
-      "mode": "100644"
+      "mode": "100644",
+      "role": "ordinary-reference-guidance"
     }
   ],
   "excluded": [
