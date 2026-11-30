@@ -1,0 +1,19 @@
+# Pattern verification and negative cases
+
+RIP-C06. Reuse [VE-01–05](../capabilities/verification.md), [conformance evidence](../adopter-conformance/evidence.md), [results](../adopter-conformance/results.md) and [qualification journeys](../qualification-journeys.md). VE-01 definition review, VE-02 structural verification, VE-03 actual mechanical execution, VE-04 actual interface verification, VE-05 actual behavioral qualification. Categories not stages or ratings. This reference checkpoint uses VE-01/02 only. Design assertions are not executed negative tests; no new journey IDs. Scope actual evidence to target, source/state revisions, environment, operation, effects, expected/observed result, limitations and reviewer independence. Use pass/fail/blocked/not-run/not-applicable with justified applicability and freshness.
+
+| Expected positive assertion | Illustrative negative case | Expected disposition |
+| --- | --- | --- |
+| Bound independent foundation | Wrong identity or collision | Stop affected creation; inspect refs |
+| Minimal adequate layout | Missing mandatory IR | Report gap, not automatic layer addition |
+| Canonical contract and state | Conflicting instructions or owner | Resolve before action |
+| Governed scope | Unapproved merge or stale plan | Refuse affected operation |
+| Current sufficient evidence | Stale CI or provider processing | Block dependent acceptance |
+| Read-only assessment | Requested repair outside scope | Report, no write |
+| Safe repeated maintenance | Lost write response | Reconcile actual effect before retry |
+| Mechanical capability | Missing compute or output collision | Block or refuse; preserve original |
+| Independent cooperation | Denied or missing required provider | Block affected operation; no bypass |
+| Portable recovery | Missing mandatory context or uncertain prior effects | Stop affected continuation |
+| Lifecycle preservation | Unapproved deletion or foreign state overwrite | Refuse; preserve history |
+
+Assess all fourteen responsibilities and eight IR mappings in each blueprint; compare actual definitions and references. Structural checks establish inventory and relationships only; no actual named product, host, installation or journey is qualified. Actual adopter verification remains separately scoped and authorized. Retain historical outcomes and limitations, no transitive qualification.

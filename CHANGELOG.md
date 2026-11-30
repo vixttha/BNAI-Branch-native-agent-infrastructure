@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.13 — Reusable Implementation Patterns
+
+- Add twelve integrated patterns in four problem-oriented families, seven logical contracts, fourteen descriptive responsibilities, six fictional blueprints, ten diagnostic anti-patterns and twelve preservation invariants under RIP-PLAN-001 r1.
+- Reuse existing architecture, independent optional layers and product-specific implementations; no runtime, registry, template, adopter execution or qualification. Add two focused structural methods; preserve previous evidence and methods. Integration and release separately authorized.
+
 ## v0.0.0.3.12 — Cross-Harness Portability Architecture (candidate)
 - Define eighteen approved decisions, seven architectural entities, twelve logical components, seven technical contracts and sixteen invariants; preserve the independent five layers.
 - Describe host-native entry, canonical instructions, context sufficiency, capability mapping, optional packaging, authority rebinding, execution selection and safe fallback, continuity, scoped compatibility and affected revalidation.

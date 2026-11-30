@@ -1126,5 +1126,92 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("read back actual prior effects", handoff["outstanding_dependencies"])
         self.assertEqual(handoff["retry_disposition"], "blocked_until_reconciled")
 
+    def test_implementation_pattern_inventory(self):
+        base = ROOT / "docs/implementation-patterns"
+        families = ("foundation", "persistent-engineering", "operations", "integration-evolution")
+        guides = ("README", "pattern-contract", "selection", *families, "composition",
+                  "blueprints", "adaptation", "anti-patterns", "verification", "lifecycle")
+        read = lambda name: (base / (name + ".md")).read_text()
+        self.assertEqual({p.stem for p in base.glob("*.md")}, set(guides))
+        overview = read("README")
+        def ids(prefix, count):
+            return [f"{prefix}{i:02d}" for i in range(1, count + 1)]
+        for prefix, count in (("RIP-D", 16), ("RIP-C", 7), ("RIP-", 12), ("RIP-I", 12)):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", overview, re.M),
+                             ids(prefix, count))
+        self.assertEqual(re.findall(r"^\| RIP-D\d{2} \| ([A-Z]) \|", overview, re.M), ["C"] * 16)
+        responsibilities = ids("RIP-PC", 14)
+        self.assertEqual(re.findall(r"^\| (RIP-PC\d{2}) \|", read("pattern-contract"), re.M),
+                         responsibilities)
+        pattern_rows = re.findall(r"^\| (RIP-\d{2}) \| ([^|]+?) \| ([^|]+?) \| \[Guide\]\(([^)]+)\) \|$", overview, re.M)
+        self.assertEqual(len(pattern_rows), 12)
+        self.assertEqual([r[1] for r in pattern_rows],
+                         [x for x in ("Foundation", "Persistent engineering", "Operations",
+                                      "Integration and evolution") for _ in range(3)])
+        for idx, family in enumerate(families):
+            content = read(family)
+            headings = re.findall(r"^## (RIP-\d{2}) — (.+)$", content, re.M)
+            expected = pattern_rows[idx * 3:(idx + 1) * 3]
+            self.assertEqual(headings, [(r[0], r[2]) for r in expected])
+            for row in expected:
+                anchor = (row[0] + " — " + row[2]).lower().replace("—", "").replace(" ", "-")
+                self.assertEqual(row[3], family + ".md#" + anchor)
+            for block in re.split(r"^## RIP-\d{2} — .+$", content, flags=re.M)[1:]:
+                fields = re.findall(r"^\| (RIP-PC\d{2}) \| (.+?) \|$", block, re.M)
+                self.assertEqual([x[0] for x in fields], responsibilities)
+                self.assertTrue(all(x[1].strip() for x in fields))
+                self.assertTrue(re.search(r"\]\(\.\./[^)]+\)", dict(fields)["RIP-PC05"]))
+        anti = re.findall(r"^\| (AP-\d{2}) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \|$",
+                          read("anti-patterns"), re.M)
+        self.assertEqual([x[0] for x in anti], ids("AP-", 10))
+        self.assertTrue(all(all(v.strip() for v in row[1:]) for row in anti))
+        for name in guides:
+            if name != "README":
+                self.assertIn(f"]({name}.md)", overview)
+            for link in re.findall(r"\]\(([^)]+)\)", read(name)):
+                if "://" not in link:
+                    target = (base / link.split("#", 1)[0]).resolve()
+                    self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), link)
+        for path, link in (("README.md", "docs/implementation-patterns/README.md"),
+                           ("AGENTS.md", "docs/implementation-patterns/README.md"),
+                           ("GATE.md", "docs/implementation-patterns/README.md"),
+                           ("LIFECYCLE.md", "docs/implementation-patterns/lifecycle.md"),
+                           ("docs/README.md", "implementation-patterns/README.md"),
+                           ("docs/methodology.md", "implementation-patterns/README.md")):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+
+    def test_implementation_pattern_blueprints(self):
+        base = ROOT / "docs/implementation-patterns"
+        content = (base / "blueprints.md").read_text()
+        headings = re.findall(r"^## (BP-\d{2}) — (.+)$", content, re.M)
+        self.assertEqual([x[0] for x in headings], [f"BP-{i:02d}" for i in range(1, 7)])
+        blocks = re.split(r"^## BP-\d{2} — .+$", content, flags=re.M)[1:]
+        expected_layers = ("1 + 2 + 4", "1 + 2 + 3", "1 + 4", "1 + 2 + 3", "1 + 4 + 5", "1 + 2")
+        expected_patterns = ((1, 3, 5, 6, 10, 11), (1, 3, 4, 8, 11), (1, 4, 6, 9, 12),
+                             (2, 3, 7, 8, 11), (1, 6, 9, 11, 12), (1, 3, 7, 8, 12))
+        catalog = set(re.findall(r"^\| (RIP-\d{2}) \|", (base / "README.md").read_text(), re.M))
+        covered = set()
+        for block, layers, refs in zip(blocks, expected_layers, expected_patterns):
+            self.assertEqual(re.findall(r"^Composition: (.+)$", block, re.M), [layers])
+            declared = re.findall(r"^Patterns: (.+)$", block, re.M)
+            self.assertEqual(len(declared), 1)
+            patterns = re.findall(r"\bRIP-\d{2}\b", declared[0])
+            self.assertEqual(patterns, [f"RIP-{i:02d}" for i in refs])
+            self.assertTrue(set(patterns) <= catalog)
+            covered.update(patterns)
+            fields = re.findall(r"^\| (IR-\d{2}) \| (.+?) \|$", block, re.M)
+            self.assertEqual([x[0] for x in fields], [f"IR-{i:02d}" for i in range(1, 9)])
+            self.assertTrue(all(x[1].strip() for x in fields))
+            self.assertRegex(block, r"(?m)^Problem: \S.+$")
+            self.assertRegex(block, r"(?m)^Illustrative layout: \S.+$")
+            self.assertRegex(block, r"(?m)^Operation, authority, recovery and limits: \S.+$")
+            self.assertIn("Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.", block)
+        self.assertEqual(covered, catalog)
+        self.assertIn("optional RIP-10 only", blocks[0])
+        self.assertIn("host-native skill package", blocks[1])
+        self.assertIn("native review skill package", blocks[3])
+        self.assertIn("MCP not required to wrap CLI", blocks[4])
+        self.assertIn("no default rename", blocks[5].lower())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

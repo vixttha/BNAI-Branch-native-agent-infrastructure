@@ -65,3 +65,5 @@ Assess applicable installation responsibilities using [Reusable Adopter Conforma
 Use [Development Planning & Acceptance Architecture](development-planning/README.md) for requirement traceability, work packages, acceptance criteria and evidence-bound gates; independent implementation and flexible representations remain unchanged.
 
 For host-specific mechanisms in steps 3–6 use [Cross-Harness Portability Architecture](cross-harness/README.md). Preserve common semantics, independent host bindings and actual session authority; select only applicable facilities and recover durable context rather than requiring one harness.
+
+Use [Reusable Implementation Patterns](implementation-patterns/README.md) to select and combine existing responsibilities for the actual engineering problem. Apply the smallest adequate composition; fictional blueprints do not constitute implementations or qualification.
