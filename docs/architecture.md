@@ -41,3 +41,5 @@ Use machine-readable discovery and stable structured success/error schemas, mean
 [Guide index](README.md) · [Lifecycle and recovery](lifecycle-guide.md) · [Illustrative interface contract](interface-example.md).
 
 [Multi-Installation Architecture](multi-installation/README.md) extends independent Layer 1 installations with explicit relationships and cross-cutting cooperation contracts; it adds no layer or mandatory runtime.
+
+[Cross-Harness Portability Architecture](cross-harness/README.md) specializes discovery, instruction binding, capability mapping, authority, execution and continuity at the host boundary. It is cross-cutting, not a sixth layer or mandatory adapter.

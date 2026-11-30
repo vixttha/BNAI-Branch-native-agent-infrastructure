@@ -63,3 +63,5 @@ Apply practical adoption using [Installation Workflows & Portable Manifests](ins
 Assess applicable installation responsibilities using [Reusable Adopter Conformance](adopter-conformance/README.md); separate definition, structural evidence, actual product implementation and separately authorized qualification.
 
 Use [Development Planning & Acceptance Architecture](development-planning/README.md) for requirement traceability, work packages, acceptance criteria and evidence-bound gates; independent implementation and flexible representations remain unchanged.
+
+For host-specific mechanisms in steps 3–6 use [Cross-Harness Portability Architecture](cross-harness/README.md). Preserve common semantics, independent host bindings and actual session authority; select only applicable facilities and recover durable context rather than requiring one harness.

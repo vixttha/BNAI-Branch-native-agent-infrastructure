@@ -13,3 +13,5 @@ For initial adoption use [Installation Workflows & Portable Manifests](docs/inst
 For scoped conformance conclusions, use [Reusable Adopter Conformance](docs/adopter-conformance/README.md): retain original historical results and revalidate affected claims after relevant changes; do not infer activation or qualification from installation or structural CI.
 
 For development closure use [planning recovery and synchronization](docs/development-planning/recovery-synchronization.md). Preserve approved definitions and historical evidence, distinguish delivery, engineering acceptance, integration and closure; verify actual issue closure and derived projection separately.
+
+For host changes use [cross-harness continuity](docs/cross-harness/continuity.md). Recover authoritative installation and assignment, rebind current authority and permissions, reconcile actual outstanding effects and refresh affected evidence; a host change alone does not change installation identity or authorize new operations.

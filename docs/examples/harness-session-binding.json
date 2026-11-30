@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "reference": {
+    "product": "fictional-reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "installation": {
+    "product_id": "fictional-doc-audit",
+    "installation_id": "fictional-installation-alpha",
+    "repository": "fictional-example/target",
+    "canonical_branch": "fictional-infrastructure",
+    "source_revision": "2222222222222222222222222222222222222222",
+    "contract_revision": "3333333333333333333333333333333333333333",
+    "state_revision": "4444444444444444444444444444444444444444"
+  },
+  "target": {
+    "repository": "fictional-example/target",
+    "ref": "main",
+    "revision": "5555555555555555555555555555555555555555"
+  },
+  "authorization": "not_granted",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "harness-session-binding",
+  "record_id": "FBIND-01",
+  "host_description_id": "FHOST-DESCRIPTIONS-01",
+  "proposed_host_id": "FHOST-B",
+  "session_id": "FSESSION-B",
+  "actual_session_id": null,
+  "actual_permissions": null,
+  "actual_environment": null,
+  "actual_activation": null,
+  "actual_readiness": "unassessed",
+  "assignment": {
+    "id": "FASSIGN-01",
+    "scope": "hypothetical read-only recovery assessment",
+    "exclusions": [
+      "write",
+      "merge",
+      "install",
+      "release"
+    ]
+  },
+  "mapping": {
+    "capability": "repository inspection",
+    "proposed_interface": "repository-read",
+    "equivalence": "unknown",
+    "availability": "unassessed",
+    "authorization": "not_granted"
+  },
+  "authority_reference": null,
+  "required_context": [
+    "canonical entry",
+    "assignment",
+    "authority",
+    "current state and evidence"
+  ]
+}

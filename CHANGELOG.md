@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.12 — Cross-Harness Portability Architecture (candidate)
+- Define eighteen approved decisions, seven architectural entities, twelve logical components, seven technical contracts and sixteen invariants; preserve the independent five layers.
+- Describe host-native entry, canonical instructions, context sufficiency, capability mapping, optional packaging, authority rebinding, execution selection and safe fallback, continuity, scoped compatibility and affected revalidation.
+- Add three illustrative profiles, six fictional scenarios, three linked unexecuted records and two additive structural methods. Cooperative issue #26, CHP-PLAN-001 r1; preserve #5, earlier architecture, evidence and licensing. No mandatory runtime or actual harness/adopter qualification.
+
 ## v0.0.0.3.11 — Development Planning & Acceptance Architecture (candidate)
 - Define twenty approved decisions, eight derived requirement groups, twelve planning components, sixteen ACC and sixteen WPC responsibilities, four progress dimensions, eight gates and three logical records.
 - Add six fictional scenarios, three linked unexecuted illustrative records and two additive structural checks. Separate delivery, engineering acceptance, production authority, verification and closure; preserve historical definitions and reconcile derived progress.

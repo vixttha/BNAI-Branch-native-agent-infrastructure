@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "reference": {
+    "product": "fictional-reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "installation": {
+    "product_id": "fictional-doc-audit",
+    "installation_id": "fictional-installation-alpha",
+    "repository": "fictional-example/target",
+    "canonical_branch": "fictional-infrastructure",
+    "source_revision": "2222222222222222222222222222222222222222",
+    "contract_revision": "3333333333333333333333333333333333333333",
+    "state_revision": "4444444444444444444444444444444444444444"
+  },
+  "target": {
+    "repository": "fictional-example/target",
+    "ref": "main",
+    "revision": "5555555555555555555555555555555555555555"
+  },
+  "authorization": "not_granted",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "cross-harness-handoff",
+  "record_id": "FHANDOFF-01",
+  "host_description_id": "FHOST-DESCRIPTIONS-01",
+  "receiving_binding_id": "FBIND-01",
+  "prior_host_id": "FHOST-A",
+  "prior_session_id": "FSESSION-A",
+  "receiving_host_id": "FHOST-B",
+  "receiving_session_id": "FSESSION-B",
+  "assignment_id": "FASSIGN-01",
+  "hypothetical_scenario": {
+    "prior_operation": "possible repository write with lost response",
+    "status": "uncertain",
+    "observed": false
+  },
+  "actual_prior_operation": null,
+  "actual_workflow_position": null,
+  "actual_authority": null,
+  "actual_verified_evidence": [],
+  "outstanding_dependencies": [
+    "verify current identity and revisions",
+    "verify applicable authority",
+    "read back actual prior effects",
+    "establish writer safeguards"
+  ],
+  "retry_disposition": "blocked_until_reconciled",
+  "next_proposed_action": "authorized readback only after current access and scope established",
+  "next_authorized_action": null
+}
