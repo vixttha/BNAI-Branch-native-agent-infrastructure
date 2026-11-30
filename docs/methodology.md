@@ -59,3 +59,5 @@ See [acceptance gates](../GATE.md), [qualification journeys](qualification-journ
 For multiple installations, select only relevant relationships and scoped dependencies; bind identity, authority, shared resources, compatibility, verification and recovery using [Multi-Installation Architecture](multi-installation/README.md).
 
 Apply practical adoption using [Installation Workflows & Portable Manifests](installation-workflows/README.md).
+
+Assess applicable installation responsibilities using [Reusable Adopter Conformance](adopter-conformance/README.md); separate definition, structural evidence, actual product implementation and separately authorized qualification.

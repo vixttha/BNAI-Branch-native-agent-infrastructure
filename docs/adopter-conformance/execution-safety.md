@@ -1,0 +1,7 @@
+# Execution and safety
+
+Use [existing execution profiles](../execution.md), [authority](../agent-contract/authority.md), [concurrency](../persistent-state/concurrency.md) and [publication](../installation-workflows/publication.md). A product defines suitable authorized execution; no mandatory GitHub Actions, CLI, MCP, provider or runtime follows. Standard free GitHub-hosted public runners are the sole reference CI profile for this checkpoint. Authorized read-only connector assessment needs no runner; it cannot claim arbitrary code execution.
+
+Before access establish applicable read scope; before fixture mutation establish actual target, identity, revision, operation-specific authority, isolation, permissions, effects, cost/privacy limits and actual safeguards. Tool availability, fixture metadata and CI permissions do not grant owner authority. A read-before-write is not an atomic publication guard. If required protection cannot be established, stop affected execution and record the limitation.
+
+Use [OP-01–05](../persistent-state/operations.md) for repetition, ambiguous responses and recovery. Temporary fixture creation, cleanup and external effects must stay within authorized scope; no live adopter writes or cross-project mutation. Preserve unrelated information and actual receipts. No private inputs in public jobs, unapproved paid compute, destructive tests or automatic privilege expansion. Reference structural checks only, not actual adopter execution or qualification.

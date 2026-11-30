@@ -1,0 +1,156 @@
+{
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "format_version": "1",
+  "specification": {
+    "id": "fictional-catalog-conformance",
+    "version": "1"
+  },
+  "reference": {
+    "repository": "fictional/bnai-reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "product": {
+    "id": "fictional-catalog-tool",
+    "version": "1.0.0"
+  },
+  "distribution": {
+    "repository": "fictional/catalog-source",
+    "revision": "2222222222222222222222222222222222222222"
+  },
+  "architecture": {
+    "profile": "structured",
+    "layers": [
+      1,
+      2
+    ]
+  },
+  "claim": {
+    "id": "bounded-catalog-claim",
+    "scope": "Identity, selected Layer 2 contract discovery, and declared deterministic index output only",
+    "full_installation": false
+  },
+  "authorization": "not_assessed",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "conformance-assessment-record",
+  "assessment_id": "fictional-assessment-01",
+  "installation": {
+    "id": "fictional-install-01",
+    "namespace": "fictional/adopter",
+    "repository": "fictional/adopter",
+    "branch": "Catalog-Tool"
+  },
+  "target": {
+    "repository": "fictional/adopter",
+    "branch": "Catalog-Tool",
+    "baseline": "3333333333333333333333333333333333333333",
+    "state_revision": "4444444444444444444444444444444444444444"
+  },
+  "coverage": [
+    {
+      "check_id": "identity",
+      "check_version": "1",
+      "classification": "foundational",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "rationale": "applicable in fictional bounded claim: independent installation within claim"
+    },
+    {
+      "check_id": "contract-discovery",
+      "check_version": "1",
+      "classification": "conditional",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "rationale": "applicable in fictional bounded claim: Layer 2 selected"
+    },
+    {
+      "check_id": "native-skill",
+      "check_version": "1",
+      "classification": "conditional",
+      "significance": "mandatory",
+      "applicability": "not-applicable",
+      "rationale": "fictional design selects Layers 1 + 2 only; no Layer 3 native skill"
+    },
+    {
+      "check_id": "deterministic-index",
+      "check_version": "1",
+      "classification": "product-specific",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "rationale": "applicable in fictional bounded claim: product declares deterministic index output"
+    }
+  ],
+  "results": [
+    {
+      "check_id": "identity",
+      "check_version": "1",
+      "applicability": "applicable",
+      "significance": "mandatory",
+      "rationale": "applicable in fictional bounded claim: independent installation within claim",
+      "result": "not-run",
+      "expected": "Observed identity and target binding agree",
+      "observed": null,
+      "evidence": [],
+      "freshness": "unresolved",
+      "uncertainty": "fictional unexecuted assessment; no actual observations"
+    },
+    {
+      "check_id": "contract-discovery",
+      "check_version": "1",
+      "applicability": "applicable",
+      "significance": "mandatory",
+      "rationale": "applicable in fictional bounded claim: Layer 2 selected",
+      "result": "not-run",
+      "expected": "Declared contract entry resolves at bound revision",
+      "observed": null,
+      "evidence": [],
+      "freshness": "unresolved",
+      "uncertainty": "fictional unexecuted assessment; no actual observations"
+    },
+    {
+      "check_id": "native-skill",
+      "check_version": "1",
+      "applicability": "not-applicable",
+      "significance": "mandatory",
+      "rationale": "fictional design selects Layers 1 + 2 only; no Layer 3 native skill",
+      "result": "not-applicable",
+      "expected": "Applicable pinned native skill declaration and binding identified",
+      "observed": null,
+      "evidence": [],
+      "freshness": "unresolved",
+      "uncertainty": "fictional unexecuted assessment; no actual observations"
+    },
+    {
+      "check_id": "deterministic-index",
+      "check_version": "1",
+      "applicability": "applicable",
+      "significance": "mandatory",
+      "rationale": "applicable in fictional bounded claim: product declares deterministic index output",
+      "result": "not-run",
+      "expected": "Equivalent canonical inputs produce declared byte-identical index with resolvable references; adopter records preserved",
+      "observed": null,
+      "evidence": [],
+      "freshness": "unresolved",
+      "uncertainty": "fictional unexecuted assessment; no actual observations"
+    }
+  ],
+  "actual_revisions": null,
+  "actual_environment": null,
+  "reviewer": null,
+  "independence": "not_assessed",
+  "limitations": [
+    "fictional pins",
+    "not authorized or executed",
+    "bounded claim only"
+  ],
+  "overall": {
+    "conclusion": "assessment incomplete; conformance not established",
+    "established": false,
+    "reasons": [
+      "applicable mandatory checks not-run",
+      "no actual evidence"
+    ]
+  }
+}

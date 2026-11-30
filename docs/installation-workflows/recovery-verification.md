@@ -5,3 +5,5 @@ Reuse [OP-01–05](../persistent-state/operations.md), [lifecycle verification](
 Repeated request: discover existing instance; verified no-op, authorized repair, existing upgrade procedure or separately authorized new identity; conflict blocks affected operation. Unknown response: inspect actual effects and correlate identity; preserve verified independent work, recheck authorization, compatibility, revisions and safeguards, resume only remaining safe work. Retry only when absence or safe repetition established. No automatic deletion, migration, compensation or recreation. Compensation separately authorized/verified. Initialization is not activation, readiness or qualification.
 
 Reference checkpoint VE-01/02 only. Actual installation verification belongs to authorized operations; no VE-03 installer execution, VE-04 live interface or VE-05 behavioral claim. Issue #11 reusable adopter conformance separate.
+
+For reusable assessment of recovery and other applicable responsibilities see [conformance evidence](../adopter-conformance/evidence.md) and [scenario families](../adopter-conformance/scenarios.md).

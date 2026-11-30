@@ -51,3 +51,5 @@ Practical application of Layer 1 [Installation Architecture](../installation/REA
 - [profiles](profiles.md)
 
 All eight installation responsibilities remain applicable; layers 2–5 independently optional. Definition and structural verification only; issue #11 reusable adopter conformance and issue #5 VIB compatibility remain separate. No actual installation or advanced qualification.
+
+Assess applicable installation-workflow responsibilities using [Reusable Adopter Conformance](../adopter-conformance/README.md); plans and illustrative records are not actual execution evidence.

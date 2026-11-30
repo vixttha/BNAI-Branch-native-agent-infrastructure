@@ -713,5 +713,135 @@ class FoundationTests(unittest.TestCase):
             self.assertEqual(deviation["intended_retained_identity"], saved["expected_identity"])
             self.assertIsNone(deviation["observed_identity"])
 
+
+    def test_adopter_conformance_inventory(self):
+        base = ROOT / "docs/adopter-conformance"
+        read = lambda name: (base / (name + ".md")).read_text()
+        for name, prefix, count in (
+            ("README", "ACF-D", 18), ("README", "ACF-I", 16),
+            ("domains", "ACF-", 14), ("check-contract", "CCD-", 16),
+            ("scenarios", "ACS-", 12),
+        ):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", read(name), re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        guides = ("applicability", "check-contract", "domains", "scenarios",
+                  "fixtures", "execution-safety", "evidence", "results",
+                  "records", "extensions", "revalidation")
+        self.assertEqual({p.stem for p in base.glob("*.md")}, {"README", *guides})
+        for name in guides:
+            self.assertIn(f"]({name}.md)", read("README"))
+        self.assertEqual(re.findall(r"^(\d+)\. \*\*", read("README"), re.M),
+                         [str(i) for i in range(1, 11)])
+        self.assertEqual(re.findall(r"^\| Profile [ABC] — (\w+) \|", read("records"), re.M),
+                         ["Minimal", "Structured", "Extended"])
+        self.assertEqual(re.findall(r"^## Example ([A-E]) —", read("records"), re.M), list("ABCDE"))
+        self.assertEqual(re.findall(r"^\| (Conformance specification|Conformance assessment plan|Conformance assessment record) \|",
+                                    read("records"), re.M),
+                         ["Conformance specification", "Conformance assessment plan", "Conformance assessment record"])
+        journeys = set(re.findall(r"^### (J\d{2}) —", (ROOT / "docs/qualification-journeys.md").read_text(), re.M))
+        expected = ("J04", "J04, J05", "J05", "J04, J11, J13", "J01, J11", "J04",
+                    "J03, J04, J13", "J03, J04", "J04, J13", "J04, J14", "J04, J14", "J05, J14")
+        rows = re.findall(r"^\| ACS-\d{2} \|[^|]+\|[^|]+\| ([^|]+) \|$", read("scenarios"), re.M)
+        self.assertEqual(tuple(rows), expected)
+        for row in rows:
+            self.assertTrue(set(row.split(", ")) <= journeys)
+        for name in ("README", *guides):
+            for link in re.findall(r"\]\(([^)]+)\)", read(name)):
+                if "://" not in link:
+                    target = (base / link.split("#", 1)[0]).resolve()
+                    self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), link)
+        for path, link in (
+            ("README.md", "docs/adopter-conformance/README.md"),
+            ("AGENTS.md", "docs/adopter-conformance/README.md"),
+            ("GATE.md", "docs/adopter-conformance/README.md"),
+            ("LIFECYCLE.md", "docs/adopter-conformance/README.md"),
+            ("docs/README.md", "adopter-conformance/README.md"),
+            ("docs/methodology.md", "adopter-conformance/README.md"),
+            ("docs/installation/README.md", "../adopter-conformance/README.md"),
+            ("docs/installation-workflows/README.md", "../adopter-conformance/README.md"),
+            ("docs/installation-workflows/recovery-verification.md", "../adopter-conformance/evidence.md"),
+            ("docs/capabilities/verification.md", "../adopter-conformance/evidence.md"),
+            ("docs/installation-lifecycle/verification.md", "../adopter-conformance/revalidation.md"),
+        ):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+        for name in ("conformance-specification", "conformance-assessment-plan", "conformance-assessment-record"):
+            self.assertIn(f"](../examples/{name}.json)", read("records"))
+        self.assertEqual(re.findall(r"^\| (pass|fail|blocked|not-run|not-applicable) \|", read("results"), re.M),
+                         ["pass", "fail", "blocked", "not-run", "not-applicable"])
+
+    def test_adopter_conformance_illustrative_records(self):
+        base = ROOT / "docs/examples"
+        names = ("conformance-specification", "conformance-assessment-plan", "conformance-assessment-record")
+        spec, plan, record = (json.loads((base / (name + ".json")).read_text()) for name in names)
+        for name, item in zip(names, (spec, plan, record)):
+            self.assertEqual(item["record_type"], name)
+            self.assertIs(item["illustrative"], True)
+            self.assertIs(item["fictional_identifiers_and_pins"], True)
+            self.assertEqual(item["authorization"], "not_assessed")
+            self.assertEqual(item["execution_status"], "not_run")
+            self.assertIsNone(item["observed_effects"])
+            self.assertEqual(item["evidence"], [])
+            for key in ("format_version", "specification", "reference", "product", "distribution", "architecture", "claim"):
+                self.assertEqual(item[key], spec[key])
+        self.assertEqual(spec["architecture"], {"profile": "structured", "layers": [1, 2]})
+        self.assertIs(spec["claim"]["full_installation"], False)
+        self.assertEqual(plan["assessment_id"], record["assessment_id"])
+        self.assertEqual(plan["installation"], record["installation"])
+        self.assertEqual(plan["target"], record["target"])
+        for key in ("repository", "branch"):
+            self.assertEqual(plan["installation"][key], plan["target"][key])
+        pins = (spec["reference"]["revision"], spec["distribution"]["revision"],
+                plan["target"]["baseline"], plan["target"]["state_revision"])
+        self.assertEqual(len(set(pins)), 4)
+        for pin in pins:
+            self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        for item in (plan, record):
+            self.assertIsNone(item["actual_revisions"])
+        self.assertIsNone(record["actual_environment"])
+        self.assertIsNone(record["reviewer"])
+        self.assertEqual(record["independence"], "not_assessed")
+        self.assertEqual(plan["candidate_evidence"], [])
+        checks = {c["id"]: c for c in spec["checks"]}
+        self.assertEqual(len(checks), len(spec["checks"]))
+        self.assertEqual(set(checks), {"identity", "contract-discovery", "native-skill", "deterministic-index"})
+        self.assertEqual({c["classification"] for c in checks.values()}, {"foundational", "conditional", "product-specific"})
+        self.assertEqual(plan["coverage"], record["coverage"])
+        self.assertEqual([c["check_id"] for c in plan["coverage"]], list(checks))
+        self.assertEqual(plan["selected_checks"], ["identity", "contract-discovery", "deterministic-index"])
+        self.assertEqual([r["check_id"] for r in record["results"]], list(checks))
+        for c, r in zip(plan["coverage"], record["results"]):
+            definition = checks[c["check_id"]]
+            self.assertEqual(c["check_version"], definition["version"])
+            for key in ("check_id", "check_version", "applicability", "significance", "rationale"):
+                self.assertEqual(c[key], r[key])
+            for key in ("classification", "significance"):
+                self.assertEqual(c[key], definition[key])
+            self.assertTrue(c["rationale"].strip())
+            self.assertEqual(r["expected"], definition["expected"])
+            self.assertIsNone(r["observed"])
+            self.assertEqual(r["evidence"], [])
+            self.assertEqual(r["freshness"], "unresolved")
+            self.assertTrue(r["uncertainty"].strip())
+            if c["check_id"] == "native-skill":
+                self.assertEqual(c["applicability"], "not-applicable")
+                self.assertIn("no Layer 3 native skill", c["rationale"])
+                self.assertEqual(r["result"], "not-applicable")
+            else:
+                self.assertEqual(c["applicability"], "applicable")
+                self.assertEqual(r["result"], "not-run")
+        self.assertEqual(checks["identity"]["classification"], "foundational")
+        self.assertEqual(checks["contract-discovery"]["classification"], "conditional")
+        self.assertEqual(checks["native-skill"]["classification"], "conditional")
+        extension = spec["declared_extensions"][0]
+        self.assertEqual(extension["owner"], spec["product"]["id"])
+        self.assertEqual(checks["deterministic-index"]["classification"], "product-specific")
+        self.assertIn(extension["id"], checks["deterministic-index"]["requirements"])
+        self.assertEqual(checks["deterministic-index"]["sufficient_evidence"]["category"], "VE-03")
+        fixture = plan["fixtures"][0]
+        self.assertEqual(checks["deterministic-index"]["fixture"], fixture["id"] + "@" + fixture["version"])
+        self.assertIs(record["overall"]["established"], False)
+        self.assertEqual(record["overall"]["conclusion"], "assessment incomplete; conformance not established")
+        self.assertIn("applicable mandatory checks not-run", record["overall"]["reasons"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
