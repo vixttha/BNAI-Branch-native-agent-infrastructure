@@ -16,4 +16,4 @@ RIP-C06. Reuse [VE-01–05](../capabilities/verification.md), [conformance evide
 | Portable recovery | Missing mandatory context or uncertain prior effects | Stop affected continuation |
 | Lifecycle preservation | Unapproved deletion or foreign state overwrite | Refuse; preserve history |
 
-Assess all fourteen responsibilities and eight IR mappings in each blueprint; compare actual definitions and references. Structural checks establish inventory and relationships only; no actual named product, host, installation or journey is qualified. Actual adopter verification remains separately scoped and authorized. Retain historical outcomes and limitations, no transitive qualification.
+Assess all fourteen pattern responsibilities in each of the twelve patterns, and all eight IR mappings in each of the six blueprints; compare actual definitions and references. Structural checks establish inventory and relationships only; no actual named product, host, installation or journey is qualified. Actual adopter verification remains separately scoped and authorized. Retain historical outcomes and limitations, no transitive qualification.
