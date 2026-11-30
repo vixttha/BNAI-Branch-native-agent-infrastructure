@@ -34,3 +34,5 @@ If a previous session lost its response to a merge operation, inspect PR state, 
 See [Layer 1 lifecycle](../lifecycle-guide.md), [authority](authority.md), [activation](activation.md) and [context loading](context-loading.md). Use [Persistent State Architecture](../persistent-state/README.md) for canonical authority, storage patterns, transition responsibilities, concurrency, synchronization and recovery. Product-specific schema implementations and automatic orchestration remain separate.
 
 For development-plan recovery use [planning recovery and synchronization](../development-planning/recovery-synchronization.md): recover exact approved definitions, actual progress/evidence, unresolved dependencies and next permitted action from durable authoritative references.
+
+When the replacement session uses a different host, apply [cross-harness continuity](../cross-harness/continuity.md); independently bind current host facilities, access and applicable authority, reconcile outstanding effects and revalidate affected claims. The durable installation and canonical recovery responsibilities remain unchanged.

@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "reference": {
+    "product": "fictional-reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "installation": {
+    "product_id": "fictional-doc-audit",
+    "installation_id": "fictional-installation-alpha",
+    "repository": "fictional-example/target",
+    "canonical_branch": "fictional-infrastructure",
+    "source_revision": "2222222222222222222222222222222222222222",
+    "contract_revision": "3333333333333333333333333333333333333333",
+    "state_revision": "4444444444444444444444444444444444444444"
+  },
+  "target": {
+    "repository": "fictional-example/target",
+    "ref": "main",
+    "revision": "5555555555555555555555555555555555555555"
+  },
+  "authorization": "not_granted",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "host-capability-description",
+  "record_id": "FHOST-DESCRIPTIONS-01",
+  "hosts": [
+    {
+      "host_id": "FHOST-A",
+      "profile": "connector-oriented",
+      "proposed_mechanisms": [
+        "repository-read"
+      ],
+      "limitations": [
+        "no assumed shell"
+      ],
+      "actual_identity": null,
+      "actual_version": null,
+      "actual_availability": "unassessed"
+    },
+    {
+      "host_id": "FHOST-B",
+      "profile": "workspace-oriented",
+      "proposed_mechanisms": [
+        "repository-read",
+        "workspace-cli"
+      ],
+      "limitations": [
+        "compute and access must be checked"
+      ],
+      "actual_identity": null,
+      "actual_version": null,
+      "actual_availability": "unassessed"
+    }
+  ],
+  "provenance": "fictional scenario only; no actual host observation"
+}

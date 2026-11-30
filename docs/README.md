@@ -36,3 +36,5 @@ For human/agent adoption and portable manifests read [Installation Workflows & P
 For scoped adopter assessment read [Reusable Adopter Conformance](adopter-conformance/README.md).
 
 For bounded development plans and evidence-bound acceptance read [Development Planning & Acceptance Architecture](development-planning/README.md).
+
+For host-native entry, portable instructions, capability mapping and continuity across harnesses read [Cross-Harness Portability Architecture](cross-harness/README.md).

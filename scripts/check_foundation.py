@@ -1018,5 +1018,113 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual([g["id"] for g in gates.values() if g["reserved"]], ["G6", "G7", "G8"])
         self.assertIn("Stale historical", (ROOT / "docs/development-planning/progress.md").read_text().replace("A stale historical", "Stale historical"))
 
+    def test_cross_harness_architecture_inventory(self):
+        base = ROOT / "docs/cross-harness"
+        guides = ("boundaries", "discovery-binding", "activation", "instructions", "context",
+                  "capability-mapping", "packaging", "authority", "execution", "continuity",
+                  "compatibility", "verification", "profiles", "records")
+        read = lambda name: (base / (name + ".md")).read_text()
+        overview = read("README")
+        self.assertEqual({p.stem for p in base.glob("*.md")}, {"README", *guides})
+        for prefix, count in (("CHP-D", 18), ("CHP-", 12), ("CHP-C", 7), ("CHP-I", 16)):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", overview, re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        self.assertEqual(re.findall(r"^\| CHP-D\d{2} \| ([A-Z]) \|", overview, re.M), ["C"] * 18)
+        for name in guides:
+            self.assertIn(f"]({name}.md)", overview)
+        self.assertEqual(re.findall(r"^## (CHP-S\d{2}) —", read("profiles"), re.M),
+                         [f"CHP-S{i:02d}" for i in range(1, 7)])
+        self.assertEqual(re.findall(r"^\| ([A-C]) —", read("profiles"), re.M), ["A", "B", "C"])
+        for name, labels in (
+            ("discovery-binding", ("Discovered", "Partial", "Conflicting", "Inaccessible", "Not an installation")),
+            ("context", ("T1", "T2", "T3", "T4")),
+            ("capability-mapping", ("Declared", "Present", "Enabled", "Available", "Authorized", "Ready", "Deprecated", "Retired")),
+            ("compatibility", ("Compatible", "Conditionally compatible", "Migration required", "Incompatible", "Unknown")),
+        ):
+            rows = re.findall(r"^\| ([^|]+?) \|", read(name), re.M)
+            self.assertEqual([r for r in rows if r in labels], list(labels))
+        journeys = set(re.findall(r"^### (J\d{2}) —", (ROOT / "docs/qualification-journeys.md").read_text(), re.M))
+        for block in re.split(r"^## CHP-S\d{2} —", read("profiles"), flags=re.M)[1:]:
+            refs = set(re.findall(r"\bJ\d{2}\b", block))
+            self.assertTrue(refs and refs <= journeys)
+        for path, link in (
+            ("README.md", "docs/cross-harness/README.md"),
+            ("AGENTS.md", "docs/cross-harness/README.md"),
+            ("GATE.md", "docs/cross-harness/README.md"),
+            ("LIFECYCLE.md", "docs/cross-harness/continuity.md"),
+            ("docs/README.md", "cross-harness/README.md"),
+            ("docs/methodology.md", "cross-harness/README.md"),
+            ("docs/architecture.md", "cross-harness/README.md"),
+            ("docs/execution.md", "cross-harness/execution.md"),
+            ("docs/agent-contract/continuity.md", "../cross-harness/continuity.md"),
+            ("docs/capabilities/interfaces.md", "../cross-harness/capability-mapping.md"),
+            ("docs/adopter-conformance/revalidation.md", "../cross-harness/verification.md"),
+        ):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+        for name in ("README", *guides):
+            for link in re.findall(r"\]\(([^)]+)\)", read(name)):
+                if "://" not in link:
+                    target = (base / link.split("#", 1)[0]).resolve()
+                    self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), link)
+        self.assertIn("not a sixth layer", overview)
+        self.assertIn("no alternate-interface bypass", read("authority"))
+        self.assertIn("never route around denial", read("execution"))
+        self.assertIn("check-then-write is not atomic", read("continuity"))
+
+    def test_cross_harness_illustrative_records(self):
+        base = ROOT / "docs/examples"
+        names = ("host-capability-description", "harness-session-binding", "cross-harness-handoff")
+        host, binding, handoff = (json.loads((base / (name + ".json")).read_text()) for name in names)
+        guide = (ROOT / "docs/cross-harness/records.md").read_text()
+        for name, item in zip(names, (host, binding, handoff)):
+            self.assertIn(f"](../examples/{name}.json)", guide)
+            self.assertEqual(item["record_type"], name)
+            self.assertIs(item["illustrative"], True)
+            self.assertIs(item["fictional_identifiers_and_pins"], True)
+            self.assertEqual(item["authorization"], "not_granted")
+            self.assertEqual(item["execution_status"], "not_run")
+            self.assertIsNone(item["observed_effects"])
+            self.assertEqual(item["evidence"], [])
+            for key in ("format_version", "reference", "installation", "target"):
+                self.assertEqual(item[key], host[key])
+        self.assertEqual(len({x["record_id"] for x in (host, binding, handoff)}), 3)
+        self.assertEqual(host["installation"]["repository"], host["target"]["repository"])
+        pins = [host["reference"]["revision"], host["target"]["revision"],
+                *(host["installation"][k] for k in ("source_revision", "contract_revision", "state_revision"))]
+        self.assertEqual(len(set(pins)), 5)
+        for pin in pins:
+            self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        hosts = {row["host_id"]: row for row in host["hosts"]}
+        self.assertEqual(len(hosts), len(host["hosts"]))
+        for row in hosts.values():
+            self.assertIsNone(row["actual_identity"])
+            self.assertIsNone(row["actual_version"])
+            self.assertEqual(row["actual_availability"], "unassessed")
+        self.assertEqual(binding["host_description_id"], host["record_id"])
+        self.assertEqual(handoff["host_description_id"], host["record_id"])
+        self.assertEqual(handoff["receiving_binding_id"], binding["record_id"])
+        self.assertEqual(handoff["receiving_host_id"], binding["proposed_host_id"])
+        self.assertEqual(handoff["receiving_session_id"], binding["session_id"])
+        self.assertEqual(handoff["assignment_id"], binding["assignment"]["id"])
+        self.assertIn(handoff["prior_host_id"], hosts)
+        self.assertIn(binding["proposed_host_id"], hosts)
+        self.assertNotEqual(handoff["prior_host_id"], handoff["receiving_host_id"])
+        self.assertNotEqual(handoff["prior_session_id"], handoff["receiving_session_id"])
+        self.assertIn(binding["mapping"]["proposed_interface"], hosts[binding["proposed_host_id"]]["proposed_mechanisms"])
+        for key in ("actual_session_id", "actual_permissions", "actual_environment", "actual_activation", "authority_reference"):
+            self.assertIsNone(binding[key])
+        self.assertEqual(binding["actual_readiness"], "unassessed")
+        self.assertEqual(binding["mapping"]["equivalence"], "unknown")
+        self.assertEqual(binding["mapping"]["availability"], "unassessed")
+        self.assertEqual(binding["mapping"]["authorization"], "not_granted")
+        self.assertIn("write", binding["assignment"]["exclusions"])
+        self.assertIs(handoff["hypothetical_scenario"]["observed"], False)
+        self.assertEqual(handoff["hypothetical_scenario"]["status"], "uncertain")
+        for key in ("actual_prior_operation", "actual_workflow_position", "actual_authority", "next_authorized_action"):
+            self.assertIsNone(handoff[key])
+        self.assertEqual(handoff["actual_verified_evidence"], [])
+        self.assertIn("read back actual prior effects", handoff["outstanding_dependencies"])
+        self.assertEqual(handoff["retry_disposition"], "blocked_until_reconciled")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
