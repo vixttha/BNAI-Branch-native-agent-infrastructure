@@ -4,7 +4,7 @@
 
 BNAI teaches humans and AI agents how to build project-bound engineering infrastructure in durable version-control branches. Preserve context across sessions, select only the capabilities needed, and verify work against exact revisions — without requiring a particular model, harness or execution provider.
 
-**Specification:** v0.0.0.3.12 candidate · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.3.13 candidate · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -45,6 +45,7 @@ Use Layer 1 alone, 1 + 3, 1 + 2 + 4, or any of the [16 possible compositions](do
 | Assess adopter conformance | [Reusable Adopter Conformance](docs/adopter-conformance/README.md) |
 | Plan and accept development | [Development Planning & Acceptance Architecture](docs/development-planning/README.md) |
 | Operate across agent harnesses | [Cross-Harness Portability Architecture](docs/cross-harness/README.md) |
+| Apply reusable implementation patterns | [Reusable Implementation Patterns](docs/implementation-patterns/README.md) |
 | Build or maintain a layer | [Implementation and lifecycle guides](docs/README.md) |
 | Review a project with an agent | [Agent instructions](AGENTS.md) and [review workflow](WORKFLOW.md) |
 | Check laws, evidence or examples | [Standard](STANDARD.md), [acceptance gates](GATE.md), [qualification journeys](docs/qualification-journeys.md), [examples](examples/README.md) |

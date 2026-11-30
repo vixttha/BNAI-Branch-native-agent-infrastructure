@@ -15,3 +15,5 @@ For scoped conformance conclusions, use [Reusable Adopter Conformance](docs/adop
 For development closure use [planning recovery and synchronization](docs/development-planning/recovery-synchronization.md). Preserve approved definitions and historical evidence, distinguish delivery, engineering acceptance, integration and closure; verify actual issue closure and derived projection separately.
 
 For host changes use [cross-harness continuity](docs/cross-harness/continuity.md). Recover authoritative installation and assignment, rebind current authority and permissions, reconcile actual outstanding effects and refresh affected evidence; a host change alone does not change installation identity or authorize new operations.
+
+Use [pattern evolution](docs/implementation-patterns/lifecycle.md) for stable pattern identities, pinned guidance and affected-claim revalidation. Reference changes never automatically migrate independent installations.

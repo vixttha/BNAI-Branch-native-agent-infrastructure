@@ -38,3 +38,5 @@ For scoped adopter assessment read [Reusable Adopter Conformance](adopter-confor
 For bounded development plans and evidence-bound acceptance read [Development Planning & Acceptance Architecture](development-planning/README.md).
 
 For host-native entry, portable instructions, capability mapping and continuity across harnesses read [Cross-Harness Portability Architecture](cross-harness/README.md).
+
+For applying existing architectural responsibilities to product designs, use [Reusable Implementation Patterns](implementation-patterns/README.md).
