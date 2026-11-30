@@ -1,0 +1,90 @@
+{
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "format_version": "1",
+  "plan": {
+    "id": "fictional-development-plan",
+    "version": "1"
+  },
+  "reference": {
+    "repository": "fictional/reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "target": {
+    "repository": "fictional/adopter",
+    "branch": "development",
+    "baseline": "2222222222222222222222222222222222222222"
+  },
+  "authorization": "not_granted",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "development-acceptance",
+  "actual_revisions": null,
+  "actual_environment": null,
+  "actual_reviewer": null,
+  "independence": "not_assessed",
+  "gate_decisions": [
+    {
+      "gate_id": "G1",
+      "established": false,
+      "disposition": "not-established",
+      "evidence": []
+    },
+    {
+      "gate_id": "G2",
+      "established": false,
+      "disposition": "not-established",
+      "evidence": []
+    },
+    {
+      "gate_id": "G3",
+      "established": false,
+      "disposition": "not-established",
+      "evidence": []
+    },
+    {
+      "gate_id": "G4",
+      "established": false,
+      "disposition": "not-established",
+      "evidence": []
+    },
+    {
+      "gate_id": "G5",
+      "established": false,
+      "disposition": "not-established",
+      "evidence": []
+    },
+    {
+      "gate_id": "G6",
+      "established": false,
+      "disposition": "reserved",
+      "evidence": []
+    },
+    {
+      "gate_id": "G7",
+      "established": false,
+      "disposition": "reserved",
+      "evidence": []
+    },
+    {
+      "gate_id": "G8",
+      "established": false,
+      "disposition": "reserved",
+      "evidence": []
+    }
+  ],
+  "historical_results": [],
+  "current_conclusion": {
+    "established": false,
+    "reason": "No actual authority, observations or current mandatory passing evidence"
+  },
+  "owner_integration_approval": null,
+  "actual_integration": null,
+  "actual_closure": null,
+  "limitations": [
+    "fictional unexecuted design",
+    "hypothetical pending provider state is not observed",
+    "no actual acceptance"
+  ]
+}

@@ -15,3 +15,5 @@ If target revision moves, re-pin and review affected observations. Never silentl
 ## Report shape
 
 Reference SHA; target repository/ref/SHA; scope and mode; detected layers; requested vs observed composition; execution profile; findings and evidence; recommended changes; test and independent-review status; owner decisions required. Do not include private content in public reports.
+
+For development use [Development Planning & Acceptance Architecture](docs/development-planning/README.md): bind approved scope and traceable packages/criteria, distinguish delivered output from accepted engineering, reconcile independent evidence and derived progress. The existing five sequential roles and authority remain unchanged.

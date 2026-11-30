@@ -11,3 +11,5 @@ Independent installations evolve independently; revalidate affected relationship
 For initial adoption use [Installation Workflows & Portable Manifests](docs/installation-workflows/README.md). Initialization is not activation or qualification.
 
 For scoped conformance conclusions, use [Reusable Adopter Conformance](docs/adopter-conformance/README.md): retain original historical results and revalidate affected claims after relevant changes; do not infer activation or qualification from installation or structural CI.
+
+For development closure use [planning recovery and synchronization](docs/development-planning/recovery-synchronization.md). Preserve approved definitions and historical evidence, distinguish delivery, engineering acceptance, integration and closure; verify actual issue closure and derived projection separately.

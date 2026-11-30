@@ -61,3 +61,5 @@ For multiple installations, select only relevant relationships and scoped depend
 Apply practical adoption using [Installation Workflows & Portable Manifests](installation-workflows/README.md).
 
 Assess applicable installation responsibilities using [Reusable Adopter Conformance](adopter-conformance/README.md); separate definition, structural evidence, actual product implementation and separately authorized qualification.
+
+Use [Development Planning & Acceptance Architecture](development-planning/README.md) for requirement traceability, work packages, acceptance criteria and evidence-bound gates; independent implementation and flexible representations remain unchanged.

@@ -1,0 +1,593 @@
+{
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "format_version": "1",
+  "plan": {
+    "id": "fictional-development-plan",
+    "version": "1"
+  },
+  "reference": {
+    "repository": "fictional/reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "target": {
+    "repository": "fictional/adopter",
+    "branch": "development",
+    "baseline": "2222222222222222222222222222222222222222"
+  },
+  "authorization": "not_granted",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "development-plan",
+  "requirements": [
+    {
+      "id": "FR-01",
+      "version": "1",
+      "source": "fictional owner proposal; not approved",
+      "objective": "Deliver a bounded guide and establish independent review assertions",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "expected": "Guide delivered within fictional scope; internal and external evidence separately established"
+    },
+    {
+      "id": "FR-02",
+      "version": "1",
+      "source": "fictional owner proposal; not approved",
+      "objective": "Keep final acceptance distinct from production authority",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "expected": "Head conclusion based on sufficient review evidence; production separately authorized"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "FDES-01",
+      "version": "1",
+      "alternatives": [
+        "compound review",
+        "separate review"
+      ],
+      "selection": "separate review",
+      "rationale": "fictional independent evidence boundaries",
+      "authority": "proposed only",
+      "requirements": [
+        "FR-01",
+        "FR-02"
+      ]
+    }
+  ],
+  "scope": {
+    "id": "fictional-scope",
+    "version": "1",
+    "allowed_paths": [
+      "guide.md"
+    ],
+    "intended_effects": "proposed guide delivery and evidence recording only",
+    "exclusions": [
+      "production mutation",
+      "advanced qualification"
+    ],
+    "authority": "not_granted"
+  },
+  "packages": [
+    {
+      "id": "FWP-01",
+      "version": "1",
+      "role": "Worker",
+      "objective": "Deliver guide",
+      "requirements": [
+        "FR-01"
+      ],
+      "scope": "fictional-development-plan@1",
+      "exclusions": [
+        "production mutation",
+        "advanced qualification"
+      ],
+      "inputs": [
+        "fictional plan and applicable authority",
+        "required dependency outputs"
+      ],
+      "intended_effects": "proposed guide only",
+      "deliverables": [
+        "FD-01"
+      ],
+      "resource_boundary": [
+        "guide.md"
+      ],
+      "criteria": [
+        "FAC-01"
+      ],
+      "verification": "linked criterion verification at applicable gate; no execution implied",
+      "delivery_completion": "actual guide readback within scope",
+      "acceptance_condition": "applicable linked criteria supported by sufficient current evidence",
+      "recovery": "read actual state, reconcile uncertain effects before retry; obtain authority for changes",
+      "revision_authority": "fictional pins; actual authority not granted"
+    },
+    {
+      "id": "FWP-02",
+      "version": "1",
+      "role": "Internal Auditor",
+      "objective": "Reconcile internal evidence",
+      "requirements": [
+        "FR-01"
+      ],
+      "scope": "fictional-development-plan@1",
+      "exclusions": [
+        "production mutation",
+        "advanced qualification"
+      ],
+      "inputs": [
+        "fictional plan and applicable authority",
+        "required dependency outputs"
+      ],
+      "intended_effects": "read-only assessment and intended evidence recording",
+      "deliverables": [
+        "FD-02"
+      ],
+      "resource_boundary": [
+        "read-only review; receipt only"
+      ],
+      "criteria": [
+        "FAC-02"
+      ],
+      "verification": "linked criterion verification at applicable gate; no execution implied",
+      "delivery_completion": "actual scoped internal receipt",
+      "acceptance_condition": "applicable linked criteria supported by sufficient current evidence",
+      "recovery": "read actual state, reconcile uncertain effects before retry; obtain authority for changes",
+      "revision_authority": "fictional pins; actual authority not granted"
+    },
+    {
+      "id": "FWP-03",
+      "version": "1",
+      "role": "Internal Auditor",
+      "objective": "Adjudicate external review",
+      "requirements": [
+        "FR-01"
+      ],
+      "scope": "fictional-development-plan@1",
+      "exclusions": [
+        "production mutation",
+        "advanced qualification"
+      ],
+      "inputs": [
+        "fictional plan and applicable authority",
+        "required dependency outputs"
+      ],
+      "intended_effects": "read-only assessment and intended evidence recording",
+      "deliverables": [
+        "FD-03"
+      ],
+      "resource_boundary": [
+        "read-only provider evidence; receipt only"
+      ],
+      "criteria": [
+        "FAC-03"
+      ],
+      "verification": "linked criterion verification at applicable gate; no execution implied",
+      "delivery_completion": "actual Internal Auditor adjudication receipt referencing completed exact-head provider review and findings",
+      "acceptance_condition": "applicable linked criteria supported by sufficient current evidence",
+      "recovery": "read actual state, reconcile uncertain effects before retry; obtain authority for changes",
+      "revision_authority": "fictional pins; actual authority not granted"
+    },
+    {
+      "id": "FWP-04",
+      "version": "1",
+      "role": "Head",
+      "objective": "Establish scoped engineering acceptance",
+      "requirements": [
+        "FR-02"
+      ],
+      "scope": "fictional-development-plan@1",
+      "exclusions": [
+        "production mutation",
+        "advanced qualification"
+      ],
+      "inputs": [
+        "fictional plan and applicable authority",
+        "required dependency outputs"
+      ],
+      "intended_effects": "read-only assessment and intended evidence recording",
+      "deliverables": [
+        "FD-04"
+      ],
+      "resource_boundary": [
+        "acceptance receipt only"
+      ],
+      "criteria": [
+        "FAC-04"
+      ],
+      "verification": "linked criterion verification at applicable gate; no execution implied",
+      "delivery_completion": "actual Head decision after FAC-01–03",
+      "acceptance_condition": "applicable linked criteria supported by sufficient current evidence",
+      "recovery": "read actual state, reconcile uncertain effects before retry; obtain authority for changes",
+      "revision_authority": "fictional pins; actual authority not granted"
+    },
+    {
+      "id": "FWP-05",
+      "version": "1",
+      "role": "Head",
+      "objective": "Obtain separate production authorization",
+      "requirements": [
+        "FR-02"
+      ],
+      "scope": "fictional-development-plan@1",
+      "exclusions": [
+        "production mutation",
+        "advanced qualification"
+      ],
+      "inputs": [
+        "fictional plan and applicable authority",
+        "required dependency outputs"
+      ],
+      "intended_effects": "read-only assessment and intended evidence recording",
+      "deliverables": [
+        "FD-05"
+      ],
+      "resource_boundary": [
+        "owner decision record only"
+      ],
+      "criteria": [
+        "FAC-05"
+      ],
+      "verification": "linked criterion verification at applicable gate; no execution implied",
+      "delivery_completion": "actual owner approval for exact candidate and baseline",
+      "acceptance_condition": "applicable linked criteria supported by sufficient current evidence",
+      "recovery": "read actual state, reconcile uncertain effects before retry; obtain authority for changes",
+      "revision_authority": "fictional pins; actual authority not granted"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "FD-01",
+      "version": "1",
+      "package_id": "FWP-01",
+      "expected": "actual guide readback within scope",
+      "criteria": [
+        "FAC-01"
+      ],
+      "boundary": [
+        "guide.md"
+      ]
+    },
+    {
+      "id": "FD-02",
+      "version": "1",
+      "package_id": "FWP-02",
+      "expected": "actual scoped internal receipt",
+      "criteria": [
+        "FAC-02"
+      ],
+      "boundary": [
+        "read-only review; receipt only"
+      ]
+    },
+    {
+      "id": "FD-03",
+      "version": "1",
+      "package_id": "FWP-03",
+      "expected": "actual Internal Auditor adjudication receipt referencing completed exact-head provider review and findings",
+      "criteria": [
+        "FAC-03"
+      ],
+      "boundary": [
+        "read-only provider evidence; receipt only"
+      ]
+    },
+    {
+      "id": "FD-04",
+      "version": "1",
+      "package_id": "FWP-04",
+      "expected": "actual Head decision after FAC-01–03",
+      "criteria": [
+        "FAC-04"
+      ],
+      "boundary": [
+        "acceptance receipt only"
+      ]
+    },
+    {
+      "id": "FD-05",
+      "version": "1",
+      "package_id": "FWP-05",
+      "expected": "actual owner approval for exact candidate and baseline",
+      "criteria": [
+        "FAC-05"
+      ],
+      "boundary": [
+        "owner decision record only"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "FAC-01",
+      "version": "1",
+      "requirements": [
+        "FR-01"
+      ],
+      "objective": "Guide satisfies bounded deliverable",
+      "scope": "fictional-development-plan@1",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "package_id": "FWP-01",
+      "deliverable_id": "FD-01",
+      "prerequisites": [
+        "FD-01 output-ready"
+      ],
+      "assertion": "Guide satisfies bounded deliverable",
+      "method": "source review",
+      "expected": "Guide satisfies bounded deliverable",
+      "sufficient_evidence": "actual guide path and content at exact revision",
+      "verification_role": "Internal Auditor",
+      "gate": "G4",
+      "failure_disposition": "hold affected gate; classify and reconcile within authority",
+      "revision_freshness": "exact applicable candidate/baseline and current evidence required",
+      "amendment_history": "preserve original version and authority"
+    },
+    {
+      "id": "FAC-02",
+      "version": "1",
+      "requirements": [
+        "FR-01"
+      ],
+      "objective": "Internal evidence reconciled",
+      "scope": "fictional-development-plan@1",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "package_id": "FWP-02",
+      "deliverable_id": "FD-02",
+      "prerequisites": [
+        "FAC-01 current evidence"
+      ],
+      "assertion": "Internal evidence reconciled",
+      "method": "receipt review",
+      "expected": "Internal evidence reconciled",
+      "sufficient_evidence": "actual scoped internal receipt with independence disclosed",
+      "verification_role": "Internal Auditor",
+      "gate": "G4",
+      "failure_disposition": "hold affected gate; classify and reconcile within authority",
+      "revision_freshness": "exact applicable candidate/baseline and current evidence required",
+      "amendment_history": "preserve original version and authority"
+    },
+    {
+      "id": "FAC-03",
+      "version": "1",
+      "requirements": [
+        "FR-01"
+      ],
+      "objective": "External review completed and adjudicated",
+      "scope": "fictional-development-plan@1",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "package_id": "FWP-03",
+      "deliverable_id": "FD-03",
+      "prerequisites": [
+        "FAC-02 accepted",
+        "provider completed"
+      ],
+      "assertion": "External review completed and adjudicated",
+      "method": "provider review",
+      "expected": "External review completed and adjudicated",
+      "sufficient_evidence": "actual exact-head provider coverage and finding disposition",
+      "verification_role": "Internal Auditor",
+      "gate": "G4",
+      "failure_disposition": "hold affected gate; classify and reconcile within authority",
+      "revision_freshness": "exact applicable candidate/baseline and current evidence required",
+      "amendment_history": "preserve original version and authority"
+    },
+    {
+      "id": "FAC-04",
+      "version": "1",
+      "requirements": [
+        "FR-02"
+      ],
+      "objective": "Head establishes scoped acceptance",
+      "scope": "fictional-development-plan@1",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "package_id": "FWP-04",
+      "deliverable_id": "FD-04",
+      "prerequisites": [
+        "FAC-01 accepted",
+        "FAC-02 accepted",
+        "FAC-03 accepted"
+      ],
+      "assertion": "Head establishes scoped acceptance",
+      "method": "gate review",
+      "expected": "Head establishes scoped acceptance",
+      "sufficient_evidence": "actual Head receipt after all prior applicable mandatory checks",
+      "verification_role": "Head",
+      "gate": "G5",
+      "failure_disposition": "hold affected gate; classify and reconcile within authority",
+      "revision_freshness": "exact applicable candidate/baseline and current evidence required",
+      "amendment_history": "preserve original version and authority"
+    },
+    {
+      "id": "FAC-05",
+      "version": "1",
+      "requirements": [
+        "FR-02"
+      ],
+      "objective": "Exact production authority established",
+      "scope": "fictional-development-plan@1",
+      "significance": "mandatory",
+      "applicability": "applicable",
+      "package_id": "FWP-05",
+      "deliverable_id": "FD-05",
+      "prerequisites": [
+        "FAC-04 accepted"
+      ],
+      "assertion": "Exact production authority established",
+      "method": "approval provenance",
+      "expected": "Exact production authority established",
+      "sufficient_evidence": "actual owner decision binding candidate and baseline",
+      "verification_role": "Owner",
+      "gate": "G6",
+      "failure_disposition": "hold affected gate; classify and reconcile within authority",
+      "revision_freshness": "exact applicable candidate/baseline and current evidence required",
+      "amendment_history": "preserve original version and authority"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "FDEP-01",
+      "source": "FWP-01",
+      "target": "FWP-02",
+      "condition": "output-ready",
+      "significance": "required",
+      "revision": "exact relevant fictional plan and actual candidate if ever authorized",
+      "evidence": "actual source output/decision satisfying condition",
+      "failure": "block affected action; reconcile before retry"
+    },
+    {
+      "id": "FDEP-02",
+      "source": "FWP-02",
+      "target": "FWP-03",
+      "condition": "accepted",
+      "significance": "required",
+      "revision": "exact relevant fictional plan and actual candidate if ever authorized",
+      "evidence": "actual source output/decision satisfying condition",
+      "failure": "block affected action; reconcile before retry"
+    },
+    {
+      "id": "FDEP-03",
+      "source": "external-review",
+      "target": "FWP-03",
+      "condition": "verified-evidence",
+      "significance": "required",
+      "revision": "exact relevant fictional plan and actual candidate if ever authorized",
+      "evidence": "actual completed exact-head provider review coverage and findings; internal adjudication is not a prerequisite",
+      "failure": "block affected action; reconcile before retry"
+    },
+    {
+      "id": "FDEP-04",
+      "source": "FWP-02",
+      "target": "FWP-04",
+      "condition": "accepted",
+      "significance": "required",
+      "revision": "exact relevant fictional plan and actual candidate if ever authorized",
+      "evidence": "actual source output/decision satisfying condition",
+      "failure": "block affected action; reconcile before retry"
+    },
+    {
+      "id": "FDEP-05",
+      "source": "FWP-03",
+      "target": "FWP-04",
+      "condition": "accepted",
+      "significance": "required",
+      "revision": "exact relevant fictional plan and actual candidate if ever authorized",
+      "evidence": "actual source output/decision satisfying condition",
+      "failure": "block affected action; reconcile before retry"
+    },
+    {
+      "id": "FDEP-06",
+      "source": "FWP-04",
+      "target": "FWP-05",
+      "condition": "accepted",
+      "significance": "required",
+      "revision": "exact relevant fictional plan and actual candidate if ever authorized",
+      "evidence": "actual source output/decision satisfying condition",
+      "failure": "block affected action; reconcile before retry"
+    }
+  ],
+  "external_dependencies": [
+    {
+      "id": "external-review",
+      "condition": "completed exact-head provider review and findings available; no internal adjudication required",
+      "source": "fictional provider; supplies review coverage and findings only; no actual request",
+      "significance": "required"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Plan authorized",
+      "criteria": [],
+      "reserved": false
+    },
+    {
+      "id": "G2",
+      "name": "Implementation delivered",
+      "criteria": [],
+      "reserved": false
+    },
+    {
+      "id": "G3",
+      "name": "Mechanical verification",
+      "criteria": [],
+      "reserved": false
+    },
+    {
+      "id": "G4",
+      "name": "Review complete",
+      "criteria": [
+        "FAC-01",
+        "FAC-02",
+        "FAC-03"
+      ],
+      "reserved": false
+    },
+    {
+      "id": "G5",
+      "name": "Engineering accepted",
+      "criteria": [
+        "FAC-04"
+      ],
+      "reserved": false
+    },
+    {
+      "id": "G6",
+      "name": "Integration authorized",
+      "criteria": [
+        "FAC-05"
+      ],
+      "reserved": true
+    },
+    {
+      "id": "G7",
+      "name": "Production integration verified",
+      "criteria": [],
+      "reserved": true
+    },
+    {
+      "id": "G8",
+      "name": "Operational closure",
+      "criteria": [],
+      "reserved": true
+    }
+  ],
+  "verification_plan": [
+    {
+      "criterion_id": "FAC-01",
+      "method": "source review",
+      "sufficient_evidence": "actual guide path and content at exact revision",
+      "gate": "G4"
+    },
+    {
+      "criterion_id": "FAC-02",
+      "method": "receipt review",
+      "sufficient_evidence": "actual scoped internal receipt with independence disclosed",
+      "gate": "G4"
+    },
+    {
+      "criterion_id": "FAC-03",
+      "method": "provider review",
+      "sufficient_evidence": "actual exact-head provider coverage and finding disposition",
+      "gate": "G4"
+    },
+    {
+      "criterion_id": "FAC-04",
+      "method": "gate review",
+      "sufficient_evidence": "actual Head receipt after all prior applicable mandatory checks",
+      "gate": "G5"
+    },
+    {
+      "criterion_id": "FAC-05",
+      "method": "approval provenance",
+      "sufficient_evidence": "actual owner decision binding candidate and baseline",
+      "gate": "G6"
+    }
+  ],
+  "amendments": []
+}

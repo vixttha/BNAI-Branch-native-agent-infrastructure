@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.11 — Development Planning & Acceptance Architecture (candidate)
+- Define twenty approved decisions, eight derived requirement groups, twelve planning components, sixteen ACC and sixteen WPC responsibilities, four progress dimensions, eight gates and three logical records.
+- Add six fictional scenarios, three linked unexecuted illustrative records and two additive structural checks. Separate delivery, engineering acceptance, production authority, verification and closure; preserve historical definitions and reconcile derived progress.
+- Cooperative issue #24, DPA-PLAN-001 r1; preserve issue #5, prior architecture, licensing and historical evidence. No new runtime, actual adopter execution or advanced qualification.
+
 ## v0.0.0.3.10 — Reusable Adopter Conformance (candidate)
 - Define eighteen approved decisions, fourteen domains, sixteen check responsibilities, twelve scenario families, ten assessment responsibilities, sixteen invariants and three logical records; preserve existing journeys, evidence categories and five result values.
 - Reuse three profiles; add five fictional examples, three linked unexecuted illustrative records and two additive structural checks. No universal framework, actual adopter execution or advanced qualification.

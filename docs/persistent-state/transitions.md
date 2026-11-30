@@ -34,3 +34,5 @@ An attempt, tool acceptance and verified resulting state are distinct. If verifi
 | Closed | Applicable closure requirements satisfied |
 
 Products may combine milestones where appropriate but cannot infer a later milestone solely from an earlier one. Read back actual integration and closure effects. Do not retroactively infer approval. See [authority](../agent-contract/authority.md), [operations](operations.md), [synchronization](synchronization.md).
+
+[Development planning gates](../development-planning/gates.md) specialize these unchanged transition responsibilities. Delivery is not engineering acceptance; actual issue closure and final derived reconciliation are separate observations.

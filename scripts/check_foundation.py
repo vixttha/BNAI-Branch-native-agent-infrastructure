@@ -843,5 +843,180 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(record["overall"]["conclusion"], "assessment incomplete; conformance not established")
         self.assertIn("applicable mandatory checks not-run", record["overall"]["reasons"])
 
+
+    def test_development_planning_inventory(self):
+        base = ROOT / "docs/development-planning"
+        read = lambda name: (base / (name + ".md")).read_text()
+        for name, prefix, count in (
+            ("README", "DPA-D", 20), ("README", "DPA-", 12),
+            ("requirements-scope", "R", 8), ("acceptance-criteria", "ACC-", 16),
+            ("work-packages", "WPC-", 16),
+        ):
+            self.assertEqual(re.findall(r"^\| (" + prefix + r"\d{2}) \|", read(name), re.M),
+                             [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        self.assertEqual(re.findall(r"^\| DPA-D\d{2} \| ([A-D]) \|", read("README"), re.M), ["C"] * 20)
+        self.assertEqual(re.findall(r"^\| (\d{2}) \| R", read("traceability"), re.M),
+                         [f"{i:02d}" for i in range(1, 21)])
+        self.assertEqual(re.findall(r"^\| (Execution|Acceptance|Dependency|Freshness) \|", read("progress"), re.M),
+                         ["Execution", "Acceptance", "Dependency", "Freshness"])
+        self.assertIn("pass, fail, blocked, not-run, not-applicable", read("progress"))
+        self.assertEqual(re.findall(r"^\| (G\d) \|", read("gates"), re.M), [f"G{i}" for i in range(1, 9)])
+        self.assertEqual(re.findall(r"^\| (Development plan|Development progress|Development acceptance) \|",
+                                    read("records"), re.M),
+                         ["Development plan", "Development progress", "Development acceptance"])
+        self.assertEqual(re.findall(r"^## Scenario ([A-F]) —", read("records"), re.M), list("ABCDEF"))
+        guides = ("requirements-scope", "traceability", "work-packages", "acceptance-criteria",
+                  "dependencies", "progress", "evidence-review", "gates", "amendments-revalidation",
+                  "recovery-synchronization", "records")
+        self.assertEqual({p.stem for p in base.glob("*.md")}, {"README", *guides})
+        for name in guides:
+            self.assertIn(f"]({name}.md)", read("README"))
+        for name in ("README", *guides):
+            for link in re.findall(r"\]\(([^)]+)\)", read(name)):
+                if "://" not in link:
+                    target = (base / link.split("#", 1)[0]).resolve()
+                    self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), link)
+        for path, link in (
+            ("README.md", "docs/development-planning/README.md"),
+            ("AGENTS.md", "docs/development-planning/README.md"),
+            ("WORKFLOW.md", "docs/development-planning/README.md"),
+            ("GATE.md", "docs/development-planning/gates.md"),
+            ("LIFECYCLE.md", "docs/development-planning/recovery-synchronization.md"),
+            ("docs/README.md", "development-planning/README.md"),
+            ("docs/methodology.md", "development-planning/README.md"),
+            ("docs/agent-contract/workflows.md", "../development-planning/work-packages.md"),
+            ("docs/agent-contract/continuity.md", "../development-planning/recovery-synchronization.md"),
+            ("docs/persistent-state/transitions.md", "../development-planning/gates.md"),
+            ("docs/adopter-conformance/check-contract.md", "../development-planning/acceptance-criteria.md"),
+        ):
+            self.assertIn(f"]({link})", (ROOT / path).read_text())
+        for name in ("development-plan", "development-progress", "development-acceptance"):
+            self.assertIn(f"](../examples/{name}.json)", read("records"))
+
+    def test_development_planning_illustrative_records(self):
+        base = ROOT / "docs/examples"
+        names = ("development-plan", "development-progress", "development-acceptance")
+        plan, progress, acceptance = (json.loads((base / (name + ".json")).read_text()) for name in names)
+        for name, item in zip(names, (plan, progress, acceptance)):
+            self.assertEqual(item["record_type"], name)
+            self.assertIs(item["illustrative"], True)
+            self.assertIs(item["fictional_identifiers_and_pins"], True)
+            self.assertEqual(item["authorization"], "not_granted")
+            self.assertEqual(item["execution_status"], "not_run")
+            self.assertIsNone(item["observed_effects"])
+            self.assertEqual(item["evidence"], [])
+            for key in ("format_version", "plan", "reference", "target"):
+                self.assertEqual(item[key], plan[key])
+        self.assertEqual(plan["scope"]["authority"], "not_granted")
+        self.assertNotEqual(plan["reference"]["revision"], plan["target"]["baseline"])
+        for pin in (plan["reference"]["revision"], plan["target"]["baseline"]):
+            self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        requirements, packages, deliverables, criteria, dependencies, gates, external = (
+            {row["id"]: row for row in plan[key]} for key in
+            ("requirements", "packages", "deliverables", "criteria", "dependencies", "gates", "external_dependencies")
+        )
+        for key, lookup in zip(("requirements", "packages", "deliverables", "criteria", "dependencies", "gates", "external_dependencies"),
+                               (requirements, packages, deliverables, criteria, dependencies, gates, external)):
+            self.assertEqual(len(lookup), len(plan[key]), key)
+        self.assertEqual(list(gates), [f"G{i}" for i in range(1, 9)])
+        for decision in plan["decisions"]:
+            self.assertTrue(set(decision["requirements"]) <= requirements.keys())
+            self.assertEqual(decision["authority"], "proposed only")
+        for pid, package in packages.items():
+            self.assertTrue(set(package["requirements"]) <= requirements.keys())
+            self.assertTrue(package["criteria"])
+            self.assertEqual({c["id"] for c in criteria.values() if c["package_id"] == pid}, set(package["criteria"]))
+            self.assertEqual({d["id"] for d in deliverables.values() if d["package_id"] == pid}, set(package["deliverables"]))
+        for cid, criterion in criteria.items():
+            self.assertTrue(set(criterion["requirements"]) <= requirements.keys())
+            self.assertTrue(set(criterion["requirements"]) <= set(packages[criterion["package_id"]]["requirements"]))
+            self.assertEqual(deliverables[criterion["deliverable_id"]]["package_id"], criterion["package_id"])
+            self.assertIn(cid, deliverables[criterion["deliverable_id"]]["criteria"])
+            self.assertIn(cid, gates[criterion["gate"]]["criteria"])
+            self.assertEqual(criterion["significance"], "mandatory")
+            self.assertEqual(criterion["applicability"], "applicable")
+        self.assertEqual({r for c in criteria.values() for r in c["requirements"]}, set(requirements))
+        self.assertEqual([c for gate in gates.values() for c in gate["criteria"]], list(criteria))
+        for edge in dependencies.values():
+            self.assertIn(edge["target"], packages)
+            self.assertIn(edge["source"], packages.keys() | external.keys())
+            self.assertIn(edge["condition"], {"output-ready", "verified-evidence", "accepted", "owner-authorized"})
+            self.assertEqual(edge["significance"], "required")
+
+        def acyclic(edges):
+            incoming = {pid: set() for pid in packages}
+            for edge in edges:
+                if edge["significance"] == "required" and edge["source"] in packages:
+                    incoming[edge["target"]].add(edge["source"])
+            while incoming:
+                ready = {pid for pid, sources in incoming.items() if not sources}
+                if not ready:
+                    return False
+                incoming = {pid: sources - ready for pid, sources in incoming.items() if pid not in ready}
+            return True
+
+        self.assertTrue(acyclic(list(dependencies.values())))
+        self.assertFalse(acyclic([*dependencies.values(),
+                                  {"source": "FWP-04", "target": "FWP-01", "significance": "required"}]))
+        self.assertEqual(dependencies["FDEP-01"]["condition"], "output-ready")
+        self.assertEqual(dependencies["FDEP-02"]["condition"], "accepted")
+        self.assertEqual(dependencies["FDEP-03"]["source"], "external-review")
+        # The external provider supplies evidence; FWP-03 owns internal adjudication.
+        provider = external["external-review"]
+        adjudication = packages["FWP-03"]
+        edge = dependencies["FDEP-03"]
+        self.assertEqual(provider["condition"],
+                         "completed exact-head provider review and findings available; no internal adjudication required")
+        self.assertEqual(provider["source"],
+                         "fictional provider; supplies review coverage and findings only; no actual request")
+        self.assertEqual(edge["target"], adjudication["id"])
+        self.assertEqual(edge["condition"], "verified-evidence")
+        self.assertEqual(edge["evidence"],
+                         "actual completed exact-head provider review coverage and findings; internal adjudication is not a prerequisite")
+        self.assertEqual(adjudication["role"], "Internal Auditor")
+        self.assertEqual(adjudication["delivery_completion"],
+                         "actual Internal Auditor adjudication receipt referencing completed exact-head provider review and findings")
+        self.assertEqual(deliverables["FD-03"]["expected"], adjudication["delivery_completion"])
+        self.assertEqual(criteria["FAC-03"]["prerequisites"], ["FAC-02 accepted", "provider completed"])
+        self.assertEqual(criteria["FAC-03"]["expected"], "External review completed and adjudicated")
+        self.assertEqual(criteria["FAC-03"]["sufficient_evidence"],
+                         "actual exact-head provider coverage and finding disposition")
+        self.assertEqual(progress["scenario"]["hypothetical_status"], "pending")
+        self.assertIn(progress["scenario"]["hypothetical_dependency"], external)
+        self.assertIs(progress["scenario"]["observed"], False)
+        self.assertIsNone(progress["actual_provider_state"])
+        self.assertIsNone(progress["actual_revisions"])
+        self.assertIsNone(progress["current_gate"])
+        for key, lookup, identifier in (("packages", packages, "package_id"), ("criteria", criteria, "criterion_id"),
+                                         ("dependencies", dependencies, "dependency_id")):
+            self.assertEqual([r[identifier] for r in progress[key]], list(lookup))
+            for row in progress[key]:
+                self.assertIsNone(row["observed"])
+                self.assertEqual(row["evidence"], [])
+                if key != "dependencies":
+                    self.assertEqual(row["version"], lookup[row[identifier]]["version"])
+                    self.assertEqual(row["freshness"], "unresolved")
+                if key == "packages":
+                    self.assertEqual(row["execution"], "not-started")
+                    self.assertEqual(row["acceptance"], "not-run")
+                elif key == "criteria":
+                    self.assertEqual(row["applicability"], lookup[row[identifier]]["applicability"])
+                    self.assertEqual(row["result"], "not-run")
+                else:
+                    self.assertEqual(row["availability"], "unresolved")
+        for key in ("actual_revisions", "actual_environment", "actual_reviewer", "owner_integration_approval",
+                    "actual_integration", "actual_closure"):
+            self.assertIsNone(acceptance[key])
+        self.assertEqual(acceptance["historical_results"], [])
+        self.assertEqual(acceptance["independence"], "not_assessed")
+        self.assertEqual([g["gate_id"] for g in acceptance["gate_decisions"]], list(gates))
+        for g in acceptance["gate_decisions"]:
+            self.assertIs(g["established"], False)
+            self.assertEqual(g["evidence"], [])
+            self.assertEqual(g["disposition"], "reserved" if gates[g["gate_id"]]["reserved"] else "not-established")
+        self.assertIs(acceptance["current_conclusion"]["established"], False)
+        self.assertEqual([g["id"] for g in gates.values() if g["reserved"]], ["G6", "G7", "G8"])
+        self.assertIn("Stale historical", (ROOT / "docs/development-planning/progress.md").read_text().replace("A stale historical", "Stale historical"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

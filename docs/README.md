@@ -34,3 +34,5 @@ Read [Multi-Installation Architecture](multi-installation/README.md) for indepen
 For human/agent adoption and portable manifests read [Installation Workflows & Portable Manifests](installation-workflows/README.md).
 
 For scoped adopter assessment read [Reusable Adopter Conformance](adopter-conformance/README.md).
+
+For bounded development plans and evidence-bound acceptance read [Development Planning & Acceptance Architecture](development-planning/README.md).

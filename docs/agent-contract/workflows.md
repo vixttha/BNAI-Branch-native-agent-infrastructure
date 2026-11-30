@@ -23,3 +23,5 @@ Each procedure declares entry conditions, responsibility at each stage, permitte
 W3 describes the existing [BNAI review workflow](../../WORKFLOW.md), not a required workflow for every product. Stages do not imply separate agents; identify actual independent review only when a distinct reviewer participated. Engineering acceptance does not itself authorize integration. A failed check returns to the appropriate bounded stage or is reported; do not invent a larger qualification program. Record actual evidence, and use mechanical checks only where applicable and authorized. See [authority](authority.md) and [continuity](continuity.md).
 
 Illustrative design mappings, not observed implementations: VIB W3/W4/W5; Provenistem W1/W2/W5; Veraphify W1/W2; README HQ W1/W2/W3; Brand Identity W1/W2; Lydite W2/W3; BART W2/W3/W4. Actual products define their own procedures.
+
+For development-specific work packages and acceptance responsibilities use [planning contracts](../development-planning/work-packages.md); delivery and acceptance are separate, and the existing workflow roles remain sequential and authority-bound.
