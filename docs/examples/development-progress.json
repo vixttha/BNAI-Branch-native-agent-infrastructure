@@ -1,0 +1,166 @@
+{
+  "illustrative": true,
+  "fictional_identifiers_and_pins": true,
+  "format_version": "1",
+  "plan": {
+    "id": "fictional-development-plan",
+    "version": "1"
+  },
+  "reference": {
+    "repository": "fictional/reference",
+    "revision": "1111111111111111111111111111111111111111"
+  },
+  "target": {
+    "repository": "fictional/adopter",
+    "branch": "development",
+    "baseline": "2222222222222222222222222222222222222222"
+  },
+  "authorization": "not_granted",
+  "execution_status": "not_run",
+  "observed_effects": null,
+  "evidence": [],
+  "record_type": "development-progress",
+  "actual_revisions": null,
+  "actual_provider_state": null,
+  "scenario": {
+    "name": "fictional unexecuted pending-review scenario",
+    "hypothetical_dependency": "external-review",
+    "hypothetical_status": "pending",
+    "observed": false
+  },
+  "packages": [
+    {
+      "package_id": "FWP-01",
+      "version": "1",
+      "execution": "not-started",
+      "acceptance": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "package_id": "FWP-02",
+      "version": "1",
+      "execution": "not-started",
+      "acceptance": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "package_id": "FWP-03",
+      "version": "1",
+      "execution": "not-started",
+      "acceptance": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "package_id": "FWP-04",
+      "version": "1",
+      "execution": "not-started",
+      "acceptance": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "package_id": "FWP-05",
+      "version": "1",
+      "execution": "not-started",
+      "acceptance": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "FAC-01",
+      "version": "1",
+      "applicability": "applicable",
+      "result": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "criterion_id": "FAC-02",
+      "version": "1",
+      "applicability": "applicable",
+      "result": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "criterion_id": "FAC-03",
+      "version": "1",
+      "applicability": "applicable",
+      "result": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "criterion_id": "FAC-04",
+      "version": "1",
+      "applicability": "applicable",
+      "result": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "criterion_id": "FAC-05",
+      "version": "1",
+      "applicability": "applicable",
+      "result": "not-run",
+      "freshness": "unresolved",
+      "observed": null,
+      "evidence": []
+    }
+  ],
+  "dependencies": [
+    {
+      "dependency_id": "FDEP-01",
+      "availability": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "dependency_id": "FDEP-02",
+      "availability": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "dependency_id": "FDEP-03",
+      "availability": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "dependency_id": "FDEP-04",
+      "availability": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "dependency_id": "FDEP-05",
+      "availability": "unresolved",
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "dependency_id": "FDEP-06",
+      "availability": "unresolved",
+      "observed": null,
+      "evidence": []
+    }
+  ],
+  "current_gate": null,
+  "unresolved_effects": [],
+  "next_permitted_action": "no execution; actual authority not granted"
+}
