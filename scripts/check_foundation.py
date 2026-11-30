@@ -961,6 +961,26 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(dependencies["FDEP-01"]["condition"], "output-ready")
         self.assertEqual(dependencies["FDEP-02"]["condition"], "accepted")
         self.assertEqual(dependencies["FDEP-03"]["source"], "external-review")
+        # The external provider supplies evidence; FWP-03 owns internal adjudication.
+        provider = external["external-review"]
+        adjudication = packages["FWP-03"]
+        edge = dependencies["FDEP-03"]
+        self.assertEqual(provider["condition"],
+                         "completed exact-head provider review and findings available; no internal adjudication required")
+        self.assertEqual(provider["source"],
+                         "fictional provider; supplies review coverage and findings only; no actual request")
+        self.assertEqual(edge["target"], adjudication["id"])
+        self.assertEqual(edge["condition"], "verified-evidence")
+        self.assertEqual(edge["evidence"],
+                         "actual completed exact-head provider review coverage and findings; internal adjudication is not a prerequisite")
+        self.assertEqual(adjudication["role"], "Internal Auditor")
+        self.assertEqual(adjudication["delivery_completion"],
+                         "actual Internal Auditor adjudication receipt referencing completed exact-head provider review and findings")
+        self.assertEqual(deliverables["FD-03"]["expected"], adjudication["delivery_completion"])
+        self.assertEqual(criteria["FAC-03"]["prerequisites"], ["FAC-02 accepted", "provider completed"])
+        self.assertEqual(criteria["FAC-03"]["expected"], "External review completed and adjudicated")
+        self.assertEqual(criteria["FAC-03"]["sufficient_evidence"],
+                         "actual exact-head provider coverage and finding disposition")
         self.assertEqual(progress["scenario"]["hypothetical_status"], "pending")
         self.assertIn(progress["scenario"]["hypothetical_dependency"], external)
         self.assertIs(progress["scenario"]["observed"], False)

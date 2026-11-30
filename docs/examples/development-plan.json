@@ -165,7 +165,7 @@
         "FAC-03"
       ],
       "verification": "linked criterion verification at applicable gate; no execution implied",
-      "delivery_completion": "actual exact-head completed review and adjudication",
+      "delivery_completion": "actual Internal Auditor adjudication receipt referencing completed exact-head provider review and findings",
       "acceptance_condition": "applicable linked criteria supported by sufficient current evidence",
       "recovery": "read actual state, reconcile uncertain effects before retry; obtain authority for changes",
       "revision_authority": "fictional pins; actual authority not granted"
@@ -266,7 +266,7 @@
       "id": "FD-03",
       "version": "1",
       "package_id": "FWP-03",
-      "expected": "actual exact-head completed review and adjudication",
+      "expected": "actual Internal Auditor adjudication receipt referencing completed exact-head provider review and findings",
       "criteria": [
         "FAC-03"
       ],
@@ -457,7 +457,7 @@
       "condition": "verified-evidence",
       "significance": "required",
       "revision": "exact relevant fictional plan and actual candidate if ever authorized",
-      "evidence": "actual source output/decision satisfying condition",
+      "evidence": "actual completed exact-head provider review coverage and findings; internal adjudication is not a prerequisite",
       "failure": "block affected action; reconcile before retry"
     },
     {
@@ -494,8 +494,8 @@
   "external_dependencies": [
     {
       "id": "external-review",
-      "condition": "completed exact-head review with adjudication",
-      "source": "fictional provider; no actual request",
+      "condition": "completed exact-head provider review and findings available; no internal adjudication required",
+      "source": "fictional provider; supplies review coverage and findings only; no actual request",
       "significance": "required"
     }
   ],
