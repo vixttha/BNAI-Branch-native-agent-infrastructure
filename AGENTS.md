@@ -26,7 +26,7 @@ On "turn BNAI off" or equivalent intent, stop the voluntary role and new actions
 
 ## Maintainer boundary
 
-Use authorized review branches, standard public GitHub-hosted CI, exact receipts, separate owner approval for integration and release. No self-installation, mandatory CLI/MCP, plugin or paid service. Follow [reuse terms](NOTICE.md). Keep one active Worker; current approved issue/plan and actual state govern, not chat or history. Use GATE for acceptance and [maintainer history](MAINTAINER-HISTORY.md) only for relevant provenance or decisions.
+Use the owner-approved standalone cooperative lane, authorized review branches, standard public GitHub-hosted CI, exact receipts and separate owner approval for integration and release. No self-installation, mandatory CLI/MCP, plugin or paid service. Follow [reuse terms](NOTICE.md). Keep one active Worker; current approved issue/plan and actual state govern, not chat or history. Use GATE for acceptance and [maintainer history](MAINTAINER-HISTORY.md) only for relevant provenance or decisions.
 
 ## Documentation strategy
 
@@ -34,6 +34,8 @@ Preserve Set 1 for README and Sets 4 and 9 for supporting docs: [strategy](docs/
 
 ## Maintainer version workflow — VIB
 
-Owner selected VIB for compatible qualified checkpoints only; not a reference dependency. Adoption remains blocked by [issue #5](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/5): inspected installers accept three-component baselines and four-component checkpoints, not owner-selected five-component versions. No false baseline, renumbering, upstream modification, invented assignment or retroactive ledger. Obtain explicit owner-approved alternative per checkpoint while blocked. Before VIB assignment inspect dedicated branch at exact revision. Verify the package source, target, baseline, ledger/handoff, open issue, compatibility and clean adoption; follow installed contract, approved criteria and exact evidence. Do not merge the dedicated VIB branch into main, copy foreign state or promote untested evidence. No parallel lane. Prior cooperative checkpoints and pins are [historical](MAINTAINER-HISTORY.md), not standing authority.
+VIB is not required for standalone maintenance. Earlier owner selection applies only to separately authorized, compatible qualified checkpoints. [Issue #5](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/5) records blocked five-component adoption, not a blocker for the owner-approved cooperative lane. If VIB is unavailable, retired or incompatible, follow the explicitly approved alternative for this checkpoint. No false baseline, renumbering, upstream modification, invented assignment or retroactive ledger. No standing authorization from historical plans.
+
+Only if separately authorized to assign VIB: inspect the dedicated branch at an exact revision. Verify the package source, target, baseline, ledger/handoff, open issue, compatibility and clean adoption; follow installed contract, approved criteria and exact evidence. Do not merge the dedicated VIB branch into main, copy foreign state or promote untested evidence. No parallel lane. Prior decisions and pins are [historical](MAINTAINER-HISTORY.md).
 
 Use methodology and GATE; exploratory reviews scoped, formal behavioral/adopter qualification requires separate owner approval. Preserve evidence and reconcile actual post-merge state before closure.

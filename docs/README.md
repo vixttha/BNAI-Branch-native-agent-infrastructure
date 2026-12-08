@@ -31,17 +31,19 @@
 ## Maintain the specification
 [Locked documentation strategy](documentation-strategy.md) · [Contributions](../CONTRIBUTING.md) · [Version history](../CHANGELOG.md) · [Home](../README.md).
 
-Read [Multi-Installation Architecture](multi-installation/README.md) for independent installation cooperation, relationships, authority and recovery.
+## Responsibility and authority routes
 
-For human/agent adoption and portable manifests read [Installation Workflows & Portable Manifests](installation-workflows/README.md).
+For operational BNAI, [AGENTS](../AGENTS.md) governs activation/context, [STANDARD](../STANDARD.md) governs architectural invariants, [WORKFLOW](../WORKFLOW.md) governs sequential work responsibilities and [GATE](../GATE.md) governs reference acceptance. Detailed guides elaborate these responsibilities; read all applicable governing dependencies. These are responsibility owners, not a new precedence system: owner scope, actual permissions and host/target rules still apply. Resolve contradictions before affected actions; history and examples grant no authority. Dated checkpoint dispositions in guides describe their original scope, not today's assignment, issue status or qualification.
 
-For scoped adopter assessment read [Reusable Adopter Conformance](adopter-conformance/README.md).
+| Responsibility | Detailed guide |
+|---|---|
+| Independent cooperation and relationships | [Multi-Installation Architecture](multi-installation/README.md) |
+| Human/agent adoption and manifests | [Installation Workflows & Portable Manifests](installation-workflows/README.md) |
+| Scoped assessment | [Reusable Adopter Conformance](adopter-conformance/README.md) |
+| Bounded plans and acceptance | [Development Planning & Acceptance Architecture](development-planning/README.md) |
+| Host entry, binding and continuity | [Cross-Harness Portability Architecture](cross-harness/README.md) |
+| Apply existing responsibilities | [Reusable Implementation Patterns](implementation-patterns/README.md) |
 
-For bounded development plans and evidence-bound acceptance read [Development Planning & Acceptance Architecture](development-planning/README.md).
-
-For host-native entry, portable instructions, capability mapping and continuity across harnesses read [Cross-Harness Portability Architecture](cross-harness/README.md).
-
-For applying existing architectural responsibilities to product designs, use [Reusable Implementation Patterns](implementation-patterns/README.md).
 
 ## Task routes
 

@@ -50,7 +50,7 @@ Owner-selected: Set 1 for the homepage; Sets 4 and 9 for supporting documentatio
 | [contribution-route](https://github.com/vixttha/README-HQ/blob/88feb6971d2f49c530535f09d0defb1e9e1808bf/techniques/contribution-route.md) | [docs/README.md](../docs/README.md) — Contribution link | applied |
 | [recognize-contribution-types-beyond-code](https://github.com/vixttha/README-HQ/blob/88feb6971d2f49c530535f09d0defb1e9e1808bf/techniques/recognize-contribution-types-beyond-code.md) | [CONTRIBUTING.md](../CONTRIBUTING.md) — Documentation, design, research, verification; no invented contributors | applied |
 | [lightweight-link-verification](https://github.com/vixttha/README-HQ/blob/88feb6971d2f49c530535f09d0defb1e9e1808bf/techniques/lightweight-link-verification.md) | [scripts/check_foundation.py](../scripts/check_foundation.py) — Check relative files and heading anchors | applied |
-| [verify-which-readme-appears-on-the-repository-homepage](https://github.com/vixttha/README-HQ/blob/88feb6971d2f49c530535f09d0defb1e9e1808bf/techniques/verify-which-readme-appears-on-the-repository-homepage.md) | [docs/documentation-strategy.md](../docs/documentation-strategy.md) — Verify root README location; rendered main homepage after merge | pending |
+| [verify-which-readme-appears-on-the-repository-homepage](https://github.com/vixttha/README-HQ/blob/88feb6971d2f49c530535f09d0defb1e9e1808bf/techniques/verify-which-readme-appears-on-the-repository-homepage.md) | [docs/documentation-strategy.md](../docs/documentation-strategy.md) — Root README path confirmed by pinned tree inspection; rendered main homepage remains unverified | pending |
 
 ## Set 9 — Composable Persistent Systems
 
