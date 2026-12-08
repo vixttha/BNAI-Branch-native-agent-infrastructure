@@ -1426,5 +1426,35 @@ class FoundationTests(unittest.TestCase):
             self.assertIn("rendered main homepage remains unverified", homepage["application"])
         self.assertIn("not current authorization", (ROOT / "docs/development-planning/README.md").read_text())
 
+
+    def test_scope_bound_engineering_freedom(self):
+        for path, markers in (
+            ("AGENTS.md", ("no per-step approval", "reserved merges/releases need specific approval",
+                           "Reuse valid pinned context", "block affected action only")),
+            ("WORKFLOW.md", ("implement within valid assignment authority",
+                             "Continue independent authorized work and phases without reapproval",
+                             "diagnose, fix and recheck scoped failures", "No scope expansion")),
+            ("GATE.md", ("Use smallest sufficient checks; retain required CI and gates",
+                         "Optional review pending or absent need not block",
+                         "Required review remains required",
+                         "G6 requires separate exact-candidate/base owner approval")),
+            ("docs/agent-contract/authority.md", ("do not request it again unless authority expires",
+                         "An already authorized reserved action may proceed when its exact conditions hold",
+                         "A denied operation must not be bypassed")),
+            ("docs/agent-contract/context-loading.md", ("a phase transition alone does not require rereading",
+                         "preserve required host and target reads")),
+            ("docs/agent-contract/workflows.md", ("new safeguards need a concrete uncovered failure",
+                         "why existing checks are insufficient")),
+            ("docs/development-planning/evidence-review.md", ("Required review pending or unavailable blocks its affected requirement",
+                         "Optional review pending or unavailable does not block sufficient acceptance",
+                         "material unresolved findings block affected acceptance")),
+            ("docs/development-planning/requirements-scope.md", ("recommendations are not extra approval gates",
+                         "Preserve explicit owner and platform requirements")),
+            ("docs/development-planning/amendments-revalidation.md", ("do not require a new plan or approval",
+                         "New or weakened requirements, changed architecture or expanded resources need applicable owner authority")),
+        ):
+            for marker in markers:
+                self.assertIn(marker, (ROOT / path).read_text())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

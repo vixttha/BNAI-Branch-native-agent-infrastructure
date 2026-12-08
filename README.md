@@ -4,7 +4,7 @@
 
 Design durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider.
 
-**Specification:** v0.0.0.3.18 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.3.19 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -68,9 +68,9 @@ Read-only; report reference and target revisions, detected layers,
 findings, evidence, untested claims and owner decisions.
 ```
 
-Expected first result: the agent identifies both full commit revisions, states read-only scope, then maps observed capabilities to the layers. Report reference/target SHAs, scope, permissions, composition, execution profile, evidence, findings and limitations. If either revision or required instructions cannot be recovered, report the blocker instead of guessing; see [activation and recovery](AGENTS.md) and [lifecycle](LIFECYCLE.md).
+First identify both full SHAs, read-only scope and observed layers. Report revisions, scope, permissions, composition, execution profile, evidence, findings and limitations. If required pins or instructions are missing, report the blocker; see [activation and recovery](AGENTS.md) and [lifecycle](LIFECYCLE.md).
 
-One agent follows **Head → Worker → Validate → Internal Auditor → Head**. Say `Turn BNAI off` to exit. `$BNAI` is explicit intent, not a registered universal command. Instructions grant no authority; the owner retains approval. See [standard](STANDARD.md) and [gates](GATE.md).
+One agent follows **Head → Worker → Validate → Internal Auditor → Head**. Say `Turn BNAI off` to exit. `$BNAI` is explicit intent, not a registered universal command. Instructions grant no authority; the owner retains reserved decisions. Valid assignments permit routine work without repeated approval. See [standard](STANDARD.md) and [gates](GATE.md).
 
 ## Scope and evidence
 

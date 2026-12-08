@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.3.19 — Agent Autonomy and Engineering Freedom (candidate)
+
+- Reconcile scope-bound autonomy, routine corrections, continuous authorized progression, proportional verification, optional review, affected blockers and context reuse. Distinguish requirements from recommendations; justify additional safeguards by concrete uncovered failures. Existing architecture, gates, reserved decisions and historical evidence preserved. AEF-PLAN-001 r1 / issue #41; reference VE-01/02 only.
+
 ## v0.0.0.3.18 — Architecture Refinement and Final Consolidation (candidate)
 
 - Reconcile existing authority routes, independent product principles, task-specific context and conditional VIB maintenance; clarify standalone cooperative operation and preserve #5.

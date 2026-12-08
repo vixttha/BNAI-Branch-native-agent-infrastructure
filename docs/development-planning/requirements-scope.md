@@ -1,6 +1,6 @@
 # Requirements, decisions, scope and deliverables
 
-Recover the stable requirement identity and version, originating request/decision, objective and expected outcome, applicability and mandatory/advisory significance, and trace references. Record alternatives, selected decision, verifiable authority, rationale, version, effects and dependencies. A proposal is not approval. A plan is not authority; bind actual owner decisions and delegation to the permitted operation. Use [authority](../agent-contract/authority.md) and [check contract](../adopter-conformance/check-contract.md).
+Recover the stable requirement identity and version, originating request/decision, objective and expected outcome, applicability and mandatory/advisory significance, and trace references. Record alternatives, selected decision, verifiable authority, rationale, version, effects and dependencies. A proposal is not approval. A plan is not authority; bind actual owner decisions and delegation to the permitted operation. Distinguish mandatory requirements, recommended practices, optional capabilities and historical or illustrative evidence using existing significance and applicability. Agents choose ordinary implementation details within authorized outcomes, resources and restrictions; recommendations are not extra approval gates. Preserve explicit owner and platform requirements. Use [authority](../agent-contract/authority.md) and [check contract](../adopter-conformance/check-contract.md).
 
 ## Checkpoint requirement groupings
 

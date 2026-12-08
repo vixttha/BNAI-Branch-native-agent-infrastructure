@@ -19,7 +19,7 @@ Tiers describe logical selection, not a rigid sequence that delays necessary sta
 | Recover interrupted work | Core, recovery, outstanding operations, current state and supporting evidence |
 | Merge approved candidate | Core, authority, gate, exact candidate/base and specific approval evidence |
 
-Cache instructions only with known provenance, scope and still-applicable revision. Resolve current installation/target/state revisions independently; refresh affected information when revisions, permissions, task or dependencies change. A past chat summary is not canonical. If context is too large or access incomplete, report limits and restrict scope rather than silently drop required constraints. No token-saving performance claim is made. See [instructions](instructions.md) and [continuity](continuity.md).
+Cache instructions only with known provenance, scope and still-applicable revision. Reuse sufficient verified context between phases; a phase transition alone does not require rereading or restarting an audit. Refresh affected context and verify current prerequisites before consequential actions; preserve required host and target reads. Resolve current installation/target/state revisions independently; refresh affected information when revisions, permissions, task or dependencies change. A past chat summary is not canonical. If context is too large or access incomplete, report limits and restrict scope rather than silently drop required constraints. No token-saving performance claim is made. See [instructions](instructions.md) and [continuity](continuity.md).
 
 ## Reference entry and route selection
 
