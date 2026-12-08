@@ -7,7 +7,7 @@
     "status": "not_run",
     "evidence": []
   },
-  "description": "Fictional planned request, no actual permission or effects.",
+  "description": "Fictional planned request, no actual permission or effects. Agent-selected fictional participants; neither product requires or recognizes the other; no actual interoperability asserted.",
   "request_id": "request-01",
   "workflow_id": "workflow-01",
   "operation_id": "operation-01",
@@ -44,5 +44,8 @@
     "read feature definition"
   ],
   "safeguards": "verify bindings and authority, re-pin on drift; no mutation",
-  "disposition": "planned; block dependent work if unavailable or unknown"
+  "disposition": "planned; block dependent work if unavailable or unknown",
+  "record_boundary": "agent-local task plan; not intrinsic product contract",
+  "peer_specific_product_integration": false,
+  "dependency_scope": "selected_task_only"
 }

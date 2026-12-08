@@ -8,18 +8,20 @@ RIP-C04. Apply [pattern contract](pattern-contract.md) and [selection](selection
 | --- | --- |
 | RIP-PC01 | RIP-10 at applicable pinned reference revision; Independent product cooperation. |
 | RIP-PC02 | Separate products need limited exchange. |
-| RIP-PC03 | Real relationship and explicit scoped dependencies. |
+| RIP-PC03 | Agent-selected task relationship and explicit scoped prerequisites; no intrinsic peer-specific awareness. |
 | RIP-PC04 | Unrelated products need no relation/coordinator. |
 | RIP-PC05 | [Multi-installation](../multi-installation/README.md), [relationships](../multi-installation/relationships.md), [authority](../multi-installation/authority.md). |
-| RIP-PC06 | Bound identities, required/optional relation, compatibility, actual permissions/authority. |
+| RIP-PC06 | Agent-local bound identities, required/optional task relation, compatibility, actual permissions/authority. |
 | RIP-PC07 | Reference canonical information by owner; typed request and inputs/outputs, failure boundaries, coordinate only as needed; shared targets need actual safeguards. |
 | RIP-PC08 | Each installation owns its records; provider facts remain external. |
 | RIP-PC09 | Request/relationship grants nothing; requester, provider and target authority independently checked. |
 | RIP-PC10 | Optional extension to RIP-05/06/09, RIP-11 recovery; no umbrella runtime. |
 | RIP-PC11 | Check identity, compatibility, ownership, refusal/contention; actual cooperation needs actual evidence. |
 | RIP-PC12 | Optional unavailable may omit if requirements hold; mandatory blocks; reconcile effects. |
-| RIP-PC13 | Direct references or explicit interfaces; optional coordinator. |
+| RIP-PC13 | Agent-mediated product-neutral interfaces or references; no built-in peer adapter or mandatory coordinator. |
 | RIP-PC14 | Independent evolution, affected relationship revalidation, no transitive qualification. |
+
+RIP-10 follows the [independent-product dependency disposition](../multi-installation/dependencies.md). The existing agent selects only relevant capabilities, transfers approved inputs via their declared interfaces, and preserves separate state. A product remains independently usable when any sibling is absent; an agent-local relationship is not a product integration. Optional coordination describes a task responsibility, not a required service.
 
 ## RIP-11 — Portable agent continuity
 

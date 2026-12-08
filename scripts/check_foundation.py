@@ -1213,5 +1213,49 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("MCP not required to wrap CLI", blocks[4])
         self.assertIn("no default rename", blocks[5].lower())
 
+
+    def test_independent_product_architecture(self):
+        overview = (ROOT / "docs/multi-installation/README.md").read_text()
+        decisions = re.findall(r"^\| (IPA-D\d{2}) \| ([A-Z]) \|", overview, re.M)
+        self.assertEqual(decisions, [(f"IPA-D{i:02d}", "C") for i in range(1, 13)])
+        standard = (ROOT / "STANDARD.md").read_text()
+        self.assertIn("mutual product unawareness; automatic agent-mediated composability", standard)
+        deps = (ROOT / "docs/multi-installation/dependencies.md").read_text()
+        self.assertIn("MI-D05 / MI-I05 disposition", deps)
+        for kind, status in (("Ordinary external technology", "Yes"),
+                             ("Product-neutral input contract", "Yes"),
+                             ("Dynamically selected task prerequisite", "Yes"),
+                             ("Required intrinsic peer awareness", "No"),
+                             ("Optional intrinsic peer awareness", "No"),
+                             ("Non-operative illustration or genuine project-local user record", "Yes")):
+            self.assertIn(f"| {kind} | {status} |", deps)
+        for path, marker in (("docs/installation/discovery.md", "without a fixed product list"),
+                             ("docs/multi-installation/discovery.md", "without a known sibling list"),
+                             ("docs/capabilities/composition.md", "Agent-mediated product composition"),
+                             ("docs/cross-harness/continuity.md", "fresh compatible authorized agent"),
+                             ("docs/installation-lifecycle/upgrades.md", "Independent upstream comparison and evolution"),
+                             ("docs/implementation-patterns/integration-evolution.md", "no intrinsic peer-specific awareness")):
+            self.assertIn(marker, (ROOT / path).read_text())
+        self.assertIn("IPA-PLAN-001 r1", (ROOT / "GATE.md").read_text())
+
+    def test_independent_product_examples_and_witnesses(self):
+        base = ROOT / "docs/examples"
+        for name in ("installation-relationships", "cooperation-request", "coordinated-workflow"):
+            record = json.loads((base / (name + ".json")).read_text())
+            self.assertEqual(record["record_boundary"], "agent-local task plan; not intrinsic product contract")
+            self.assertIs(record["peer_specific_product_integration"], False)
+            self.assertEqual(record["execution_status"], "not_run")
+            self.assertIsNone(record["observed_effects"])
+            rows = record.get("relationships", record.get("operations", [record]))
+            for row in rows:
+                self.assertEqual(row["dependency_scope"], "selected_task_only")
+        scenarios = (ROOT / "docs/adopter-conformance/scenarios.md").read_text()
+        rows = re.findall(r"^\| (IPA-S\d{2}) \| (.+?) \| (.+?) \| (.+?) \|$", scenarios, re.M)
+        self.assertEqual([row[0] for row in rows], [f"IPA-S{i:02d}" for i in range(1, 15)])
+        for _, expected, journeys, status in rows:
+            self.assertTrue(expected.strip())
+            self.assertRegex(journeys, r"^J(?:0[1-9]|1[0-5])(?:, J(?:0[1-9]|1[0-5]))*$")
+            self.assertEqual(status, "not run")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

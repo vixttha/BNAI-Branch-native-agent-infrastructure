@@ -21,3 +21,5 @@ Do not classify inaccessible or incomplete branches as not an installation simpl
 See [identity](identity.md), [branch patterns](branch-patterns.md) and [agent entry point](../../AGENTS.md).
 
 For targeted multi-installation discovery, optional indexes, coverage and namespaced bindings see [multi-installation discovery](../multi-installation/discovery.md).
+
+For the independent-product invariant, discover unfamiliar conforming branches without a fixed product list. Recover the installation's purpose, operating and lifecycle entry points, capability interfaces and durable identity/state using its own inspectable metadata. These extend the discovery responsibilities above, not required filenames or a universal manifest. Optional indexes are hints only; do not infer absence from partial enumeration. No peer awareness or automatic permission follows. See [product-neutral discovery](../multi-installation/discovery.md).
