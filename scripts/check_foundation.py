@@ -1236,7 +1236,8 @@ class FoundationTests(unittest.TestCase):
                              ("docs/installation-lifecycle/upgrades.md", "Independent upstream comparison and evolution"),
                              ("docs/implementation-patterns/integration-evolution.md", "no intrinsic peer-specific awareness")):
             self.assertIn(marker, (ROOT / path).read_text())
-        self.assertIn("IPA-PLAN-001 r1", (ROOT / "GATE.md").read_text())
+        self.assertIn("IPA-PLAN-001 r1", (ROOT / "MAINTAINER-HISTORY.md").read_text())
+        self.assertIn("current owner-approved plan", (ROOT / "GATE.md").read_text())
 
     def test_independent_product_examples_and_witnesses(self):
         base = ROOT / "docs/examples"
@@ -1256,6 +1257,57 @@ class FoundationTests(unittest.TestCase):
             self.assertTrue(expected.strip())
             self.assertRegex(journeys, r"^J(?:0[1-9]|1[0-5])(?:, J(?:0[1-9]|1[0-5]))*$")
             self.assertEqual(status, "not run")
+
+
+    def test_context_optimization_budgets_and_routes(self):
+        core = ("AGENTS.md", "STANDARD.md", "WORKFLOW.md", "GATE.md")
+        nine = (*core, "README.md", "LIFECYCLE.md", "docs/architecture.md",
+                "docs/composition.md", "docs/execution.md")
+        size = lambda p: (ROOT / p).stat().st_size
+        self.assertLessEqual(size("AGENTS.md"), 6000)
+        self.assertLessEqual(size("GATE.md"), 3500)
+        self.assertLessEqual(size("AGENTS.md") + size("GATE.md"), 9500)
+        self.assertLessEqual(sum(map(size, core)), 14500)
+        self.assertLessEqual(sum(map(size, nine)), 38000)
+        agents = (ROOT / "AGENTS.md").read_text()
+        self.assertIn("Initial mandatory core", agents)
+        for p in core[1:]:
+            self.assertIn(f"]({p})", agents)
+        for marker in ("Conditional means load when applicable", "transitive governing dependencies",
+                       "do not skip host/target mandatory reads", "block affected action",
+                       "Default: read-only external assessment"):
+            self.assertIn(marker, agents)
+        guide = (ROOT / "docs/agent-contract/context-loading.md").read_text()
+        self.assertIn("not the total required context", guide)
+        for i in range(1, 5):
+            self.assertIn(f"| T{i} —", guide)
+        routes = (ROOT / "docs/README.md").read_text()
+        for task in ("Explain BNAI (non-operational)", "Review a product", "Develop a version",
+                     "Recover work", "Coordinate products", "Merge approved candidate"):
+            self.assertIn(f"| {task} |", routes)
+        self.assertIn("not exhaustive checklists", routes)
+        self.assertIn("specific approval", routes)
+
+    def test_context_optimization_history_preservation(self):
+        import hashlib
+        history = (ROOT / "MAINTAINER-HISTORY.md").read_text()
+        self.assertIn("non-operative archive", history)
+        self.assertIn("not active instructions, current authority or a required activation read", history)
+        for name, blob in (("AGENTS.md", "20ac814ba57ac1479dbe6c065f3dece0264fb3fa"),
+                           ("GATE.md", "0b22433ba3047861c133c2fb986b62056f57103b")):
+            section = history.split(f"## Archived {name}\n\n", 1)[1].split("\n\n## Archived ", 1)[0]
+            lines = section.strip("\n").splitlines()
+            self.assertTrue(all(line.startswith("> ") for line in lines))
+            data = ("\n".join(line[2:] for line in lines) + "\n").encode("utf-8")
+            digest = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+            self.assertEqual(digest, blob)
+            live = (ROOT / name).read_text()
+            self.assertNotIn("IPA-PLAN-001 r1", live)
+            self.assertNotIn("RIP-PLAN-001 r1", live)
+            self.assertIn("](MAINTAINER-HISTORY.md)", live)
+        self.assertIn("DPA-PLAN-001 r1", history)
+        self.assertIn("original ten-case protocol", history)
+        self.assertIn("current approved plan", (ROOT / "docs/development-planning/gates.md").read_text())
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
