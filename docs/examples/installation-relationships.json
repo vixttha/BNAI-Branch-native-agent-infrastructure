@@ -7,7 +7,7 @@
     "status": "not_run",
     "evidence": []
   },
-  "description": "Fictional identities and revision placeholders; no live installation asserted.",
+  "description": "Fictional identities and revision placeholders; no live installation asserted. Agent-selected fictional participants; neither product requires or recognizes the other; no actual interoperability asserted.",
   "installations": [
     {
       "namespace": "fictional-example",
@@ -42,7 +42,8 @@
       "dependency": "required",
       "compatibility": "unknown",
       "authority": "not_assessed",
-      "failure": "block dependent planning"
+      "failure": "block dependent planning",
+      "dependency_scope": "selected_task_only"
     },
     {
       "id": "relationship-02",
@@ -55,12 +56,15 @@
       "dependency": "optional",
       "compatibility": "unknown",
       "authority": "not_assessed",
-      "failure": "omit if unavailable without weakening requirements"
+      "failure": "omit if unavailable without weakening requirements",
+      "dependency_scope": "selected_task_only"
     }
   ],
   "canonical_responsibilities": {
     "feature_definition": "catalog-01",
     "development_assignment": "development-01",
     "actual_issue_status": "external GitHub source"
-  }
+  },
+  "record_boundary": "agent-local task plan; not intrinsic product contract",
+  "peer_specific_product_integration": false
 }

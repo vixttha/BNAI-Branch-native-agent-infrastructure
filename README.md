@@ -4,7 +4,7 @@
 
 BNAI teaches humans and AI agents how to build project-bound engineering infrastructure in durable version-control branches. Preserve context across sessions, select only the capabilities needed, and verify work against exact revisions — without requiring a particular model, harness or execution provider.
 
-**Specification:** v0.0.0.3.13 candidate · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.3.14 candidate · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -29,6 +29,8 @@ Layer 1 is required; each of Layers 2–5 is independently optional. Lines show 
 | [5 · MCP connectivity](docs/layers/05-mcp.md) | Typed tools and contextual resources |
 
 Use Layer 1 alone, 1 + 3, 1 + 2 + 4, or any of the [16 possible compositions](docs/composition.md). Minimal identity, authority and recoverability still apply without a dedicated Layer 2. Standard public GitHub-hosted runners are the primary qualification profile; [private, local, cloud and runner-free options](docs/execution.md) are independent of layer selection.
+
+Products built under BNAI remain mutually unaware: a compatible operating agent discovers and combines relevant authorized capabilities without intrinsic peer-specific integration. See [independent product architecture](docs/multi-installation/README.md#independent-product-architecture).
 
 ## Start here
 

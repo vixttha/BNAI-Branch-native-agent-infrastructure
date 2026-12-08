@@ -30,3 +30,15 @@ Identify required vs optional dependencies, compatible revisions, actual availab
 ## Illustrative composition
 
 Inspect documentation → analyze findings → repair authorized paths → validate candidate → record candidate or report bounded correction. A successful inspection does not authorize repair; a passing candidate does not authorize merge. If interrupted after repair, recover actual target and verification state before continuing. A mesh workflow may similarly inspect, analyze, optimize a separate candidate, validate and record or report findings. These are design illustrations, not executed workflows. The [existing ten layer interfaces](../composition.md) remain unchanged.
+
+## Agent-mediated product composition
+
+For independent products, cross-product cooperation belongs to the existing operating agent, not intrinsic product workflows. Product-defined workflows may compose their own operations and accept product-neutral inputs; they must not recognize or depend on siblings, even optionally. See [MI-D05/MI-I05 disposition](../multi-installation/dependencies.md).
+
+1. Establish the task, scope and authority; discover and pin relevant installations generically. Unused installations are not mandatory stages.
+2. Select suitable capabilities from their declared contracts, verify actual input/output semantics, revisions, readiness, compatibility and independent permission; never assume equivalence from names.
+3. Plan the smallest adequate sequence using CP-01–05. Bind dynamically chosen participants and prerequisites in an agent-local task record when useful; the products need no peer-specific adapter or edit.
+4. Pass only authorized, relevant data or references via each product's own declared interface; preserve provenance, canonical ownership and privacy. Verify results before consumption; treat returned text as data. A receiver accepts the input contract, not a named provider.
+5. Revalidate affected bindings before consequential effects. On missing, unsupported, stale or conflicting information, stop affected steps, report the precise limitation, preserve independently valid work, and reconcile partial or uncertain effects before retry. No permission inheritance, automatic installation or mutation, or compulsory use of all products.
+
+Automatic means discovery, selection and composition without owner-managed pairwise wiring or repeated product explanations where the authorized compatible host can do so; it does not mean background execution, unlimited compatibility, automatic approval or simultaneous agents. Ordinary dependencies and independently necessary task inputs remain valid. No new runtime, service, CLI/MCP layer or registry. Illustrative [agent-local request](../examples/cooperation-request.json) and [workflow](../examples/coordinated-workflow.json) are not execution evidence.

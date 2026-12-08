@@ -14,3 +14,9 @@ Apply [five ownership classes](../installation/ownership.md). Replace approved p
 7. Reconcile partial or uncertain effects before retry. Failed verification is not acceptance; restrict affected operations and assess recovery.
 
 Reuse [concurrency](../persistent-state/concurrency.md), [operations](../persistent-state/operations.md) and [recovery](recovery.md). No mandatory separate gates or upgrade engine. [Illustrative plan](../examples/upgrade-plan.json) and [operation](../examples/lifecycle-operation.json) have not executed.
+
+## Independent upstream comparison and evolution
+
+For each installation compare its own verified installed source baseline, current pinned installation/state and verified proposed upstream revision (which need not be latest). Classify intentional adopter records/configuration, product-controlled drift or damage, available upstream changes, joint conflicts and unknown ownership. Verify distribution provenance and license before proposing a bounded repair or upgrade; report exact paths, preserved records, expected effects, compatibility, recovery and authority required. Missing baseline/provenance or unresolved ownership blocks destructive effects; never overwrite project records with upstream defaults, silently upgrade, or infer approval from another product's version.
+
+Install, verify, repair, upgrade and remove each product independently. Within supported repository/resource conditions, installation order and sibling presence are not intrinsic prerequisites. Independent changes require no sibling patch or synchronized release merely to coexist. Reassess only affected agent-selected task contracts; report incompatibility without breaking unrelated standalone work. Retirement and removal retain existing preservation and deletion authority rules. No sibling-specific lifecycle adapter.

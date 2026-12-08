@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.14 — Independent Product Architecture (candidate)
+
+- Reconcile MI-D05/MI-I05: scoped task prerequisites remain valid; built-in mandatory or optional sibling-specific coupling is prohibited. Reuse product-neutral discovery, task-directed agent mediation, durable identity recovery and ownership-aware upstream comparison.
+- Preserve five layers, six laws, existing evidence, license, 35 prior structural methods and separate issue #5. Add focused structural coverage and fourteen unexecuted scenario definitions under IPA-PLAN-001 r1, issue #30. VE-01/02 only; no adopter/harness qualification or release.
+
 ## v0.0.0.3.13 — Reusable Implementation Patterns
 
 - Add twelve integrated patterns in four problem-oriented families, seven logical contracts, fourteen descriptive responsibilities, six fictional blueprints, ten diagnostic anti-patterns and twelve preservation invariants under RIP-PLAN-001 r1.

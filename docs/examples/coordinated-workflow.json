@@ -7,7 +7,7 @@
     "status": "not_run",
     "evidence": []
   },
-  "description": "Fictional planned operations; recovery conditions are hypothetical, not receipts.",
+  "description": "Fictional planned operations; recovery conditions are hypothetical, not receipts. Agent-selected fictional participants; neither product requires or recognizes the other; no actual interoperability asserted.",
   "workflow_id": "workflow-01",
   "participants": [
     {
@@ -53,7 +53,8 @@
       "verification": {
         "status": "not_run",
         "evidence": []
-      }
+      },
+      "dependency_scope": "selected_task_only"
     },
     {
       "id": "operation-02",
@@ -70,7 +71,8 @@
       "verification": {
         "status": "not_run",
         "evidence": []
-      }
+      },
+      "dependency_scope": "selected_task_only"
     },
     {
       "id": "operation-03",
@@ -90,12 +92,15 @@
       "verification": {
         "status": "not_run",
         "evidence": []
-      }
+      },
+      "dependency_scope": "selected_task_only"
     }
   ],
   "recovery_conditions": [
     "If provider revision changes, re-pin and reassess compatibility.",
     "If actual effect is uncertain, read back and reconcile before repetition.",
     "Preserve independently verified valid work; block dependent effects until prerequisites verified."
-  ]
+  ],
+  "record_boundary": "agent-local task plan; not intrinsic product contract",
+  "peer_specific_product_integration": false
 }
