@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.15 — Core Simplification and Context Optimization (candidate)
+
+- Consolidate active AGENTS and GATE; preserve exact baseline text and checkpoint mappings in non-operative maintainer history. Reuse T1–T4 progressive loading with a four-document starting core and task routes; applicable dependencies, authority and state remain mandatory before action.
+- Preserve 37 structural method identities and semantic checks, relocate historical plan assertion and add focused archive/route/budget coverage. Preserve prior architecture, license, history, issue #5 and deferred witnesses. CSO-PLAN-001 r1 / issue #32; VE-01/02 only.
+
 ## v0.0.0.3.14 — Independent Product Architecture (candidate)
 
 - Reconcile MI-D05/MI-I05: scoped task prerequisites remain valid; built-in mandatory or optional sibling-specific coupling is prohibited. Reuse product-neutral discovery, task-directed agent mediation, durable identity recovery and ownership-aware upstream comparison.

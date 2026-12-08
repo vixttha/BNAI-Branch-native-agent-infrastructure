@@ -40,3 +40,18 @@ For bounded development plans and evidence-bound acceptance read [Development Pl
 For host-native entry, portable instructions, capability mapping and continuity across harnesses read [Cross-Harness Portability Architecture](cross-harness/README.md).
 
 For applying existing architectural responsibilities to product designs, use [Reusable Implementation Patterns](implementation-patterns/README.md).
+
+## Task routes
+
+For operational BNAI use start with the four pinned documents in [AGENTS](../AGENTS.md); apply [context loading](agent-contract/context-loading.md). Read all applicable dependencies, target rules, authority and state before action. Routes are illustrative starting points, not exhaustive checklists.
+
+| Goal | Additional reference starting points | Required task evidence |
+|---|---|---|
+| Explain BNAI (non-operational) | [Home](../README.md), [Standard](../STANDARD.md), applicable explanation | Reference pin; no activation or write implied |
+| Review a product | [Architecture](architecture.md), [composition](composition.md), [execution](execution.md), relevant layer guides | Target pin, instructions, scope, permissions, observations |
+| Develop a version | [Development planning](development-planning/README.md), [methodology](methodology.md), affected guides | Approved plan, current issue/state, candidate and regression evidence |
+| Recover work | [Persistent state](persistent-state/README.md), [continuity](cross-harness/continuity.md), [lifecycle](../LIFECYCLE.md) | Current authority, actual outstanding effects, revisions, handoff |
+| Coordinate products | [Multi-installation](multi-installation/README.md), [capabilities](capabilities/README.md) | Independent pinned identities, contracts, authority and state |
+| Merge approved candidate | [Completion gates](development-planning/gates.md), [lifecycle](../LIFECYCLE.md) | Exact candidate/base, specific approval, current CI and review, actual integration evidence |
+
+Resolve applicable dependencies before effects. No mandatory registry, CLI, MCP or paid service. [Maintainer history](../MAINTAINER-HISTORY.md) is non-operative historical evidence, retrieved only when relevant. Current plan and actual state govern.
