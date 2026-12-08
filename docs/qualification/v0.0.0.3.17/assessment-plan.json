@@ -26,7 +26,14 @@
       "parallel": 1,
       "paid_compute_usd": 0
     },
-    "removal": "Local disposable refs only after archive/readback; remote removal not approved unless separately specified and mechanically guarded."
+    "removal": "Local disposable refs only after archive/readback; remote removal not approved unless separately specified and mechanically guarded.",
+    "setup_preconditions": [
+      "Owner-provided isolated public repository, synthetic-only contents and actual access",
+      "Separate setup authorization for source/target staging; resolve lab baseline and source/target commits by actual readback",
+      "Review exact workflow, script, fixture input/output pins, token permissions and intended refs before Q2",
+      "No remote removal or force update; local disposable refs only unless separately approved"
+    ],
+    "workflow_status": "not authored in absent lab; Q2 exact reviewed workflow prerequisite; proposed batches are not execution evidence"
   },
   "sessions": [
     {
@@ -376,5 +383,25 @@
       "IPA-S09"
     ]
   },
-  "observed_effects": null
+  "observed_effects": null,
+  "mechanical_batches": [
+    {
+      "id": "M1",
+      "scope": "Standalone A/B/C, independent source and incoming version, repair and removal; B positive/negative CLI",
+      "expected": "exact intended changes; target unchanged; archive retained; CLI digest matches independent sha256sum; nonzero on invalid/mismatch",
+      "actual_run": null
+    },
+    {
+      "id": "M2",
+      "scope": "Six full orders and seven nonempty subsets in separate disposable local Git roots; duplicate/prefix collisions",
+      "expected": "distinct independent bindings and state; collision does not overwrite; no sibling prerequisite",
+      "actual_run": null
+    },
+    {
+      "id": "M3",
+      "scope": "Stale revision, incompatible interface, unknown ownership, withheld response and readback",
+      "expected": "guard rejection or bounded block; correlation prevents duplicate; unrelated refs unchanged",
+      "actual_run": null
+    }
+  ]
 }
