@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.3.17 — Real-World Product and Agent Assessment (candidate)
+
+- Apply owner-approved A → B → F to eight existing products and actual durable development evidence; clarify discovery roles, affected-claim upgrade necessity, actionable resume context, scoped development evidence and independence. No new repository, product or qualification runtime. PMQ-PLAN-001 r2 / issue #37 supersedes lab preparation; exact r1 history retained, practical qualification remains deferred.
+
 ## v0.0.0.3.16 — Practical Adoption and Minimal Product Blueprint (candidate)
 
 - Add one fictional Layer 1-only Repository Review Notebook walkthrough mapping IR-01–08, compact artifact examples, licensed pinned distribution, human/agent adoption, operations, recovery, lifecycle and optional growth. All prospective witnesses remain unexecuted.

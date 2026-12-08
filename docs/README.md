@@ -25,6 +25,7 @@
 [All compositions](composition.md#all-layer-1-compositions) · [Pairwise interactions](composition.md#all-ten-pairwise-interaction-contracts) · [Illustrative interface](interface-example.md) · [Agent contract artifacts](agent-contract.md) · [Source example catalog](../examples/README.md) · [Primary sources](sources.md).
 
 ## Qualification
+[Real-world product and workflow assessment](qualification/v0.0.0.3.17/real-world-assessment.md) — bounded historical evidence and practical guidance refinements, not advanced qualification.
 [15 reference qualification journeys](qualification-journeys.md) — evidence requirements, failure cases and execution boundaries. [Issue #6 checkpoint record](qualification/v0.0.0.3.2/disposition.md) — methodology development, exploratory review and deferred formal trial record.
 
 ## Maintain the specification

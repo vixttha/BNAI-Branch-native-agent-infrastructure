@@ -1364,5 +1364,31 @@ class FoundationTests(unittest.TestCase):
                        "permitted reference, not intrinsic contract", "not observed integration evidence"):
             self.assertIn(marker, note)
 
+
+    def test_usage_driven_assessment_boundaries(self):
+        doc = (ROOT / "docs/qualification/v0.0.0.3.17/real-world-assessment.md").read_text()
+        self.assertIn("PMQ-PLAN-001 r2", doc)
+        self.assertIn("30c78b498101e74d82fd4066ed9cc3df9558ad8b", doc)
+        self.assertIn("remain deferred, not passed or waived", doc)
+        self.assertIn("No fresh sessions or direct private agent traces accessed; no VE-05 claim", doc)
+        for product in ("Provenistem", "Veraphify", "README HQ", "A.R.C.H", "Lydite",
+                        "Code Stack", "RepoTracelith", "Instructions HQ"):
+            self.assertIn(f"| {product} [", doc)
+        for run in ("48177104465", "48180308957", "48180406375"):
+            self.assertIn(run, doc)
+        for marker in ("RW-01", "RW-02", "RW-03", "RW-04"):
+            self.assertIn(marker, doc)
+        for path, marker in (
+            ("docs/installation/discovery.md", "Missing one marker is not absence"),
+            ("docs/installation-lifecycle/upgrades.md", "A newer version or another project's upgrade is not itself a requirement"),
+            ("docs/agent-contract/context-loading.md", "distinguish proposed next action from approved instruction"),
+            ("docs/multi-installation/dependencies.md", "peer-specific integration in operative material remains prohibited"),
+            ("docs/adopter-conformance/evidence.md", "a successful workflow status alone does not establish every declared capability")
+        ):
+            self.assertIn(marker, (ROOT / path).read_text())
+        self.assertFalse((ROOT / "docs/qualification/v0.0.0.3.17/fixture-sources.json").exists())
+        self.assertFalse((ROOT / "docs/qualification/v0.0.0.3.17/assessment-plan.json").exists())
+        # Historical preparation is retained in Git ancestry, not shipped in this candidate.
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
