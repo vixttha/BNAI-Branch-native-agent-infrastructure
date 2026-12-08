@@ -27,3 +27,17 @@ Preserve MI-D05 (scoped required and optional dependencies) and MI-I05 (required
 Peer-specific names, branches, URLs, identities, schemas, versions, commands, presence checks, special cases, imports and adapters must not be built into operative product code, instructions, installation or lifecycle procedures, even as optional fallbacks. A generic capability interface is permitted only if it does not encode a sibling requirement in disguise. No common implementation package, mandatory runtime, database, fixed product list or coordinated release merely for composition. Non-operative examples and genuine project-local records may identify products without coupling.
 
 A selected task can require information or an operation; bind the actual provider in the agent's scoped plan, not a product's intrinsic contract. If a required input cannot be obtained from an authorized compatible source, block only that task's dependent operation. Optional context can be omitted only if requirements remain satisfied. Missing siblings never defeat a product's independently declared standalone responsibilities. Do not silently weaken scope or fabricate compatibility. The [illustrative agent-local relationships](../examples/installation-relationships.json) are not product dependencies.
+
+## Coexistence is not a runtime dependency
+
+Reviewer note ([issue #34](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/34)): two independently installed products share a repository. One displays its own snapshot; the other maintains its own records on a dedicated branch. That coexistence is not evidence of a dependency. An authorized agent may inspect both record sets, select relevant compatible capabilities and provide neutral task inputs; neither product needs to detect the other.
+
+| Reviewer case | Disposition |
+|---|---|
+| Own snapshot or own records; shared repository only | permitted coexistence |
+| Agent binds selected provider and passes a neutral input | permitted agent-mediated task prerequisite |
+| Reusable code, instructions or lifecycle require a named peer branch or schema | prohibited required intrinsic coupling |
+| Reusable code, instructions or lifecycle optionally detect a named peer | prohibited optional intrinsic coupling |
+| Genuine repository-local record or non-operative example names a peer without controlling behavior | permitted reference, not intrinsic contract |
+
+Review the operative behavior, not just nearby branch names or documentation. Preserve distinct identity, authority, lifecycle and records; no registry, runtime, adopter patch or revised IPA requirement. This fictional example is not observed integration evidence.

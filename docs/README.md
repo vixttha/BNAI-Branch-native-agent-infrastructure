@@ -7,6 +7,7 @@
 
 | Goal | Guide |
 |---|---|
+| Design and adopt a minimal product | [Practical walkthrough](minimal-product-walkthrough.md) |
 | Design an installation from requirements | [Design methodology](methodology.md) |
 | Design a permanent product installation | [Installation architecture](installation/README.md) |
 | Design persistent state and recovery | [Persistent State Architecture](persistent-state/README.md) |
@@ -48,6 +49,7 @@ For operational BNAI use start with the four pinned documents in [AGENTS](../AGE
 | Goal | Additional reference starting points | Required task evidence |
 |---|---|---|
 | Explain BNAI (non-operational) | [Home](../README.md), [Standard](../STANDARD.md), applicable explanation | Reference pin; no activation or write implied |
+| Design/adopt a minimal product | [Walkthrough](minimal-product-walkthrough.md), applicable installation guides | Source/target pins, rights, scope, preview and authority |
 | Review a product | [Architecture](architecture.md), [composition](composition.md), [execution](execution.md), relevant layer guides | Target pin, instructions, scope, permissions, observations |
 | Develop a version | [Development planning](development-planning/README.md), [methodology](methodology.md), affected guides | Approved plan, current issue/state, candidate and regression evidence |
 | Recover work | [Persistent state](persistent-state/README.md), [continuity](cross-harness/continuity.md), [lifecycle](../LIFECYCLE.md) | Current authority, actual outstanding effects, revisions, handoff |

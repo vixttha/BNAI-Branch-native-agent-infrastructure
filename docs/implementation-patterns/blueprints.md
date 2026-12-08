@@ -1,6 +1,6 @@
 # Illustrative product blueprints
 
-RIP-C05. All six are fictional, not executed, not qualified, not actual adopter inventories or authority grants. Layouts are suggestions, not mandatory files. Each represents one independent installation on a dedicated branch and maps all [IR responsibilities](../installation/README.md). Layer selections are possible compositions only. Any actual operation requires applicable identity, access, authority, dependencies and evidence. The categories are inspired by engineering product types, not claims about named products.
+RIP-C05. All six are fictional, not executed, not qualified, not actual adopter inventories or authority grants. Layouts are suggestions, not mandatory files. Each represents one independent installation on a dedicated branch and maps all [IR responsibilities](../installation/README.md). Layer selections are possible compositions only. Any actual operation requires applicable identity, access, authority, dependencies and evidence. The categories are inspired by engineering product types, not claims about named products. For a separate compact Layer 1-only walkthrough, see [Repository Review Notebook](../minimal-product-walkthrough.md); the six BP identities below remain unchanged.
 
 ## BP-01 — Development governance product
 
