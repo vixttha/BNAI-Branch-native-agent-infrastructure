@@ -1365,53 +1365,30 @@ class FoundationTests(unittest.TestCase):
             self.assertIn(marker, note)
 
 
-    def test_pmq_preparation_records(self):
-        base = ROOT / "docs/qualification/v0.0.0.3.17"
-        source = json.loads((base / "fixture-sources.json").read_text())
-        plan = json.loads((base / "assessment-plan.json").read_text())
-        results = json.loads((base / "results.json").read_text())
-        self.assertEqual(source["execution_status"], "not-run")
-        self.assertIsNone(source["observed_effects"])
-        self.assertIsNone(source["lab_revision"])
-        self.assertFalse(plan["q2_authorized"])
-        self.assertFalse(results["execution_authorized"])
-        self.assertEqual([p["layers"] for p in source["products"]], [[1], [1, 4], [1]])
-        ids = [p["id"] for p in source["products"]]
-        self.assertEqual(len(set(ids)), 3)
-        for p in source["products"]:
-            files = p["files"]
-            binding = json.loads(files["binding.json"])
-            records = json.loads(files["records.json"])
-            self.assertEqual(binding["product"]["id"], p["id"])
-            self.assertIsNone(binding["distribution"]["revision"])
-            self.assertIsNone(binding["installation"]["id"])
-            self.assertIsNone(binding["authority_reference"])
-            self.assertEqual(binding["ownership"]["records.json"], "adopter")
-            self.assertEqual(binding["settings"]["allowed_target_paths"], [])
-            self.assertEqual(binding["settings"]["allowed_state_write_paths"], [])
-            self.assertFalse(binding["settings"]["target_source_mutation"])
-            self.assertTrue(all(v == [] for v in records.values()))
-            for peer in set(ids) - {p["id"]}:
-                self.assertNotIn(peer, "\n".join(files.values()))
-            self.assertTrue(all(f"IR-{i:02d}" in files["verification.md"] for i in range(1, 9)))
-        self.assertEqual([u["product"] for u in source["incoming_updates"]], ids)
-        self.assertTrue(all(u["source_revision"] is None and u["preserve"] == ["records.json"] for u in source["incoming_updates"]))
-        self.assertEqual([m["id"] for m in plan["mechanical_batches"]], ["M1", "M2", "M3"])
-        self.assertTrue(all(m["actual_run"] is None for m in plan["mechanical_batches"]))
-        self.assertEqual(sorted(plan["orders"]), ["ABC", "ACB", "BAC", "BCA", "CAB", "CBA"])
-        self.assertEqual(set(plan["subsets"]), {"A", "B", "C", "AB", "AC", "BC", "ABC"})
-        self.assertEqual([w["id"] for w in plan["witnesses"]], [f"IPA-S{i:02d}" for i in range(1, 15)])
-        self.assertEqual([w["original"] for w in plan["adapted_behavior"]], [f"B{i:02d}" for i in range(1, 11)])
-        for key in ("witnesses", "adapted_behavior"):
-            self.assertTrue(all(w["status"] == "not-run" and w["actual_evidence"] is None for w in plan[key]))
-            self.assertTrue(all(w["result"] == "not-run" and w["observed"] is None and not w["evidence"] for w in results[key]))
-        self.assertEqual([w["id"] for w in results["witnesses"]], [w["id"] for w in plan["witnesses"]])
-        self.assertEqual([w["id"] for w in results["adapted_behavior"]], [w["adaptation"] for w in plan["adapted_behavior"]])
-        self.assertIsNone(plan["lab"]["revision"])
-        self.assertIsNone(plan["lab"]["permissions"])
-        self.assertTrue(all(s["actual_session"] is None for s in plan["sessions"]))
-        self.assertTrue(results["historical_results_unchanged"])
-        # Deliberately no fixture materialization, import, compilation or execution in Q1.
+    def test_usage_driven_assessment_boundaries(self):
+        doc = (ROOT / "docs/qualification/v0.0.0.3.17/real-world-assessment.md").read_text()
+        self.assertIn("PMQ-PLAN-001 r2", doc)
+        self.assertIn("30c78b498101e74d82fd4066ed9cc3df9558ad8b", doc)
+        self.assertIn("remain deferred, not passed or waived", doc)
+        self.assertIn("No fresh sessions or direct private agent traces accessed; no VE-05 claim", doc)
+        for product in ("Provenistem", "Veraphify", "README HQ", "A.R.C.H", "Lydite",
+                        "Code Stack", "RepoTracelith", "Instructions HQ"):
+            self.assertIn(f"| {product} [", doc)
+        for run in ("48177104465", "48180308957", "48180406375"):
+            self.assertIn(run, doc)
+        for marker in ("RW-01", "RW-02", "RW-03", "RW-04"):
+            self.assertIn(marker, doc)
+        for path, marker in (
+            ("docs/installation/discovery.md", "Missing one marker is not absence"),
+            ("docs/installation-lifecycle/upgrades.md", "A newer version or another project's upgrade is not itself a requirement"),
+            ("docs/agent-contract/context-loading.md", "distinguish proposed next action from approved instruction"),
+            ("docs/multi-installation/dependencies.md", "peer-specific integration in operative material remains prohibited"),
+            ("docs/adopter-conformance/evidence.md", "a successful workflow status alone does not establish every declared capability")
+        ):
+            self.assertIn(marker, (ROOT / path).read_text())
+        self.assertFalse((ROOT / "docs/qualification/v0.0.0.3.17/fixture-sources.json").exists())
+        self.assertFalse((ROOT / "docs/qualification/v0.0.0.3.17/assessment-plan.json").exists())
+        # Historical preparation is retained in Git ancestry, not shipped in this candidate.
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

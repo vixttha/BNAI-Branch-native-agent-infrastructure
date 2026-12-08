@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.0.0.3.17 — Practical Multi-Product Qualification (Q1 preparation candidate)
+## v0.0.0.3.17 — Real-World Product and Agent Assessment (candidate)
 
-- Stage three independent synthetic fixture source payloads, scoped execution plan and unexecuted assessment records. Preserve original trial results and trace adapted cases separately. Q2 actual qualification requires separate exact authorization and verified lab/session prerequisites. PMQ-PLAN-001 r1 / issue #37; no actual qualification claim.
+- Apply owner-approved A → B → F to eight existing products and actual durable development evidence; clarify discovery roles, affected-claim upgrade necessity, actionable resume context, scoped development evidence and independence. No new repository, product or qualification runtime. PMQ-PLAN-001 r2 / issue #37 supersedes lab preparation; exact r1 history retained, practical qualification remains deferred.
 
 ## v0.0.0.3.16 — Practical Adoption and Minimal Product Blueprint (candidate)
 

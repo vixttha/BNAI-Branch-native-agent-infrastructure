@@ -41,3 +41,7 @@ Reviewer note ([issue #34](https://github.com/vixttha/BNAI-Branch-native-agent-i
 | Genuine repository-local record or non-operative example names a peer without controlling behavior | permitted reference, not intrinsic contract |
 
 Review the operative behavior, not just nearby branch names or documentation. Preserve distinct identity, authority, lifecycle and records; no registry, runtime, adopter patch or revised IPA requirement. This fictional example is not observed integration evidence.
+
+## Development evidence versus shipped contract
+
+A project may retain an explicitly scoped cross-product assessment, development receipt or local workflow record identifying the actual selected tools and exact revisions. Inspect whether it is part of reusable operative code, instructions, installation or lifecycle, including required or optional gates/fallbacks, rather than concluding from a name alone. A named verification probe in a source workspace does not by itself prove runtime coupling or standalone conformance. It must not become an intrinsic requirement for a product's standalone development/operation or shipped contract; peer-specific integration in operative material remains prohibited. A project-specific task may select relevant authorized providers without changing either product. Distinguish source workspace and actual distributed material, retain evidence, and report unresolved coverage. No exception to IPA-D01/D02 or requirement to run a sibling's probe.
