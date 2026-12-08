@@ -4,7 +4,7 @@
 
 BNAI teaches humans and AI agents how to build project-bound engineering infrastructure in durable version-control branches. Preserve context across sessions, select only the capabilities needed, and verify work against exact revisions — without requiring a particular model, harness or execution provider.
 
-**Specification:** v0.0.0.3.15 candidate · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.3.16 candidate · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -37,6 +37,7 @@ BNAI-derived products must be designed to remain mutually unaware: a compatible 
 | Reader goal | Route |
 |---|---|
 | Understand the category | [Definition and scope](docs/definition.md) |
+| Build a minimal product | [Practical Layer 1 walkthrough](docs/minimal-product-walkthrough.md) |
 | Design an installation | [Design methodology](docs/methodology.md) · [Installation architecture](docs/installation/README.md) · [Layer composition](docs/composition.md) |
 | Design an agent operating contract | [Agent Operating Contract architecture](docs/agent-contract/README.md) |
 | Design durable engineering state | [Persistent State Architecture](docs/persistent-state/README.md) |

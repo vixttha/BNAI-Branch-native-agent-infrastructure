@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.16 — Practical Adoption and Minimal Product Blueprint (candidate)
+
+- Add one fictional Layer 1-only Repository Review Notebook walkthrough mapping IR-01–08, compact artifact examples, licensed pinned distribution, human/agent adoption, operations, recovery, lifecycle and optional growth. All prospective witnesses remain unexecuted.
+- Clarify coexistence versus intrinsic coupling (issue #34) without changing .14 architecture; preserve .15 context budgets and 39 prior structural methods. PAB-PLAN-001 r1 / issue #35; VE-01/02 only.
+
 ## v0.0.0.3.15 — Core Simplification and Context Optimization (candidate)
 
 - Consolidate active AGENTS and GATE; preserve exact baseline text and checkpoint mappings in non-operative maintainer history. Reuse T1–T4 progressive loading with a four-document starting core and task routes; applicable dependencies, authority and state remain mandatory before action.

@@ -40,3 +40,5 @@ Verify no unrelated state leaked; source and target identities match; applicable
 Keep each canonical installation on its own dedicated branch. Apply [Multi-Installation Architecture](../multi-installation/README.md) to explicit relationships and shared targets; branch isolation alone does not protect shared writes.
 
 For practical installation use [Installation Workflows & Portable Manifests](../installation-workflows/README.md).
+
+For a compact end-to-end Layer 1-only design and adoption illustration, use the [minimal product walkthrough](../minimal-product-walkthrough.md). It maps all eight installation responsibilities without requiring Layers 2–5; it is not an actual installation or qualification.

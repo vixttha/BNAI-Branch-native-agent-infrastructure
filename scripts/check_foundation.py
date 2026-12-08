@@ -1309,5 +1309,60 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("original ten-case protocol", history)
         self.assertIn("current approved plan", (ROOT / "docs/development-planning/gates.md").read_text())
 
+
+    def test_minimal_product_walkthrough(self):
+        path = ROOT / "docs/minimal-product-walkthrough.md"
+        self.assertLessEqual(path.stat().st_size, 12000)
+        doc = path.read_text()
+        self.assertIn("Composition: 1 (Layer 1 only)", doc)
+        self.assertIn("not mandatory filenames", doc)
+        self.assertIn("not mandatory activation context", doc)
+        rows = re.findall(r"^\| (IR-\d{2}) \| (.+?) \|$", doc, re.M)
+        self.assertEqual([row[0] for row in rows], [f"IR-{i:02d}" for i in range(1, 9)])
+        self.assertTrue(all(row[1].strip() for row in rows))
+        examples = [json.loads(s) for s in re.findall(r"```json\n([\s\S]*?)\n```", doc)]
+        self.assertEqual(len(examples), 2)
+        binding, records = examples
+        self.assertEqual(binding["selected_layers"], [1])
+        self.assertIsNone(binding["distribution"]["revision"])
+        self.assertIsNone(binding["installation"]["id"])
+        self.assertIsNone(binding["authority_reference"])
+        self.assertFalse(binding["settings"]["source_mutation"])
+        self.assertEqual(binding["ownership"]["records.json"], "adopter-controlled")
+        self.assertEqual(records, {"findings": [], "receipts": []})
+        for op in ("Inspect", "Persist", "Recover"):
+            self.assertIn(f"| {op} |", doc)
+        self.assertIn("authorization not granted; execution not run; observed effects unknown", doc)
+        self.assertIn("a read then write is not atomic", doc)
+        self.assertIn("Never assume failure means no mutation", doc)
+        for rel, link in (("README.md", "docs/minimal-product-walkthrough.md"),
+                          ("docs/README.md", "minimal-product-walkthrough.md"),
+                          ("docs/layers/01-persistent-branch.md", "../minimal-product-walkthrough.md"),
+                          ("docs/implementation-patterns/blueprints.md", "../minimal-product-walkthrough.md"),
+                          ("docs/installation-workflows/README.md", "../minimal-product-walkthrough.md")):
+            self.assertIn(f"]({link})", (ROOT / rel).read_text())
+        for core in ("AGENTS.md", "GATE.md", "STANDARD.md", "WORKFLOW.md"):
+            self.assertNotIn("minimal-product-walkthrough.md", (ROOT / core).read_text())
+
+    def test_minimal_product_witnesses_and_coexistence(self):
+        doc = (ROOT / "docs/minimal-product-walkthrough.md").read_text()
+        rows = re.findall(r"^\| (.+?) \| ((?:J\d{2}|IPA-S\d{2})(?:, (?:J\d{2}|IPA-S\d{2}))*) \| (.+?) \| (.+?) \|$", doc, re.M)
+        self.assertEqual([row[0] for row in rows],
+                         ["Standalone initialization", "Discovery", "Read-only operation",
+                          "Persistent operation", "Denied operation", "Fresh-session recovery",
+                          "Interrupted operation", "Independent coexistence", "Independent upgrade"])
+        journeys = set(re.findall(r"^### (J\d{2}) —", (ROOT / "docs/qualification-journeys.md").read_text(), re.M))
+        witnesses = set(re.findall(r"^\| (IPA-S\d{2}) \|", (ROOT / "docs/adopter-conformance/scenarios.md").read_text(), re.M))
+        for _, refs, expected, status in rows:
+            self.assertTrue(set(refs.split(", ")) <= journeys | witnesses)
+            self.assertTrue(expected.strip())
+            self.assertEqual(status, "not run")
+        deps = (ROOT / "docs/multi-installation/dependencies.md").read_text()
+        note = deps.split("## Coexistence is not a runtime dependency", 1)[1]
+        for marker in ("issue #34", "permitted coexistence", "permitted agent-mediated task prerequisite",
+                       "prohibited required intrinsic coupling", "prohibited optional intrinsic coupling",
+                       "permitted reference, not intrinsic contract", "not observed integration evidence"):
+            self.assertIn(marker, note)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
