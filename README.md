@@ -30,7 +30,7 @@ Layer 1 is required; each of Layers 2–5 is independently optional. Lines show 
 
 Use Layer 1 alone, 1 + 3, 1 + 2 + 4, or any of the [16 possible compositions](docs/composition.md). Minimal identity, authority and recoverability still apply without a dedicated Layer 2. Standard public GitHub-hosted runners are the primary qualification profile; [private, local, cloud and runner-free options](docs/execution.md) are independent of layer selection.
 
-Products built under BNAI remain mutually unaware: a compatible operating agent discovers and combines relevant authorized capabilities without intrinsic peer-specific integration. See [independent product architecture](docs/multi-installation/README.md#independent-product-architecture).
+BNAI-derived products must be designed to remain mutually unaware: a compatible operating agent should be able to discover and combine relevant authorized capabilities without intrinsic peer-specific integration. These are architectural requirements, not verified interoperability; practical witnesses remain unexecuted. See [independent product architecture](docs/multi-installation/README.md#independent-product-architecture).
 
 ## Start here
 
