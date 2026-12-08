@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.0.3.18 — Architecture Refinement and Final Consolidation (candidate)
+
+- Reconcile existing authority routes, independent product principles, task-specific context and conditional VIB maintenance; clarify standalone cooperative operation and preserve #5.
+- Distinguish reference checkpoint, integration, stable designation and separately approved publication. Consolidate methodology navigation, retain historical evidence and qualification limitations, preserve Sets 1/4/9 and report rendered homepage verification as pending. AFC-PLAN-001 r1 / issue #39; reference VE-01/02 only.
+
 ## v0.0.0.3.17 — Real-World Product and Agent Assessment (candidate)
 
 - Apply owner-approved A → B → F to eight existing products and actual durable development evidence; clarify discovery roles, affected-claim upgrade necessity, actionable resume context, scoped development evidence and independence. No new repository, product or qualification runtime. PMQ-PLAN-001 r2 / issue #37 supersedes lab preparation; exact r1 history retained, practical qualification remains deferred.

@@ -2,9 +2,9 @@
 
 **An architectural methodology for persistent, composable agent engineering.**
 
-BNAI teaches humans and AI agents how to build project-bound engineering infrastructure in durable version-control branches. Preserve context across sessions, select only the capabilities needed, and verify work against exact revisions — without requiring a particular model, harness or execution provider.
+Design durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider.
 
-**Specification:** v0.0.0.3.17 candidate · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.3.18 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -56,7 +56,7 @@ BNAI-derived products must be designed to remain mutually unaware: a compatible 
 
 ## BNAI Mode
 
-Prerequisites: a compatible agent with authorized read access to this reference and the target repository, and a known target repository/branch. No installation, local shell or runner is needed for an advisory review. Read [AGENTS.md](AGENTS.md) first: start with the four pinned core documents, then load [applicable task context](docs/README.md#task-routes), target instructions, safety dependencies and current evidence. [Maintainer history](MAINTAINER-HISTORY.md) is not mandatory activation context.
+Prerequisites: a compatible agent with authorized read access to this reference and the target repository, and a known target repository/branch. No installation, local shell or runner is needed for an advisory review. Read [AGENTS.md](AGENTS.md) for the four pinned core documents and [applicable task context](docs/README.md#task-routes). Load target instructions, safety dependencies and evidence before action. [Maintainer history](MAINTAINER-HISTORY.md) is not mandatory activation context.
 
 Copy this instruction into the agent (replace OWNER/REPO and BRANCH):
 
@@ -68,22 +68,22 @@ Read-only; report reference and target revisions, detected layers,
 findings, evidence, untested claims and owner decisions.
 ```
 
-Expected first result: the agent identifies both full commit revisions, states read-only scope, then maps observed capabilities to the layers. A successful report includes reference and target SHAs, scope, permissions, selected composition, execution profile, evidence, findings and validation limitations. If either revision or required instructions cannot be recovered, report the blocker instead of guessing; see [activation and recovery](AGENTS.md) and [lifecycle](LIFECYCLE.md).
+Expected first result: the agent identifies both full commit revisions, states read-only scope, then maps observed capabilities to the layers. Report reference/target SHAs, scope, permissions, composition, execution profile, evidence, findings and limitations. If either revision or required instructions cannot be recovered, report the blocker instead of guessing; see [activation and recovery](AGENTS.md) and [lifecycle](LIFECYCLE.md).
 
-The review loop is **Head → Worker → Validate → Internal Auditor → Head**. Say `Turn BNAI off` to end the role. `$BNAI` is shorthand for explicit intent, not a universally registered command. The owner retains approval authority; instructions cannot grant permissions. See [standard](STANDARD.md) and [gates](GATE.md).
+One agent follows **Head → Worker → Validate → Internal Auditor → Head**. Say `Turn BNAI off` to exit. `$BNAI` is explicit intent, not a registered universal command. Instructions grant no authority; the owner retains approval. See [standard](STANDARD.md) and [gates](GATE.md).
 
 ## Scope and evidence
 
-BNAI is a reference specification, not an adopter installation, agent harness, runtime, certification body or mandatory product. Converium is an independent ecosystem of examples. Do not install BNAI into itself or a project to consult this reference.
+BNAI is a reference specification, not an adopter installation, agent harness, runtime, certification body or mandatory product. Converium is a historical ecosystem example, not a required catalog. Do not install BNAI into itself or a project to consult this reference.
 
 | Evidence | Scope |
 |---|---|
 | [Source observations](examples/README.md) | Exact historical source revisions; not runtime qualification |
 | [Structural checks](scripts/check_foundation.py) | Intended documentation checks; consult actual runs |
 | [GitHub Actions runs](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/actions) | Check exact candidate or main revision and outcome |
-| [Development and exploratory review](docs/qualification/v0.0.0.3.2/README.md) | Reference observations retained; formal agent trials deferred and unexecuted; no interoperability claim |
+| [Historical trials](docs/qualification/v0.0.0.3.2/README.md) and [real-world assessment](docs/qualification/v0.0.0.3.17/real-world-assessment.md) | Scoped source and prior workflow evidence; formal agent trials and practical independent-product witnesses deferred, unexecuted |
 
-This is an evolving candidate, not a formal released standard. Develop the methodology first; use scoped exploratory feedback to discover gaps, and reserve formal behavioral and adopter qualification for mature, explicitly selected capabilities. See [development and evidence stages](docs/methodology.md#development-and-evidence-stages). [Primary sources](docs/sources.md) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md).
+VERSION identifies reference content, not approval, integration or publication. Verify actual merge for integrated checkpoints; stable designation and formal release require separate owner decisions. No stable release or universal certification asserted. Improve through real usage; reserve formal qualification for mature, explicitly selected capabilities. See [development and evidence stages](docs/methodology.md#development-and-evidence-stages). [Primary sources](docs/sources.md) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md).
 
 ## Cite this reference
 

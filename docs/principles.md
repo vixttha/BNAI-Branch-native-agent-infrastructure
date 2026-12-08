@@ -2,7 +2,7 @@
 
 Proposed category principles, informed by the six existing ecosystem laws:
 1. Independence: no required umbrella runtime.
-2. Composability: optional products cooperate via explicit interfaces.
+2. Composability: authorized agents discover, select and combine independent products through product-neutral interfaces; no required or optional intrinsic peer-specific integration. See the [independent product invariant](../STANDARD.md#independent-products).
 3. Portability: no mandatory model, harness, or paid infrastructure.
 4. Persistence: recoverable adopter-specific state outlives sessions.
 5. Verification: evidence is reproducible and tied to exact revisions.

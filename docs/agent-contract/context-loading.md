@@ -13,7 +13,7 @@ Tiers describe logical selection, not a rigid sequence that delays necessary sta
 
 | Task | Applicable context |
 |---|---|
-| Explain product purpose | Orientation and applicable core |
+| Explain product purpose (non-operational) | Relevant explanation; no operational activation implied. Load governing core before operational use |
 | Read progress | Core and relevant current state |
 | Implement approved issue | Core, procedure, gates, assignment and selected capabilities |
 | Recover interrupted work | Core, recovery, outstanding operations, current state and supporting evidence |

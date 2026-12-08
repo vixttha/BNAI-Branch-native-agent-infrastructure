@@ -1390,5 +1390,41 @@ class FoundationTests(unittest.TestCase):
         self.assertFalse((ROOT / "docs/qualification/v0.0.0.3.17/assessment-plan.json").exists())
         # Historical preparation is retained in Git ancestry, not shipped in this candidate.
 
+
+    def test_final_consolidation_boundaries(self):
+        agents = (ROOT / "AGENTS.md").read_text()
+        gates = (ROOT / "GATE.md").read_text()
+        lifecycle = (ROOT / "LIFECYCLE.md").read_text()
+        home = (ROOT / "README.md").read_text()
+        index = (ROOT / "docs/README.md").read_text()
+        principles = (ROOT / "docs/principles.md").read_text()
+        for text, markers in (
+            (agents, ("VIB is not required for standalone maintenance",
+                      "not a blocker for the owner-approved cooperative lane",
+                      "Only if separately authorized to assign VIB",
+                      "No standing authorization from historical plans")),
+            (gates, ("Standalone cooperative maintenance does not require VIB",
+                     "not unrelated authorized work")),
+            (lifecycle, ("VERSION alone does not establish acceptance, integration, stability or publication",
+                         "Stable-reference designation requires a specific owner decision",
+                         "Formal publication/release requires separate owner approval")),
+            (home, ("reference checkpoint", "not approval, integration or publication",
+                    "formal agent trials and practical independent-product witnesses deferred, unexecuted")),
+            (index, ("## Responsibility and authority routes",
+                     "not a new precedence system", "history and examples grant no authority",
+                     "not today's assignment, issue status or qualification")),
+            (principles, ("no required or optional intrinsic peer-specific integration",)),
+        ):
+            for marker in markers:
+                self.assertIn(marker, text)
+        strategy = json.loads((ROOT / "docs/documentation-strategy.json").read_text())
+        homepage = next(t for s in strategy["sets"] for t in s["techniques"]
+                        if t["id"] == "verify-which-readme-appears-on-the-repository-homepage")
+        strategy_doc = (ROOT / "docs/documentation-strategy.md").read_text()
+        self.assertIn(homepage["application"] + " | " + homepage["disposition"], strategy_doc)
+        if homepage["disposition"] == "pending":
+            self.assertIn("rendered main homepage remains unverified", homepage["application"])
+        self.assertIn("not current authorization", (ROOT / "docs/development-planning/README.md").read_text())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

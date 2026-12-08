@@ -293,7 +293,7 @@
         {
           "id": "verify-which-readme-appears-on-the-repository-homepage",
           "path": "docs/documentation-strategy.md",
-          "application": "Verify root README location; rendered main homepage after merge",
+          "application": "Root README path confirmed by pinned tree inspection; rendered main homepage remains unverified",
           "disposition": "pending",
           "library_evidence": "unverified"
         }
