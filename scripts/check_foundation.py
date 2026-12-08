@@ -1364,5 +1364,47 @@ class FoundationTests(unittest.TestCase):
                        "permitted reference, not intrinsic contract", "not observed integration evidence"):
             self.assertIn(marker, note)
 
+
+    def test_pmq_preparation_records(self):
+        base = ROOT / "docs/qualification/v0.0.0.3.17"
+        source = json.loads((base / "fixture-sources.json").read_text())
+        plan = json.loads((base / "assessment-plan.json").read_text())
+        results = json.loads((base / "results.json").read_text())
+        self.assertEqual(source["execution_status"], "not-run")
+        self.assertIsNone(source["observed_effects"])
+        self.assertIsNone(source["lab_revision"])
+        self.assertFalse(plan["q2_authorized"])
+        self.assertFalse(results["execution_authorized"])
+        self.assertEqual([p["layers"] for p in source["products"]], [[1], [1, 4], [1]])
+        ids = [p["id"] for p in source["products"]]
+        self.assertEqual(len(set(ids)), 3)
+        for p in source["products"]:
+            files = p["files"]
+            binding = json.loads(files["binding.json"])
+            records = json.loads(files["records.json"])
+            self.assertEqual(binding["product"]["id"], p["id"])
+            self.assertIsNone(binding["distribution"]["revision"])
+            self.assertIsNone(binding["installation"]["id"])
+            self.assertIsNone(binding["authority_reference"])
+            self.assertEqual(binding["ownership"]["records.json"], "adopter")
+            self.assertTrue(all(v == [] for v in records.values()))
+            for peer in set(ids) - {p["id"]}:
+                self.assertNotIn(peer, "\n".join(files.values()))
+            self.assertTrue(all(f"IR-{i:02d}" in files["verification.md"] for i in range(1, 9)))
+        self.assertEqual(sorted(plan["orders"]), ["ABC", "ACB", "BAC", "BCA", "CAB", "CBA"])
+        self.assertEqual(set(plan["subsets"]), {"A", "B", "C", "AB", "AC", "BC", "ABC"})
+        self.assertEqual([w["id"] for w in plan["witnesses"]], [f"IPA-S{i:02d}" for i in range(1, 15)])
+        self.assertEqual([w["original"] for w in plan["adapted_behavior"]], [f"B{i:02d}" for i in range(1, 11)])
+        for key in ("witnesses", "adapted_behavior"):
+            self.assertTrue(all(w["status"] == "not-run" and w["actual_evidence"] is None for w in plan[key]))
+            self.assertTrue(all(w["result"] == "not-run" and w["observed"] is None and not w["evidence"] for w in results[key]))
+        self.assertEqual([w["id"] for w in results["witnesses"]], [w["id"] for w in plan["witnesses"]])
+        self.assertEqual([w["id"] for w in results["adapted_behavior"]], [w["adaptation"] for w in plan["adapted_behavior"]])
+        self.assertIsNone(plan["lab"]["revision"])
+        self.assertIsNone(plan["lab"]["permissions"])
+        self.assertTrue(all(s["actual_session"] is None for s in plan["sessions"]))
+        self.assertTrue(results["historical_results_unchanged"])
+        # Deliberately no fixture materialization, import, compilation or execution in Q1.
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
