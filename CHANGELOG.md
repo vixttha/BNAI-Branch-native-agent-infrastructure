@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.4.7 — Engineering Quality and Efficiency (candidate)
+
+- Apply existing engineering, implementation, context, capability, recovery and evidence responsibilities to outcome quality, functional correctness, implementation quality, simplicity, reliability, maintainability, regressions, usability, verification, evidence integrity, proportionality, context, reasoning, tools, compute, revalidation, rework, process, resources and completion. No additional quality framework, scoring, telemetry, gate or measured performance claim. EQE-PLAN-001 r1 / issue #58; reference VE-01/02 only.
+
 ## v0.0.0.4.6 — Intelligent Capability Utilization (candidate)
 
 - Apply existing capability, discovery, execution, composition, authority, context and recovery responsibilities to awareness, decomposition, discovery, understanding, relevance, readiness, selection, providers, execution models, interfaces, composition, neutral exchange, authority, results, substitution, proportionality, reuse and completion. Preserve independent products; no new taxonomy, registry, orchestration engine or measured interoperability/performance claim. ICU-PLAN-001 r1 / issue #56; reference VE-01/02 only.
