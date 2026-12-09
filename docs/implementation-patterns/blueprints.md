@@ -25,6 +25,8 @@ Illustrative layout: README, AGENTS, WORKFLOW, GATE, binding, plans/, progress/,
 
 Operation, authority, recovery and limits: CLI takes plan pin and returns validation findings, no merge effect; missing dependency blocks CLI, not an authority bypass. W3 same-agent reference lane; optional catalog request independently authorized. Verify scope and deny stale or unapproved integration.
 
+**Construction application (illustrative):** Start with one bounded development checkpoint: establish a versioned plan, observable acceptance, current assignment and candidate binding; recover approved scope instead of inventing a new plan. Implement plan inspection and reconciliation procedures, canonical plan/decision ownership and derived progress; the illustrated CLI must actually validate its declared inventory inputs if promised. Verify a known coherent plan and missing or stale criterion/revision; integration is not a validation output and requires its own authority and actual evidence. Complete when required checkpoint behavior and recovery are verified; prepare reusable instructions, validation implementation and defaults without copying adopter plans, progress or receipts. A separate catalog is optional only when the task requires its independently authorized input.
+
 Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.
 
 ## BP-02 — Persistent knowledge catalog
@@ -49,6 +51,8 @@ Illustrative layout: README, AGENTS, binding, skills/catalog-review/SKILL.md, re
 | IR-08 | Recover uncertain creation before repeat; version record semantics separately |
 
 Operation, authority, recovery and limits: Optional proposed host-native skill package with pinned instructions for review, host registration/discovery and actual availability separately assessed; ordinary reading not registration. No CLI/MCP required. Denied creation or duplicate ambiguity blocks.
+
+**Construction application (illustrative):** Start with a durable record domain and one useful create/revise/search path. Define stable IDs, record semantics, relationships, actual canonical records versus derived views, permission and recovery behavior; a host-native skill is optional and requires supported native packaging if selected, not merely a folder. Implement the chosen records and procedures, and actual search functionality if mechanical search is promised. Verify a valid record round trip, duplicate/conflicting ID, denied mutation, stale view and preservation of prior history as applicable. Complete when the required record lifecycle and retrieval work; prepare reusable procedures and empty defaults, never foreign records, grants or receipts.
 
 Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.
 
@@ -75,6 +79,8 @@ Illustrative layout: README, binding, capabilities/, cli/, records/, evidence/.
 
 Operation, authority, recovery and limits: CLI accepts explicit source pin and output destination; no implicit overwrite, spending or external access. Missing compute blocks execution. Layer 2 not required; core authority and recovery remain discoverable.
 
+**Construction application (illustrative):** Start with one mechanical verification operation, for example inspecting required documentation paths at an exact authorized repository revision. Define the path list, permitted reads, source pin, output identity, present/missing/uninspectable dispositions and evidence; implement the actual check and declared CLI behavior. Verify known present and missing paths, inaccessible or stale inputs, correct scoped results and failure reporting; inaccessible is not a pass or proof of absence. Preserve provider/source facts separately from derived summaries. Complete when actual required checks and evidence readback work; prepare reusable code, contracts and suitable empty output defaults, not previous adopter evidence or a claim of qualification.
+
 Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.
 
 ## BP-04 — Documentation specialist
@@ -99,6 +105,8 @@ Illustrative layout: README, AGENTS, binding, skills/doc-review/SKILL.md, record
 | IR-08 | Recover interrupted edit from actual target; no unapproved redesign |
 
 Operation, authority, recovery and limits: Optional proposed native review skill package declares source pin, discovery and activation method, dependencies and host-format limits. Native registration not assumed. Read-only inspection does not authorize repair.
+
+**Construction application (illustrative):** Start with a scoped read-only documentation review and evidence-linked findings; build discoverable instructions and bounded review procedures, with repair as a separately authorized operation if required. Implement actual link or content checking if mechanical functionality is promised; advisory analysis must remain identified as such. Verify a valid source reference and a missing or stale reference, correct limitations, no write during read-only review, and actual readback plus affected checks for authorized repair. Complete when required review and any scoped repair behavior are supported. Prepare reusable instructions, optional supported skill material and defaults without target documents, private findings or authorization grants.
 
 Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.
 
@@ -125,6 +133,8 @@ Illustrative layout: README, binding, capabilities/, implementation/, cli/, mcp/
 
 Operation, authority, recovery and limits: CLI and MCP may independently expose same scoped capability; input pin, constraints, no-clobber output and errors shared. MCP not required to wrap CLI. Actual equivalence needs evidence; missing compatible compute blocks; no implicit paid compute.
 
+**Construction application (illustrative):** Start with one actual bounded mechanical transformation or inspection with specified input, constraints, output, compute and permitted effects. Implement and verify the underlying operation; expose CLI and MCP independently only as the illustrated consumer requirements justify, preserving shared semantics without assuming one wraps the other. Verify suitable input and actual output constraints, unavailable compute, invalid input or output collision, preservation of the original and partial-effect recovery; separately verify actual interface behavior and equivalence only where claimed. Complete when the required mechanical and interface outcomes are supported. Prepare reusable implementation, compatible dependency declarations, contracts and defaults, not adopter assets, credentials or receipts.
+
 Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.
 
 ## BP-06 — Repository maintenance specialist
@@ -149,5 +159,7 @@ Illustrative layout: README, AGENTS, WORKFLOW, GATE, LIFECYCLE, binding, state/,
 | IR-08 | Lost response read actual refs; retirement not deletion; no forced rename or unapproved destructive action |
 
 Operation, authority, recovery and limits: Inspect → propose → authorize → execute → verify → reconcile. No default rename, deletion or main changes; actual provider safeguards and impact review required. Optional layers absent valid.
+
+**Construction application (illustrative):** Start with a read-only repository branch inventory and a useful proposed retirement disposition. Implement actual inventory/report procedures and only the bounded maintenance operation required by approved scope, with distinct source, actual ref and decision ownership. Verify known refs and history, incomplete coverage or protected/stale refs, exact authorized before/after mapping and recovery from uncertain effects for any permitted mutation. Retirement does not mean deletion; no default rename or main change. Complete when required inspection and any expressly scoped maintenance behavior are supported. Prepare reusable procedures and defaults without adopter ref mappings, historical receipts or authority records.
 
 Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.
