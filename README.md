@@ -39,8 +39,8 @@ Choose your goal:
 | Reader goal | Route |
 |---|---|
 | Understand or use BNAI | [Definition](docs/definition.md) · [Agent instructions](AGENTS.md) · [review workflow](WORKFLOW.md) |
-| Build a product | [Construction](docs/implementation-patterns/selection.md#practical-product-construction) · [Minimal walkthrough](docs/minimal-product-walkthrough.md) · [Design methodology](docs/methodology.md) |
-| Install an existing product | [Distribution](docs/installation/distribution.md#practical-distribution-preparation-and-adoption) · [Adoption](docs/installation-workflows/shared-workflow.md#practical-independent-adoption) · [Installation architecture](docs/installation/README.md) |
+| Build a product | [Construction](docs/implementation-patterns/selection.md#practical-product-construction) · [Patterns](docs/implementation-patterns/README.md) · [Walkthrough](docs/minimal-product-walkthrough.md) · [Methodology](docs/methodology.md) |
+| Install an existing product | [Adoption](docs/installation-workflows/shared-workflow.md#practical-independent-adoption) · [Workflows](docs/installation-workflows/README.md) · [Installation architecture](docs/installation/README.md) |
 | Work or recover across hosts | [Task readiness](docs/cross-harness/capability-mapping.md#practical-task-readiness) · [Cross-harness portability](docs/cross-harness/README.md) |
 | Coordinate or maintain products | [Independent installations](docs/multi-installation/README.md) · [Lifecycle](docs/installation-lifecycle/README.md) |
 | Plan or verify work | [Development planning](docs/development-planning/README.md) · [Conformance](docs/adopter-conformance/README.md) |
@@ -50,7 +50,7 @@ Choose your goal:
 
 ## BNAI Mode
 
-New to BNAI? [First-use onboarding](docs/agent-contract/activation.md#first-use-onboarding) explains human goals, agent entry, a useful first result and safe exit.
+[First-use onboarding](docs/agent-contract/activation.md#first-use-onboarding): human goals, agent entry, first result and safe exit.
 
 Explanation needs no activation. Advisory review needs a compatible agent, authorized reference/target read access and a known target repository/branch; no installation, shell or runner. Authorized engineering work additionally needs actual assignment authority, applicable facilities and checks; review access alone grants no write authority. Read [AGENTS.md](AGENTS.md) for the four pinned core documents and [applicable task context](docs/README.md#task-routes). Load target instructions, safety dependencies and evidence before action. [Maintainer history](MAINTAINER-HISTORY.md) is not mandatory activation context.
 
