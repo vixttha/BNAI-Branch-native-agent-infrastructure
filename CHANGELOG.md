@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.6.3 — Engineering Autonomy & Execution Effectiveness (candidate)
+
+- Apply existing authority, continuity and adaptive execution to useful next-action selection, pending operations, independent work, precise escalation and sufficient completion. Four illustrative source-level cases, not executed trials. Preserve the single-agent workflow and existing requirements; EAEE-PLAN-001 r1 / issue #82; reference VE-01/02 only.
+
 ## v0.0.0.6.2 — Complex Reasoning & Decision Intelligence (candidate)
 
 - Deepen existing reasoning with causal discrimination, interacting dependencies, feasible alternatives, decision sensitivity, effect-aware reversibility and original-outcome validation. Four illustrative source-level cases, not executed trials. Preserve existing authority, architecture and prior guidance; CRDI-PLAN-001 r1 / issue #80; reference VE-01/02 only.
