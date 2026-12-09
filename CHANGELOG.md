@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.5.1 — Human and Agent Onboarding (candidate)
+
+- Connect first-time human goals and agent entry to existing activation, binding, scope, context, workflow, host facilities, useful first-result evidence, continuity and deactivation responsibilities. Add goal-specific navigation and illustrative first-use cases without new gates, meta prompts, required installation or observed onboarding claims. HAO-PLAN-001 r1 / issue #66; reference VE-01/02 only.
+
 ## v0.0.0.5 — Practical Adoption Foundation (candidate)
 
 - Establish goal-oriented routes for BNAI use, product construction, independent adoption and operation using existing architecture; clarify actual authority, host facilities, configuration, discoverability, evidence and reuse boundaries. Preserve all prior practical responsibilities and deferred qualification. PAO-PLAN-001 r1 / issue #64; reference VE-01/02 only. No new installer, registry, layer or observed adoption claim.

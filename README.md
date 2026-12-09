@@ -4,7 +4,7 @@
 
 Design and use durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider. Use the [practical engineering outcomes](docs/methodology.md#apply-the-methodology-to-actual-work) guidance, not new layers or runtime.
 
-**Specification:** v0.0.0.5 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.5.1 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -49,6 +49,8 @@ Choose your goal:
 | Improve the reference | [Documentation strategy](docs/documentation-strategy.md) · [Contribution rules](CONTRIBUTING.md) |
 
 ## BNAI Mode
+
+New to BNAI? [First-use onboarding](docs/agent-contract/activation.md#first-use-onboarding) explains human goals, agent entry, a useful first result and safe exit.
 
 Explanation needs no activation. Advisory review needs a compatible agent, authorized reference/target read access and a known target repository/branch; no installation, shell or runner. Authorized engineering work additionally needs actual assignment authority, applicable facilities and checks; review access alone grants no write authority. Read [AGENTS.md](AGENTS.md) for the four pinned core documents and [applicable task context](docs/README.md#task-routes). Load target instructions, safety dependencies and evidence before action. [Maintainer history](MAINTAINER-HISTORY.md) is not mandatory activation context.
 
