@@ -54,6 +54,7 @@ For operational BNAI start with the four pinned documents in [AGENTS](../AGENTS.
 | Explain BNAI (non-operational) | [Home](../README.md), [Standard](../STANDARD.md), applicable explanation | Reference pin; no activation or write implied |
 | Design/adopt a minimal product | [Walkthrough](minimal-product-walkthrough.md), applicable installation guides | Source/target pins, rights, scope, preview and authority |
 | Review a product | [Architecture](architecture.md), [composition](composition.md), [execution](execution.md), relevant layer guides | Target pin, instructions, scope, permissions, observations |
+| Orient to a repository | [Repository orientation](agent-contract/context-loading.md#orient-to-the-repository) | Task-relevant target pin, purpose, structure, governing context, relevant state/capabilities and limitations; no extra gate |
 | Resolve a routine engineering task | [Practical methodology](methodology.md#apply-the-methodology-to-actual-work), [workflow patterns](agent-contract/workflows.md), affected procedures | Authorized scope, relevant state, sufficient result evidence; no new checkpoint merely for routine work |
 | Develop a version | [Development planning](development-planning/README.md), [methodology](methodology.md), affected guides | Approved plan, current issue/state, candidate and regression evidence |
 | Recover work | [Persistent state](persistent-state/README.md), [continuity](cross-harness/continuity.md), [lifecycle](../LIFECYCLE.md) | Current authority, actual outstanding effects, revisions, handoff |
