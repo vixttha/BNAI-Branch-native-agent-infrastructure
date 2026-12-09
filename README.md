@@ -2,7 +2,7 @@
 
 **An architectural methodology for persistent, composable agent engineering.**
 
-Design and use durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider. Use the [practical methodology](docs/methodology.md#apply-the-methodology-to-actual-work) for useful engineering outcomes, not new runtime.
+Design and use durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider. Use the [practical engineering outcomes](docs/methodology.md#apply-the-methodology-to-actual-work) guidance, not a new runtime.
 
 **Specification:** v0.0.0.5 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
