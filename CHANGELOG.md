@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.6.4 — Engineering Simplification & Optimization (candidate)
+
+- Compact existing quality guidance, consolidate repeated pattern selection and replace obsolete DPA criterion numbering in operative recovery with current-plan mapping. Preserve all 20 quality responsibilities, historical evidence, required checks and engineering freedom; ESO-PLAN-001 r1 / issue #84; reference VE-01/02 only. Source-size measurements are not measured agent performance.
+
 ## v0.0.0.6.3 — Engineering Autonomy & Execution Effectiveness (candidate)
 
 - Apply existing authority, continuity and adaptive execution to useful next-action selection, pending operations, independent work, precise escalation and sufficient completion. Four illustrative source-level cases, not executed trials. Preserve the single-agent workflow and existing requirements; EAEE-PLAN-001 r1 / issue #82; reference VE-01/02 only.
