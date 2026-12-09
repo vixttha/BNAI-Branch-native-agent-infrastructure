@@ -42,6 +42,24 @@ For an unfamiliar repository or changed assignment, build a task-relevant unders
 
 For a documentation correction, inspect the affected document, applicable instructions and destination links; for an approved development checkpoint, also reconcile assignment, actual branch/revisions, required tests and outstanding work. A repository-wide audit may need broader coverage. These examples are guidance, not executed trials or measured efficiency gains. Orientation does not establish permission to mutate, merge or publish, qualify a product, or replace required verification.
 
+## Context intelligence
+
+Use [repository orientation](#orient-to-the-repository) and the existing T1–T4 selection responsibilities to recover useful engineering knowledge. The following guidance applies as needed; no new state categories, retrieval engine, mandatory summary or workflow stage.
+
+| Responsibility | Practical application |
+|---|---|
+| Discovery | Start with the active assignment and relevant entry points; follow actual source, instructions, decisions, issues, evidence and historical references as needed. Use accessible search or navigation when available; respect coverage limits. |
+| Classification | Distinguish applicable instructions, current facts, owner decisions, historical observations, derived views and temporary working information using the [existing state categories](../persistent-state/README.md). A category does not confer authority. |
+| Relevance | Retrieve context that affects the intended outcome, governing requirements, dependencies or verification. An ordinary fix need not load unrelated branch history; a historical investigation may need broader coverage. |
+| Authority | Identify the [canonical source per responsibility](../persistent-state/canonical-state.md) and verify actual authorization separately. Do not substitute agent summaries for applicable owner decisions or actual source and execution evidence. |
+| Time | Distinguish current, historical, superseded, stale and still-applicable knowledge by provenance, revision, scope and validity; newer is not necessarily authoritative. Preserve historical evidence when refreshing current facts. |
+| Compression | Prefer a concise evidence-linked working view when helpful. Preserve material requirements, constraints, decisions, pins, evidence references, uncertainties, outstanding effects and next permitted action. Omit redundant details from the view, not required information from the underlying records; consult original sources when the summary is insufficient. |
+| Reuse | Reuse sufficient still-valid context across phases and sessions after confirming applicability. Do not reload unchanged material solely because the workflow phase changed; preserve mandatory host and target reads. |
+| Reconciliation | Resolve disagreement through applicable canonical records, verified authority and actual effects; a newer summary or checkbox cannot override an actual ref, execution result or owner decision. Reconcile affected derived views under existing authority; preserve source history and report unresolved material conflicts. |
+| Adaptation | Refresh affected context when scope, instructions, authority, dependencies, revisions or evidence change. Revalidate affected conclusions and continue independent authorized work; do not reset the entire assignment or reuse stale evidence for consequential actions. |
+
+Use [continuity](continuity.md) for verified assignment recovery and succession, [representations](../persistent-state/representations.md) for concise views, and [history](../persistent-state/history.md) for meaningful retention. A working view is not a new canonical source or a permission grant. Compression does not override required context, privacy or retention obligations; no claim of measured context savings follows from this guidance.
+
 ## Resume the current task
 
 When asked to resume work, prefer a concise projection from existing authorized records: current work and exact branch/revision, last relevant recorded decision, next recorded action and supporting evidence. Show unknown or stale fields explicitly; distinguish proposed next action from approved instruction. Resolve outstanding effects and governing dependencies before acting. Do not infer a confirmed participant, next action or active host settings from a catalog, snapshot, Git commit or chat summary alone. Discover only capabilities relevant to the requested work; a saved archive does not prove a search interface or automatic activation. No new mandatory handoff record, format, registry or background synchronization.

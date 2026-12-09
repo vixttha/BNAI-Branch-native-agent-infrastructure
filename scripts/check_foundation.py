@@ -1534,5 +1534,36 @@ class FoundationTests(unittest.TestCase):
                 self.assertIn(marker, doc)
 
 
+    def test_context_intelligence_and_continuity(self):
+        guide = (ROOT / "docs/agent-contract/context-loading.md").read_text()
+        section = guide.split("## Context intelligence", 1)[1].split("## Resume the current task", 1)[0]
+        for responsibility in ("Discovery", "Classification", "Relevance", "Authority",
+                               "Time", "Compression", "Reuse", "Reconciliation", "Adaptation"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("no new state categories", "A category does not confer authority",
+                       "verify actual authorization separately", "newer is not necessarily authoritative",
+                       "Preserve material requirements", "not required information from the underlying records",
+                       "preserve mandatory host and target reads", "preserve source history",
+                       "continue independent authorized work", "not a new canonical source",
+                       "no claim of measured context savings"):
+            self.assertIn(marker, section)
+        continuity = (ROOT / "docs/agent-contract/continuity.md").read_text()
+        practical = continuity.split("## Practical assignment continuity", 1)[1].split("## Recovery sequence", 1)[0]
+        for responsibility in ("Verified progress", "Session succession", "Preservation"):
+            self.assertIn(f"| {responsibility} |", practical)
+        for marker in ("next permitted action", "not another agent's identity or credentials",
+                       "single-Worker conditions", "No mandatory chat archive, meta prompt",
+                       "existing authorized records", "not executed trials",
+                       "verify an already completed merge instead of repeating it"):
+            self.assertIn(marker, practical)
+        for path in ("docs/methodology.md", "docs/README.md"):
+            doc = (ROOT / path).read_text()
+            self.assertIn("agent-contract/context-loading.md#context-intelligence", doc)
+            self.assertIn("agent-contract/continuity.md#practical-assignment-continuity", doc)
+        views = (ROOT / "docs/persistent-state/representations.md").read_text()
+        self.assertIn("no mandatory summary schema, transcript or memory store", views)
+        self.assertIn("without deleting meaningful history", views)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
