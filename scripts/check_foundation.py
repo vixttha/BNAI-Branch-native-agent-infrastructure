@@ -1656,5 +1656,36 @@ class FoundationTests(unittest.TestCase):
                 self.assertIn(marker, doc)
 
 
+    def test_engineering_quality_and_efficiency(self):
+        guide = (ROOT / "docs/methodology.md").read_text()
+        section = guide.split("## Engineering quality and efficiency", 1)[1].split("## Design from the problem", 1)[0]
+        for responsibility in ("Outcome quality", "Functional correctness", "Implementation quality",
+                               "Simplicity", "Reliability", "Maintainability", "Regression preservation",
+                               "Usability", "Verification quality", "Evidence integrity",
+                               "Work proportionality", "Context efficiency", "Reasoning efficiency",
+                               "Tool efficiency", "Compute efficiency", "Verification efficiency",
+                               "Rework reduction", "Process efficiency", "Resource intelligence",
+                               "Completion efficiency"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("take precedence over optimization", "not proof of working required behavior",
+                       "concrete uncovered failure", "Do not remove or weaken required assertions",
+                       "mandatory host/target reads", "retain exact-revision and required execution",
+                       "revalidate affected claims plus all explicitly required checks",
+                       "No redundant approvals", "actual comparable observations",
+                       "optional metrics are not acceptance gates", "not executed trials",
+                       "No mandatory scoring system", "No measured quality"):
+            self.assertIn(marker, section)
+        for path, markers in (
+            ("docs/implementation-patterns/selection.md", ("concrete uncovered failure", "preserve independent product boundaries")),
+            ("docs/implementation-patterns/verification.md", ("Never weaken acceptance", "affected plus explicitly required checks")),
+            ("docs/development-planning/evidence-review.md", ("actual comparable observations", "not mandatory scoring")),
+            ("docs/README.md", ("| Improve engineering quality and efficiency |",)),
+        ):
+            doc = (ROOT / path).read_text()
+            self.assertIn("methodology.md#engineering-quality-and-efficiency", doc)
+            for marker in markers:
+                self.assertIn(marker, doc)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
