@@ -39,6 +39,8 @@ Practical application of Layer 1 [Installation Architecture](../installation/REA
 
 ## Reader routes
 
+For preparing reusable source material, start with [practical distribution preparation](../installation/distribution.md#practical-distribution-preparation-and-adoption). For a selected product, use [practical independent adoption](shared-workflow.md#practical-independent-adoption), [material selection](distribution-manifest.md#practical-material-and-record-selection) and [actual adoption evidence](recovery-verification.md#practical-adoption-evidence). These link existing responsibilities and illustrative records, not a new installer or additional gate.
+
 For first adoption, use the [common responsibilities](shared-workflow.md) as the canonical sequence and choose the human or agent interface below. Resolve a trusted product distribution and exact source, license and authorized target/baseline before previewing effects. A new independent installation may use an authorized clean dedicated branch; creating from main does not make it empty. Transfer selected reusable files, not unrelated adopter records or secrets; configure product-specific identity, settings and state under actual authority. Read back the resulting installation and verify applicable evidence, distinguishing installation, activation and qualification. For an existing installation, inspect before choosing no change, repair, upgrade or new installation. The [practical adoption foundation](../methodology.md#practical-adoption-foundation) links these routes; no universal installer, mandatory schema, automatic latest-version upgrade or required repository registry.
 - [shared workflow](shared-workflow.md)
 - [human workflow](human-workflow.md)
