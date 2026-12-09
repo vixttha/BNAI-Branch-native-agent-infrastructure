@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.4.1 — Intelligent Repository Orientation (candidate)
+
+- Apply existing discovery, context, authority and recovery guidance to task-relevant repository identity, purpose, structure, instructions, development state and capabilities. Continue once sufficient context exists; no additional gate, mandatory inventory, product dependency or measured behavioral claim. IRO-PLAN-001 r1 / issue #45; reference VE-01/02 only.
+
 ## v0.0.0.4 — Practical Engineering Foundation (candidate)
 
 - Apply existing architecture to useful engineering outcomes, task-appropriate workflows, selective independent capability use, minimal implementations and sufficient evidence. Preserve .3.19 scoped autonomy; clarify optional review in pattern verification. Prefer existing resources and usage-driven changes over new infrastructure; no measured performance or qualification claim. PEF-PLAN-001 r1 / issue #43; .4.1–.4.9 provisional roadmap retained there. Reference VE-01/02 only.

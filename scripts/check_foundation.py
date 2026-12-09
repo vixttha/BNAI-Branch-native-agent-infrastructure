@@ -1478,5 +1478,30 @@ class FoundationTests(unittest.TestCase):
             for marker in markers:
                 self.assertIn(marker, (ROOT / path).read_text())
 
+    def test_intelligent_repository_orientation(self):
+        guide = (ROOT / "docs/agent-contract/context-loading.md").read_text()
+        section = guide.split("## Orient to the repository", 1)[1].split("## Resume the current task", 1)[0]
+        for responsibility in ("Identity", "Purpose", "Structure", "Instructions",
+                               "Development state", "Capabilities", "Selectivity", "Readiness"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("Names alone do not establish identity or version",
+                       "declared purpose, implemented behavior and verified results",
+                       "no exhaustive branch or file scan for a routine task",
+                       "path-scoped rules", "does not prove completion",
+                       "declared, accessible, authorized and ready",
+                       "report coverage limits rather than claiming absence",
+                       "continue independent authorized work",
+                       "No redundant approval or extra orientation gate",
+                       "does not establish permission to mutate, merge or publish",
+                       "not executed trials or measured efficiency gains"):
+            self.assertIn(marker, section)
+        for link in ("../installation/discovery.md", "instructions.md",
+                     "continuity.md", "../capabilities/discovery.md"):
+            self.assertIn(f"]({link})", section)
+        self.assertIn("agent-contract/context-loading.md#orient-to-the-repository",
+                      (ROOT / "docs/methodology.md").read_text())
+        self.assertIn("| Orient to a repository |", (ROOT / "docs/README.md").read_text())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
