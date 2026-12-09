@@ -1598,5 +1598,34 @@ class FoundationTests(unittest.TestCase):
                 self.assertIn(marker, doc)
 
 
+    def test_adaptive_execution_and_problem_resolution(self):
+        guide = (ROOT / "docs/methodology.md").read_text()
+        section = guide.split("## Adaptive execution and problem resolution", 1)[1].split("## Design from the problem", 1)[0]
+        for responsibility in ("Execution", "Recognition", "Diagnosis", "Root cause",
+                               "Adaptation", "Alternatives", "Retry", "Dependencies",
+                               "Partial recovery", "Conflict", "Validation", "Environment",
+                               "Blockers", "Continuation", "Escalation", "Closure"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("pending run is not a failed run", "disabling a required check",
+                       "no new plan for routine fixes", "never bypass denial",
+                       "inspect uncertain effects before retrying", "stop unchanged unproductive retries",
+                       "continue unaffected work in the same single lane",
+                       "resume unfinished work, not the entire assignment",
+                       "Do not overwrite newer state", "explicitly required checks",
+                       "no mandatory resolution ledger", "not executed trials",
+                       "no measured troubleshooting"):
+            self.assertIn(marker, section)
+        for path, markers in (
+            ("docs/agent-contract/workflows.md", ("return only affected failed scope", "no additional phase, agent")),
+            ("docs/capabilities/failures.md", ("No universal retry count", "not an infinite retry loop")),
+            ("docs/cross-harness/execution.md", ("cannot replace required actual execution", "No mandatory fallback chain")),
+            ("docs/README.md", ("| Resolve an execution problem |",)),
+        ):
+            doc = (ROOT / path).read_text()
+            self.assertIn("methodology.md#adaptive-execution-and-problem-resolution", doc)
+            for marker in markers:
+                self.assertIn(marker, doc)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
