@@ -98,6 +98,8 @@ Verify applicable authority before each access or effect, including discovery an
 
 ## Reader routes
 
+For an actual assignment, use [practical task readiness](capability-mapping.md#practical-task-readiness), [environment selection and fallback](execution.md#practical-environment-readiness) and [continuation after environment change](continuity.md#practical-continuation-after-environment-change). These are practical applications of the existing responsibilities, not extra gates, mandatory inventories or new compatibility claims.
+
 | Guide | Purpose |
 | --- | --- |
 | [boundaries](boundaries.md) | Identity and host description |

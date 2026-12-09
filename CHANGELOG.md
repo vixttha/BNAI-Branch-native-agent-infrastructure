@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.5.4 — Operational Environment Readiness (candidate)
+
+- Connect actual task-specific host/capability binding, environment selection, scoped fallback, effect-aware continuity and claim-specific evidence using existing contracts. Add practical examples and navigation without new runtime, host registry, mandatory tools or qualification claim. OER-PLAN-001 r1 / issue #72; reference VE-01/02 only.
+
 ## v0.0.0.5.3 — Independent Product Distribution and Adoption (candidate)
 
 - Connect existing source distribution, portable material/record selection, independent adoption, preservation, actual readback and recovery responsibilities through practical guidance and six illustrative adoption cases. Retain existing contracts, records and qualification boundaries; no new installer, mandatory schema, executed adoption or publication claim. IDA-PLAN-001 r1 / issue #70; reference VE-01/02 only.
