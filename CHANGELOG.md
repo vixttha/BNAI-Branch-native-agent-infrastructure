@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.6.2 — Complex Reasoning & Decision Intelligence (candidate)
+
+- Deepen existing reasoning with causal discrimination, interacting dependencies, feasible alternatives, decision sensitivity, effect-aware reversibility and original-outcome validation. Four illustrative source-level cases, not executed trials. Preserve existing authority, architecture and prior guidance; CRDI-PLAN-001 r1 / issue #80; reference VE-01/02 only.
+
 ## v0.0.0.6.1 — Engineering Knowledge Intelligence (candidate)
 
 - Apply existing context, canonical state, history and evidence responsibilities to claim interpretation, actual relationships, contradictions, historical rationale, applicable knowledge transfer and actionable synthesis. Preserve independent products and all prior guidance; four illustrative source-level applications, not executed trials. EKI-PLAN-001 r1 / issue #78; reference VE-01/02 only.
