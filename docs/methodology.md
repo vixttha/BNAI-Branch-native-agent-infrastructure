@@ -52,7 +52,7 @@ Illustrative applications, not executed trials: for a failed CI check or unavail
 
 ## Product design and development
 
-Turn an engineering idea into useful, maintainable functionality by applying existing [engineering reasoning](#engineering-reasoning-and-decision-making), context intelligence and development planning. Enter at the appropriate point for the actual product: a mature product need not return to idea exploration. These responsibilities are not a mandatory template, fixed sequence, version hierarchy, additional workflow or approval gate.
+Turn an engineering idea into useful, maintainable functionality by applying existing [engineering reasoning](#engineering-reasoning-and-decision-making), context intelligence and development planning. Enter at the appropriate point for the actual product: a mature product need not return to idea exploration. These responsibilities are not a mandatory template, fixed sequence, version hierarchy, additional workflow or approval gate. Use the [practical product construction route](implementation-patterns/selection.md#practical-product-construction) to select existing patterns and turn required outcomes into functional artifacts and applicable evidence.
 
 | Responsibility | Practical application |
 |---|---|
