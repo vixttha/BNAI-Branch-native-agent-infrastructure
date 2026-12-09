@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.5.3 — Independent Product Distribution and Adoption (candidate)
+
+- Connect existing source distribution, portable material/record selection, independent adoption, preservation, actual readback and recovery responsibilities through practical guidance and six illustrative adoption cases. Retain existing contracts, records and qualification boundaries; no new installer, mandatory schema, executed adoption or publication claim. IDA-PLAN-001 r1 / issue #70; reference VE-01/02 only.
+
 ## v0.0.0.5.2 — Practical Product Construction (candidate)
 
 - Connect existing product development, pattern selection and construction to functional outcomes, independent artifacts, all six illustrative blueprint applications, applicable verification and completion/distribution boundaries. Preserve original definitions and existing requirements; no new pattern, product generator, mandatory template, executed product or qualification claim. PPC-PLAN-001 r1 / issue #68; reference VE-01/02 only.

@@ -16,3 +16,26 @@ Apply the existing [adoption sequence](../installation/distribution.md), IR-01â€
 12. Reconcile disposition, incomplete effects and limitations.
 
 Read-only inspection itself must be authorized. Equivalent sequences may combine steps but never bypass prerequisites; refresh affected bindings on drift. Distinguish installation from activation and qualification. No copying BNAI itself or mandatory provider. See [human workflow](human-workflow.md), [agent workflow](agent-workflow.md) and [recovery](recovery-verification.md).
+
+## Practical independent adoption
+
+Use the twelve responsibilities above at the actual condition of the assignment; this route is an explanation, not additional steps, approvals, records or lifecycle states.
+
+- **Discover and select:** recover the intended product, actual source pin and applicable rights. Inspect the authorized adopter and its existing instances, relevant refs and coverage using [discovery](../installation/discovery.md). Missing coverage is not proof of absence. Distinguish actual new installation from verified no-op, repair, upgrade or conflicting identity. Confirm applicable [compatibility](../installation-lifecycle/compatibility.md), required dependencies and conditions; do not assume latest is best.
+- **Bind and preview:** establish the exact destination repository, dedicated canonical branch, expected absence and approved creation base or existing baseline. A branch from main inherits its tree; a genuinely empty baseline must be verified if required, not obtained by unauthorized deletion. Use [installation plan](installation-plan.md), [material selection](distribution-manifest.md#practical-material-and-record-selection), [file identity](file-identity.md) and [preservation](preservation.md) to map selected material, exclusions, paths, ownership, local modifications, expected effects and recovery. Preserve unrelated content, refs, prior evidence and local overrides; reconcile mixed ownership and block unresolved destructive changes.
+- **Apply authorized effects:** choose [human](human-workflow.md) or [agent](agent-workflow.md) route by actual available facilities. Both retain the same twelve responsibilities, actual authority and [safe publication](publication.md) safeguards. Valid bounded delegation needs no redundant per-file approval. Inspect actual permissions, revision and concurrency protection; read-before-write is not atomic. Prefer safe guarded publication, or staged effects only when safe and recoverable; if no adequate mechanism, stop affected writes at preparation. Do not overwrite a conflicting instance, force-update, merge into main or modify another product.
+- **Initialize independently:** satisfy all eight IR through product-specific entry, identity/source binding, capabilities, configuration, state, verification, evidence and maintenance responsibilities. Initialize only approved independent values and state; preserve existing adopter values and reconcile joint defaults. Keep a single canonical installation branch, distinct source/distribution/installation revisions and durable state references. No copied authorization, mandatory catalog, sibling product, common schema or extra installer.
+- **Verify and reconcile:** use [readback and recovery](recovery-verification.md#practical-adoption-evidence) to establish actual effects, preserved paths and state, exact refs and identities, applicable checks, limitations and disposition. Recover actual effects before repeating; an unverified or partially initialized branch is not a completed installation. Discoverable entry points may support authorized project-level navigation, not a permission grant or registry. Activation and operation require their own actual prerequisites; qualification is separate.
+
+### Illustrative adoption cases
+
+| Situation | Appropriate application |
+|---|---|
+| New dedicated installation on an approved empty baseline | Verify actual empty tree/expected absence and exact creation base, then selected material and independent initialization; read back identity, tree and scope |
+| Approved populated baseline with unrelated content | Preserve unrelated paths/refs and adopter state; resolve collisions and preview exact effects before authorized changes |
+| Matching existing installation | Inspect actual source/identity/state and intended effects; verify no-op or use authorized repair/upgrade, not blind recreation |
+| Same name but conflicting identity or incomplete source/target coverage | Resolve actual identity and missing evidence; restrict affected mutation, do not infer absence or overwrite |
+| Missing applicable file, rights, compatibility or safe write facility | Identify affected prerequisite, preserve independent work and stop affected transfer; use sufficient authorized alternatives only |
+| Lost response or partial transfer | Inspect actual refs, bytes, state and effects, preserve verified progress and resume only remaining authorized safe work |
+
+These are source-level cases, not executed installations, evidence of actual compatibility or new qualification journeys.
