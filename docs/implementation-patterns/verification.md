@@ -8,7 +8,7 @@ RIP-C06. Reuse [VE-01–05](../capabilities/verification.md), [conformance evide
 | Minimal adequate layout | Missing mandatory IR | Report gap, not automatic layer addition |
 | Canonical contract and state | Conflicting instructions or owner | Resolve before action |
 | Governed scope | Unapproved merge or stale plan | Refuse affected operation |
-| Current sufficient evidence | Stale CI or provider processing | Block dependent acceptance |
+| Current sufficient evidence | Stale required CI or required review pending | Block dependent acceptance; optional review alone is not a blocker |
 | Read-only assessment | Requested repair outside scope | Report, no write |
 | Safe repeated maintenance | Lost write response | Reconcile actual effect before retry |
 | Mechanical capability | Missing compute or output collision | Block or refuse; preserve original |
@@ -16,4 +16,6 @@ RIP-C06. Reuse [VE-01–05](../capabilities/verification.md), [conformance evide
 | Portable recovery | Missing mandatory context or uncertain prior effects | Stop affected continuation |
 | Lifecycle preservation | Unapproved deletion or foreign state overwrite | Refuse; preserve history |
 
-Assess all fourteen pattern responsibilities in each of the twelve patterns, and all eight IR mappings in each of the six blueprints; compare actual definitions and references. Structural checks establish inventory and relationships only; no actual named product, host, installation or journey is qualified. Actual adopter verification remains separately scoped and authorized. Retain historical outcomes and limitations, no transitive qualification.
+For actual engineering, select the smallest sufficient verification for affected claims: a corrected documentation link needs a destination check; a scoped code defect needs a relevant regression; integration retains all required checks. These are illustrative selections, not test executions or substitutes for explicit criteria. Reuse sufficient current receipts, run missing applicable checks, and distinguish observed results from expectations. Optional review pending or absent does not block sufficient acceptance; disclose limitations and reconcile material findings. See [evidence and review](../development-planning/evidence-review.md).
+
+For this reference's pattern definitions, assess all fourteen pattern responsibilities in each of the twelve patterns, and all eight IR mappings in each of the six blueprints; compare actual definitions and references. Structural checks establish inventory and relationships only; no actual named product, host, installation or journey is qualified. Actual adopter verification remains separately scoped and authorized. Retain historical outcomes and limitations, no transitive qualification.

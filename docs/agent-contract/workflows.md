@@ -10,6 +10,8 @@ Select the smallest suitable product-specific procedure. These are recommended p
 | W4 | Recovery | Discover → Reconcile → Restore → Verify | Interrupted or inconsistent work |
 | W5 | Maintenance | Inspect → Update → Verify → Reconcile | Delegated maintenance |
 
+Choose an existing pattern by the requested outcome, not the number of stages: explore an idea or explain findings using advisory reasoning (W1 where applicable); design a product using methodology and applicable W1/W3 responsibilities; implement or fix an approved checkpoint under W3; perform a bounded operation under W2; recover interrupted work under W4; maintain a product under W5. These are illustrative routes, not new modes or mandatory sequences. Resume the existing assignment rather than initiate a new design; follow the approved development lane when applicable. Authorized integration uses its existing gates and specific approval, not a new workflow.
+
 Each procedure declares entry conditions, responsibility at each stage, permitted effects, required context, acceptance/exit criteria, evidence and failure disposition.
 
 | Pattern | Entry and exit | Evidence and failure |

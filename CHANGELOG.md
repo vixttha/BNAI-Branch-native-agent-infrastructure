@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.4 — Practical Engineering Foundation (candidate)
+
+- Apply existing architecture to useful engineering outcomes, task-appropriate workflows, selective independent capability use, minimal implementations and sufficient evidence. Preserve .3.19 scoped autonomy; clarify optional review in pattern verification. Prefer existing resources and usage-driven changes over new infrastructure; no measured performance or qualification claim. PEF-PLAN-001 r1 / issue #43; .4.1–.4.9 provisional roadmap retained there. Reference VE-01/02 only.
+
 ## v0.0.0.3.19 — Agent Autonomy and Engineering Freedom (candidate)
 
 - Reconcile scope-bound autonomy, routine corrections, continuous authorized progression, proportional verification, optional review, affected blockers and context reuse. Distinguish requirements from recommendations; justify additional safeguards by concrete uncovered failures. Existing architecture, gates, reserved decisions and historical evidence preserved. AEF-PLAN-001 r1 / issue #41; reference VE-01/02 only.

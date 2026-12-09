@@ -2,6 +2,16 @@
 
 BNAI is a way to design reusable project-bound engineering infrastructure, not a way to build or host an AI model. Begin with the owner's engineering problem, not an agent harness or a list of tools. This guide connects the existing [definition](definition.md), [architecture](architecture.md), [composition](composition.md) and [lifecycle](lifecycle-guide.md) into a usable design process. It is guidance, not a mandatory schema or runtime.
 
+## Apply the methodology to actual work
+
+Start with the owner's intended outcome and authorized target, not a deliverable count. Establish what would make the result useful and what is already available. Distinguish a one-time task from a reusable product design: do not create a product, branch or permanent record merely to answer a question or fix a routine defect. Use [existing workflow patterns](agent-contract/workflows.md) and [pattern selection](implementation-patterns/selection.md); the six design responsibilities below apply to product design, not a checklist for every assignment.
+
+Use the current assignment and existing records to continue authorized implementation, diagnose failures and verify the result without repeated approval. Select relevant independent capabilities by actual availability, suitability, permissions and contracts; an existing adequate capability is preferable to duplicating it. Use [selective reuse](implementation-patterns/adaptation.md) and [verification](implementation-patterns/verification.md). No product is required merely because it exists. If an essential capability is missing, resolve or report the affected blocker and continue independent authorized work.
+
+Evaluate practical outcomes rather than volume of procedure. Reuse sufficient pinned context and evidence, avoid repeated analysis, duplicate tool calls, unnecessary CI runs and redundant documentation; use existing free infrastructure where suitable and retain all applicable required checks. Consider time, compute and cost within owner constraints. Resource savings and improved agent performance require actual comparable observations; no such gains follow from this guidance alone.
+
+Improve the reference when real engineering evidence reveals a reusable methodology gap; keep product-local defects with their product. Narrow, combine or skip proposed future checkpoints when evidence does not justify them. Existing issue and development records suffice; no mandatory feedback ledger or qualification project.
+
 ## Design from the problem
 
 | Step | Decision | Record |
@@ -36,7 +46,7 @@ Illustrative design, not an installed or tested product: an owner wants a reusab
 - Use authorized read-only repository operations to inspect documents. Do not require a CLI, skill, MCP server or a dedicated contract suite simply because they exist as architectural options.
 - Add Layer 2 only if a separate contract is useful for recurring role, authority and handoff responsibilities; add Layer 4 if deterministic link checking needs a discoverable command. Those are independent decisions.
 - Use existing public CI for an authorized deterministic check; retain actual checkout, run and outcome. Keep assessment findings separate from test results.
-- Persist the last verified revision and unresolved findings. On a fresh session, re-pin current state, compare the previous receipt and refresh affected conclusions. Any write or integration requires explicit authority.
+- Persist the last verified revision and unresolved findings. On a fresh session, re-pin current state, compare the previous receipt and refresh affected conclusions. Routine writes within valid assignment authority need no repeated approval; integration requires its applicable specific authority.
 
 The proposed design is not proof of installation, agent compatibility or execution.
 
