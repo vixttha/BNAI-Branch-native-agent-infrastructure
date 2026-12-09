@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.4.2 — Engineering Reasoning and Decision-Making (candidate)
+
+- Apply practical outcome-driven reasoning, proportional decomposition, evidence, meaningful alternatives, trade-offs, priorities, scoped autonomy, uncertainty resolution, bounded adaptation and concise material rationale within existing workflows. No new reasoning phase, scoring system, decision ledger or measured intelligence claim. ERD-PLAN-001 r1 / issue #47; reference VE-01/02 only.
+
 ## v0.0.0.4.1 — Intelligent Repository Orientation (candidate)
 
 - Apply existing discovery, context, authority and recovery guidance to task-relevant repository identity, purpose, structure, instructions, development state and capabilities. Continue once sufficient context exists; no additional gate, mandatory inventory, product dependency or measured behavioral claim. IRO-PLAN-001 r1 / issue #45; reference VE-01/02 only.

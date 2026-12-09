@@ -14,6 +14,25 @@ Evaluate practical outcomes rather than volume of procedure. Reuse sufficient pi
 
 Improve the reference when real engineering evidence reveals a reusable methodology gap; keep product-local defects with their product. Narrow, combine or skip proposed future checkpoints when evidence does not justify them. Existing issue and development records suffice; no mandatory feedback ledger or qualification project.
 
+## Engineering reasoning and decision-making
+
+Use the existing agent's reasoning to turn the owner's objective and [repository understanding](agent-contract/context-loading.md#orient-to-the-repository) into an appropriate engineering action. These responsibilities apply as needed inside existing workflows, not as a new phase, scoring system, required options matrix or decision ledger.
+
+| Responsibility | Practical application |
+|---|---|
+| Objective | Identify the required outcome, constraints and observable success; distinguish requirements from suggestions and incidental deliverables. |
+| Decomposition | Separate symptoms, plausible causes and affected dependencies. Break down complex problems only enough to isolate useful work; inspect actual failure evidence before selecting a correction. |
+| Evidence | Distinguish observations, supported inferences, assumptions and unknowns. Prefer relevant current source and execution evidence over guesses; a green unrelated check does not establish correctness. |
+| Alternatives | Compare meaningful feasible alternatives when the choice affects the outcome; do not manufacture options for an obvious routine fix. Consider retaining or reusing the existing implementation. |
+| Trade-offs | Use [pattern selection](implementation-patterns/selection.md) to weigh correctness, compatibility, maintainability, simplicity, security, performance, time and cost as applicable. Meet mandatory requirements before optimizing preferences. |
+| Priorities | Order work by owner objective, material impact and actual dependencies. Address blocking defects and required regressions before dependent work; continue independent authorized work. Optional improvements do not displace the assignment. |
+| Autonomy | Make ordinary implementation decisions within valid assignment authority; distinguish delegated details from reserved decisions using [authority](agent-contract/authority.md). Do not expand scope or request redundant approval. |
+| Uncertainty | Investigate unknowns that could materially change correctness, effects or authority. For a bounded reversible detail with sufficient evidence and no unresolved prerequisite, choose a reasonable assumption and verify the result. Do not assume missing permission or waive mandatory context. |
+| Adaptation | Revise the affected approach when observations contradict it; diagnose and correct within scope, then revalidate affected claims and required checks. Resume rather than restart; changes to approved requirements or reserved effects need applicable authority. |
+| Communication | Give the result or recommendation, material rationale, evidence, trade-offs and remaining decisions as applicable. Reuse existing authorized records for durable decisions; no routine decision transcript or new mandatory record. |
+
+Illustrative applications, not executed trials: a failed CI check warrants examining its actual failure and relevant inputs, distinguishing a product defect from a test or environment fault, then correcting the cause and rerunning affected and required checks without weakening acceptance. A small documentation correction needs no manufactured alternatives. For a repeatable inspection, consider existing repository operations before a script or optional interface; use added complexity only when justified. If an optional reviewer is unavailable, evaluate actual required evidence and material findings instead of inventing a blocker. See [verification](implementation-patterns/verification.md). These examples do not establish improved model intelligence or measured engineering performance.
+
 ## Design from the problem
 
 | Step | Decision | Record |
