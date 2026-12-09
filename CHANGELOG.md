@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.4.8 — Product Evolution and Long-Term Maintenance (candidate)
+
+- Apply existing lifecycle, ownership, compatibility, migration, recovery, history and engineering responsibilities to product identity, condition, necessity, priorities, defects, technical debt, simplification, dependencies, compatibility, version evolution, documentation, state preservation, upgrades, migrations, recovery, history, retirement and completion. Preserve independent source and installation evolution; no new lifecycle taxonomy, engine, live adopter operation or measured maintenance claim. PEM-PLAN-001 r1 / issue #60; reference VE-01/02 only.
+
 ## v0.0.0.4.7 — Engineering Quality and Efficiency (candidate)
 
 - Apply existing engineering, implementation, context, capability, recovery and evidence responsibilities to outcome quality, functional correctness, implementation quality, simplicity, reliability, maintainability, regressions, usability, verification, evidence integrity, proportionality, context, reasoning, tools, compute, revalidation, rework, process, resources and completion. No additional quality framework, scoring, telemetry, gate or measured performance claim. EQE-PLAN-001 r1 / issue #58; reference VE-01/02 only.
