@@ -1627,5 +1627,34 @@ class FoundationTests(unittest.TestCase):
                 self.assertIn(marker, doc)
 
 
+    def test_intelligent_capability_utilization(self):
+        guide = (ROOT / "docs/methodology.md").read_text()
+        section = guide.split("## Intelligent capability utilization", 1)[1].split("## Design from the problem", 1)[0]
+        for responsibility in ("Awareness", "Decomposition", "Discovery", "Understanding",
+                               "Relevance", "Readiness", "Selection", "Providers",
+                               "Execution models", "Interfaces", "Composition", "Exchange",
+                               "Authority", "Results", "Substitution", "Proportionality",
+                               "Reuse", "Completion"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("no fixed product list", "Unknown is not false or ready",
+                       "retain required mechanical operations and checks", "four existing models",
+                       "no mandatory CLI beneath MCP", "no intrinsic required or optional peer awareness",
+                       "product-neutral inputs and verified outputs", "no shared global state",
+                       "transitive permission", "no bypass of denial",
+                       "Cached availability is not current readiness", "conclude unnecessary execution",
+                       "not executed trials", "No observed interoperability"):
+            self.assertIn(marker, section)
+        for path, markers in (
+            ("docs/capabilities/discovery.md", ("A stale availability observation", "omit unnecessary capabilities")),
+            ("docs/capabilities/composition.md", ("one operating agent", "no mandatory combination library")),
+            ("docs/capabilities/execution-models.md", ("overlapping existing models", "no denial bypass")),
+            ("docs/README.md", ("| Utilize engineering capabilities |",)),
+        ):
+            doc = (ROOT / path).read_text()
+            self.assertIn("methodology.md#intelligent-capability-utilization", doc)
+            for marker in markers:
+                self.assertIn(marker, doc)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
