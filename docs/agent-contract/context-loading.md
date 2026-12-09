@@ -62,6 +62,8 @@ Use [repository orientation](#orient-to-the-repository) and the existing T1–T4
 
 Use [continuity](continuity.md) for verified assignment recovery and succession, [representations](../persistent-state/representations.md) for concise views, and [history](../persistent-state/history.md) for meaningful retention. A working view is not a new canonical source or a permission grant. Compression does not override required context, privacy or retention obligations; no claim of measured context savings follows from this guidance.
 
+For interpretation after retrieval, use [engineering knowledge intelligence](../methodology.md#engineering-knowledge-intelligence): connect actual claims to their evidence, interpret history and test applicability before reuse. A sufficient read set is not by itself a supported conclusion; no additional mandatory read or summary follows.
+
 ## Resume the current task
 
 When asked to resume work, prefer a concise projection from existing authorized records: current work and exact branch/revision, last relevant recorded decision, next recorded action and supporting evidence. Show unknown or stale fields explicitly; distinguish proposed next action from approved instruction. Resolve outstanding effects and governing dependencies before acting. Do not infer a confirmed participant, next action or active host settings from a catalog, snapshot, Git commit or chat summary alone. Discover only capabilities relevant to the requested work; a saved archive does not prove a search interface or automatic activation. No new mandatory handoff record, format, registry or background synchronization.
