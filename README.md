@@ -4,7 +4,7 @@
 
 Design and use durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider. Use the [practical engineering outcomes](docs/methodology.md#apply-the-methodology-to-actual-work) guidance, not new layers or runtime.
 
-**Specification:** v0.0.0.5.4 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.5.5 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -39,9 +39,9 @@ Choose your goal:
 | Reader goal | Route |
 |---|---|
 | Understand or use BNAI | [Definition](docs/definition.md) · [Agent instructions](AGENTS.md) · [review workflow](WORKFLOW.md) |
-| Build a product | [Minimal product walkthrough](docs/minimal-product-walkthrough.md) · [Patterns](docs/implementation-patterns/README.md) · [Design methodology](docs/methodology.md) |
-| Install an existing product | [Installation workflows](docs/installation-workflows/README.md) · [Installation architecture](docs/installation/README.md) |
-| Work or recover across hosts | [Task routes](docs/README.md#task-routes) · [Cross-harness portability](docs/cross-harness/README.md) |
+| Build a product | [Construction](docs/implementation-patterns/selection.md#practical-product-construction) · [Minimal walkthrough](docs/minimal-product-walkthrough.md) · [Design methodology](docs/methodology.md) |
+| Install an existing product | [Distribution](docs/installation/distribution.md#practical-distribution-preparation-and-adoption) · [Adoption](docs/installation-workflows/shared-workflow.md#practical-independent-adoption) · [Installation architecture](docs/installation/README.md) |
+| Work or recover across hosts | [Task readiness](docs/cross-harness/capability-mapping.md#practical-task-readiness) · [Cross-harness portability](docs/cross-harness/README.md) |
 | Coordinate or maintain products | [Independent installations](docs/multi-installation/README.md) · [Lifecycle](docs/installation-lifecycle/README.md) |
 | Plan or verify work | [Development planning](docs/development-planning/README.md) · [Conformance](docs/adopter-conformance/README.md) |
 | Explore detailed contracts | [Agent contract](docs/agent-contract/README.md) · [Persistent state](docs/persistent-state/README.md) · [Capabilities](docs/capabilities/README.md) · [Specification guide](docs/README.md) |

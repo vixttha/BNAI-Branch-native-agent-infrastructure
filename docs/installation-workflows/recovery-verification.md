@@ -10,7 +10,7 @@ For reusable assessment of recovery and other applicable responsibilities see [c
 
 ## Practical adoption evidence
 
-Use the applicable existing operation dispositions, not new success categories. Compare actual resulting ref/tree, selected content identities and relevant modes, independent installation identity, source binding, configuration and state, preserved paths/records, entry points and required checks against the approved preview. Confirm applicable actual permissions and external state or effects when relevant. A successful transfer response alone is insufficient; source CI cannot substitute for destination readback. Record actual revisions externally and retain evidence within its ownership and privacy boundary; never manufacture a resulting commit, receipt, installation or compatibility claim.
+Use the applicable existing operation dispositions, not new success categories. Compare actual resulting ref/tree, selected content identities and relevant modes, independent installation identity, source binding, configuration and state, preserved paths/records, entry points and required checks against the approved preview. Confirm applicable actual permissions and external state or effects when relevant. A successful transfer response alone is insufficient; source CI cannot substitute for destination readback. Record actual revisions in the applicable authorized canonical evidence or durable references, retaining ownership and privacy boundaries; no mandatory external ledger; never manufacture a resulting commit, receipt, installation or compatibility claim.
 
 | Observed condition (illustrative) | Evidence-based treatment |
 |---|---|
