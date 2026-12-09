@@ -19,6 +19,8 @@ Use shared canonical information with representations suited to humans and machi
 | Mermaid | Derived relationship diagrams |
 | HTML | Generated catalogs and dashboards |
 
+A concise working summary may project task-relevant canonical information through existing representations. Include material requirements, decisions, relevant pins, evidence references, unfinished work, uncertainty and the next permitted action as applicable; mark stale or incomplete information and link to original sources. Omit redundant details in the view without deleting meaningful history or replacing governing context. Resolve discrepancies with the responsibility-specific canonical source and verified effects, not by overwriting authority to match a summary. Reuse existing records; no mandatory summary schema, transcript or memory store.
+
 No mandatory format or visualization engine. Each derived view identifies canonical source, relevant revision or freshness limit, generation policy and intended scope; mark stale or incomplete views. Where deterministic generation is appropriate, use stable ordering and explicit mappings; do not claim reproducibility without verification. Rebuildable views need not be retained indefinitely. Apply access control and data minimization before projecting to public views.
 
 | Relationship | Example |

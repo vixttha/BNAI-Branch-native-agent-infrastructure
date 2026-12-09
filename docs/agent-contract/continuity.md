@@ -17,6 +17,16 @@ A replacement session must recover authorized work from the permanent installati
 
 Use canonical adopter records or durable authorized references; do not place secrets in handoffs. Distinguish historical observation from current state, proposed next action from actual authorization, and attempted action from verified outcome.
 
+## Practical assignment continuity
+
+| Responsibility | Practical application |
+|---|---|
+| Verified progress | Recover the current assignment and exact relevant pins, applicable owner decisions, last verified outcome, unfinished work and outstanding operations from existing durable references. Distinguish delivered work from accepted work; do not restart completed work unless affected evidence requires revalidation. Determine the next permitted action using actual state and existing gates. |
+| Session succession | A replacement session independently recovers its functional role, applicable instructions, actual access and authority, not another agent's identity or credentials. Apply the existing [cross-harness continuity](../cross-harness/continuity.md) responsibilities when the host changes; establish single-Worker conditions. No mandatory chat archive, meta prompt, separate handoff document or second active Worker. |
+| Preservation | Maintain meaningful decisions, results, relevant pins and recovery references through existing authorized records as work proceeds. Reuse Git history for file revisions and semantic records only where needed; do not persist every conversation, temporary detail or secret. Respect [history and retention](../persistent-state/history.md) and applicable privacy. |
+
+Illustrative cases, not executed trials: after a long conversation, recover from the actual assignment, refs and evidence rather than copying an entire transcript; if work is already finished, conclude rather than reopen it. If a merge response was lost, read actual PR and main before retrying; verify an already completed merge instead of repeating it. When a summary conflicts with a CI result, inspect the applicable exact run and reconcile the derived view. If access is missing, identify the affected blocker and continue independent authorized work. A changed owner decision must be verified for current applicability before refreshing affected scope. These applications reuse the existing recovery sequence, not an additional gate or behavioral qualification.
+
 ## Recovery sequence
 
 1. Discover correct installation; establish applicable activation.
