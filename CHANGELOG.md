@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.4.5 — Adaptive Execution and Problem Resolution (candidate)
+
+- Apply existing workflow, authority, failure, repetition, fallback, dependency, verification and recovery responsibilities to execution selection, recognition, diagnosis, root-cause correction, adaptation, alternatives, retry, dependencies, partial recovery, conflict, validation, environment, blockers, continuation, escalation and closure. No additional execution engine, taxonomy, gate or measured performance claim. AEP-PLAN-001 r1 / issue #54; reference VE-01/02 only.
+
 ## v0.0.0.4.4 — Product Design and Development (candidate)
 
 - Apply existing engineering, capability and planning responsibilities to problem-driven ideas, identity, requirements, capabilities, architecture, modularity, technology, feasibility, sequencing, functional implementation, integration, verification, usability, completion and evolution. No mandatory template, stack, phases or new runtime; no actual independent-product development claim. PDD-PLAN-001 r1 / issue #51; reference VE-01/02 only.
