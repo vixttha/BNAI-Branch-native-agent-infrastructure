@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.6.5 — Engineering Intelligence & Effectiveness Consolidation (candidate)
+
+- Consolidate the four existing pillars, direct reader routes and stale provisional wording; preserve substantive guidance, .6.4 simplifications and historical records. Reconcile .6–.6.4 exact development evidence under EIEC-PLAN-001 r1 / issue #86. Reference VE-01/02 only; generation closure requires actual G8, not stable designation, publication or qualification. No automatic next checkpoint; v0.0.1 postponed.
+
 ## v0.0.0.6.4 — Engineering Simplification & Optimization (candidate)
 
 - Compact existing quality guidance, consolidate repeated pattern selection and replace obsolete DPA criterion numbering in operative recovery with current-plan mapping. Preserve all 20 quality responsibilities, historical evidence, required checks and engineering freedom; ESO-PLAN-001 r1 / issue #84; reference VE-01/02 only. Source-size measurements are not measured agent performance.
