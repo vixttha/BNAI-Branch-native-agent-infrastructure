@@ -80,6 +80,7 @@ These refine the [existing pairwise interfaces](../composition.md), not new depe
 | Organize instructions and conflicts | [Instructions](instructions.md) |
 | Define delegated authority | [Authority](authority.md) |
 | Enter or exit a role | [Activation](activation.md) |
+| First use as a human or agent | [First-use onboarding](activation.md#first-use-onboarding) |
 | Select procedures | [Workflows](workflows.md) |
 | Load relevant context | [Context loading](context-loading.md) |
 | Resume safely | [Continuity](continuity.md) |

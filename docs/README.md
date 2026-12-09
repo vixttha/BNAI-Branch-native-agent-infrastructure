@@ -5,7 +5,7 @@
 
 ## How-to guides
 
-Choose [use BNAI, build a product or adopt a product](methodology.md#practical-adoption-foundation) by actual goal. Explanation is non-operational; advisory review defaults to read-only; authorized work follows the current assignment and actual facilities. For a new product use the [pattern selection route](implementation-patterns/README.md#reader-routes); for an existing product use the [adoption route](installation-workflows/README.md#reader-routes). No installation of the reference is required.
+Choose [use BNAI, build a product or adopt a product](methodology.md#practical-adoption-foundation) by actual goal. Explanation is non-operational; advisory review defaults to read-only; authorized work follows the current assignment and actual facilities. For a new product use the [pattern selection route](implementation-patterns/README.md#reader-routes); for an existing product use the [adoption route](installation-workflows/README.md#reader-routes). No installation of the reference is required. New humans and agents can start with [first-use onboarding](agent-contract/activation.md#first-use-onboarding).
 
 | Goal | Guide |
 |---|---|
@@ -54,6 +54,7 @@ For operational BNAI start with the four pinned documents in [AGENTS](../AGENTS.
 | Goal | Additional reference starting points | Required task evidence |
 |---|---|---|
 | Explain BNAI (non-operational) | [Home](../README.md), [Standard](../STANDARD.md), applicable explanation | Reference pin; no activation or write implied |
+| Start or resume using BNAI | [First-use onboarding](agent-contract/activation.md#first-use-onboarding), [context loading](agent-contract/context-loading.md), [continuity](agent-contract/continuity.md), applicable authority and host guides | Actual intent, reference/target pins, governing dependencies, scope and access, first useful result or specific blocker; no new onboarding gate |
 | Orient to a repository | [Repository orientation](agent-contract/context-loading.md#orient-to-the-repository) | Task-relevant target pin, purpose, structure, governing context, relevant state/capabilities and limitations; no extra gate |
 | Manage context and continue work | [Context intelligence](agent-contract/context-loading.md#context-intelligence), [practical assignment continuity](agent-contract/continuity.md#practical-assignment-continuity) | Relevant current authority, pins, evidence, unfinished work and limitations; no mandatory handoff or meta prompt |
 | Review a product | [Architecture](architecture.md), [composition](composition.md), [execution](execution.md), relevant layer guides | Target pin, instructions, scope, permissions, observations |
