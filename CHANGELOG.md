@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.6.1 — Engineering Knowledge Intelligence (candidate)
+
+- Apply existing context, canonical state, history and evidence responsibilities to claim interpretation, actual relationships, contradictions, historical rationale, applicable knowledge transfer and actionable synthesis. Preserve independent products and all prior guidance; four illustrative source-level applications, not executed trials. EKI-PLAN-001 r1 / issue #78; reference VE-01/02 only.
+
 ## v0.0.0.6 — Advanced Engineering Intelligence Foundation (candidate)
 
 - Integrate knowledge, reasoning, bounded autonomy and simplification through existing engineering responsibilities; add task-proportionate joint applications and claim-specific evidence boundaries. Preserve all prior guidance, independent products and existing gates. AEIF-PLAN-001 r1 / issue #76; reference VE-01/02 only. Future .6.1–.6.5 checkpoints provisional; v0.0.1 postponed.
