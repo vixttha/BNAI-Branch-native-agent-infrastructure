@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.6 — Advanced Engineering Intelligence Foundation (candidate)
+
+- Integrate knowledge, reasoning, bounded autonomy and simplification through existing engineering responsibilities; add task-proportionate joint applications and claim-specific evidence boundaries. Preserve all prior guidance, independent products and existing gates. AEIF-PLAN-001 r1 / issue #76; reference VE-01/02 only. Future .6.1–.6.5 checkpoints provisional; v0.0.1 postponed.
+
 ## v0.0.0.5.5 — Adoption and Operational Readiness Consolidation (candidate)
 
 - Consolidate .5 practical entry routes, preserve all substantive guidance and clarify evidence ownership, verified absence versus uncertain effects, and reusable provenance versus unrelated adopter history. Reference guidance only; no new systems, observed adoption or stable designation. AOR-PLAN-001 r1 / issue #74; reference VE-01/02 only. v0.0.1 postponed; next generation not selected.
