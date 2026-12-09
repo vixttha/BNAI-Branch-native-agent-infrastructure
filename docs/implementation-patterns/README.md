@@ -73,6 +73,8 @@ These specialize [existing principles](../principles.md), not new laws. Human-re
 
 ## Reader routes
 
+For a new reusable product, start with the engineering problem and the [practical adoption foundation](../methodology.md#practical-adoption-foundation). Choose [selection](selection.md) and the applicable existing patterns: a small standalone product may start with the [minimal walkthrough](../minimal-product-walkthrough.md); a recurring governance, knowledge, verification or other specialist need may benefit from the six [blueprints](blueprints.md). Choose Layer 1 with only justified optional layers; map all applicable responsibilities, actual requirements, authority, ownership and evidence to the product-specific implementation. Adapt rather than copy blindly; no blueprint is an operational distribution, tested implementation or permission grant. For adopting an existing product, use its trusted distribution and [installation workflows](../installation-workflows/README.md), not a rebuild.
+
 - [pattern-contract](pattern-contract.md)
 - [selection](selection.md)
 - [foundation](foundation.md)

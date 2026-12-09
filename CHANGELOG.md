@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.5 — Practical Adoption Foundation (candidate)
+
+- Establish goal-oriented routes for BNAI use, product construction, independent adoption and operation using existing architecture; clarify actual authority, host facilities, configuration, discoverability, evidence and reuse boundaries. Preserve all prior practical responsibilities and deferred qualification. PAO-PLAN-001 r1 / issue #64; reference VE-01/02 only. No new installer, registry, layer or observed adoption claim.
+
 ## v0.0.0.4.9 — Practical Maturity Consolidation (candidate)
 
 - Consolidate repeated practical examples and introductory guidance, retain substantive responsibility tables and governing contracts, organize existing task routes and reduce overlapping recovery guidance. Preserve deferred qualification and distinguish scoped stable-reference readiness from designation and publication. PMC-PLAN-001 r1 / issue #62; reference VE-01/02 only. No new capability, layer, framework or measured maturity claim.
