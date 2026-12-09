@@ -9,6 +9,8 @@
 
 Models can overlap: external identifies a service boundary, while the others describe how work is performed. Mechanical does not imply deterministic output in every environment; define reproducibility or its limits. Use reasoning where judgment is needed and mechanical tools where precisely defined work benefits from them. Do not require paid inference for deterministic file hashing.
 
+For [intelligent capability utilization](../methodology.md#intelligent-capability-utilization), choose the model, provider and interface that can actually accomplish the required function with sufficient evidence. Reasoning may interpret requirements and results, mechanical work may perform defined tests or comparisons, hybrid work may combine them, and an external service may supply an authorized operation; these are overlapping existing models, not a required sequence. Compare applicable semantics, evidence, permissions, environment, privacy, compatibility, cost and limitations rather than provider names or tool count. Prefer an adequate existing mechanism or current sufficient evidence over redundant work. A skill can guide an operation but does not prove mechanical execution; a read connector is not a shell. Use [interface equivalence](interfaces.md) and [cross-harness mapping](../cross-harness/capability-mapping.md) for alternatives, retaining required effects and evidence, no denial bypass, new mandatory interface or implicit installation.
+
 ## Implementation binding
 
 | Responsibility | Purpose |
