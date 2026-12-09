@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.5.5 — Adoption and Operational Readiness Consolidation (candidate)
+
+- Consolidate .5 practical entry routes, preserve all substantive guidance and clarify evidence ownership, verified absence versus uncertain effects, and reusable provenance versus unrelated adopter history. Reference guidance only; no new systems, observed adoption or stable designation. AOR-PLAN-001 r1 / issue #74; reference VE-01/02 only. v0.0.1 postponed; next generation not selected.
+
 ## v0.0.0.5.4 — Operational Environment Readiness (candidate)
 
 - Connect actual task-specific host/capability binding, environment selection, scoped fallback, effect-aware continuity and claim-specific evidence using existing contracts. Add practical examples and navigation without new runtime, host registry, mandatory tools or qualification claim. OER-PLAN-001 r1 / issue #72; reference VE-01/02 only.

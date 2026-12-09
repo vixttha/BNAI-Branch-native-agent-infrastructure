@@ -5,7 +5,7 @@
 
 ## How-to guides
 
-Choose [use BNAI, build a product or adopt a product](methodology.md#practical-adoption-foundation) by actual goal. Explanation is non-operational; advisory review defaults to read-only; authorized work follows the current assignment and actual facilities. For a new product use the [pattern selection route](implementation-patterns/README.md#reader-routes); for an existing product use the [adoption route](installation-workflows/README.md#reader-routes). No installation of the reference is required. New humans and agents can start with [first-use onboarding](agent-contract/activation.md#first-use-onboarding).
+Choose the [practical adoption foundation](methodology.md#practical-adoption-foundation) by actual goal: [first-use onboarding](agent-contract/activation.md#first-use-onboarding), [product construction](implementation-patterns/selection.md#practical-product-construction), [distribution preparation](installation/distribution.md#practical-distribution-preparation-and-adoption), [independent adoption](installation-workflows/shared-workflow.md#practical-independent-adoption) or [task readiness](cross-harness/capability-mapping.md#practical-task-readiness). Explanation is non-operational; advisory review defaults to read-only; authorized work follows the current assignment and actual facilities. No reference installation required.
 
 | Goal | Guide |
 |---|---|
