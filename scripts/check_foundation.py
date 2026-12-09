@@ -1565,5 +1565,38 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("without deleting meaningful history", views)
 
 
+    def test_product_design_and_development(self):
+        guide = (ROOT / "docs/methodology.md").read_text()
+        section = guide.split("## Product design and development", 1)[1].split("## Design from the problem", 1)[0]
+        for responsibility in ("Idea", "Identity", "Requirements", "Capabilities",
+                               "Architecture", "Modularity", "Technology", "Feasibility",
+                               "Sequencing", "Implementation", "Integration", "Verification",
+                               "Usability", "Completion", "Evolution"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("one-time task", "not authority to create a repository",
+                       "observable functional outcomes", "all eight installation responsibilities",
+                       "Layers 2–5 independently optional", "intrinsic coupling",
+                       "no mandatory stack", "scoped authorized experiments",
+                       "not mandatory requirements", "not a substitute for required mechanical functionality",
+                       "isolated component success does not prove integrated behavior",
+                       "behavioral evidence are distinct", "optional unless requirements justify it",
+                       "Engineering acceptance, integration, stable designation, publication and formal qualification remain distinct",
+                       "not executed trials", "not a distribution or observed installation"):
+            self.assertIn(marker, section)
+        for path, markers in (
+            ("docs/development-planning/requirements-scope.md",
+             ("observable outcomes", "no new mandatory product template")),
+            ("docs/development-planning/work-packages.md",
+             ("actual dependencies", "avoid arbitrary version counts", "working mechanical functionality")),
+            ("docs/implementation-patterns/selection.md",
+             ("do not split everything", "No universal stack")),
+            ("docs/README.md", ("| Design and develop a product |",)),
+        ):
+            doc = (ROOT / path).read_text()
+            self.assertIn("methodology.md#product-design-and-development", doc)
+            for marker in markers:
+                self.assertIn(marker, doc)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

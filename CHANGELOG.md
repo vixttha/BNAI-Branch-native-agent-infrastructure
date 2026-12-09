@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.4.4 — Product Design and Development (candidate)
+
+- Apply existing engineering, capability and planning responsibilities to problem-driven ideas, identity, requirements, capabilities, architecture, modularity, technology, feasibility, sequencing, functional implementation, integration, verification, usability, completion and evolution. No mandatory template, stack, phases or new runtime; no actual independent-product development claim. PDD-PLAN-001 r1 / issue #51; reference VE-01/02 only.
+
 ## v0.0.0.4.3 — Context Intelligence and Continuity (candidate)
 
 - Apply existing context, state and recovery responsibilities to targeted discovery, classification, relevance, authority, temporal validity, evidence-linked compression, reuse, reconciliation, assignment recovery, succession, preservation and affected refresh. No new memory engine, mandatory handoff or measured performance claim. CIC-PLAN-001 r1 / issue #49; reference VE-01/02 only.
