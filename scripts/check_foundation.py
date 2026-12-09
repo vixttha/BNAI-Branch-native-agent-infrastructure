@@ -1503,5 +1503,36 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("| Orient to a repository |", (ROOT / "docs/README.md").read_text())
 
 
+    def test_engineering_reasoning_and_decision_making(self):
+        guide = (ROOT / "docs/methodology.md").read_text()
+        section = guide.split("## Engineering reasoning and decision-making", 1)[1].split("## Design from the problem", 1)[0]
+        for responsibility in ("Objective", "Decomposition", "Evidence", "Alternatives",
+                               "Trade-offs", "Priorities", "Autonomy", "Uncertainty",
+                               "Adaptation", "Communication"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("not as a new phase", "Separate symptoms, plausible causes",
+                       "observations, supported inferences, assumptions and unknowns",
+                       "do not manufacture options", "Meet mandatory requirements",
+                       "actual dependencies", "continue independent authorized work",
+                       "Do not expand scope or request redundant approval",
+                       "Do not assume missing permission", "revalidate affected claims",
+                       "no routine decision transcript or new mandatory record",
+                       "not executed trials", "do not establish improved model intelligence"):
+            self.assertIn(marker, section)
+        for path, markers in (
+            ("docs/implementation-patterns/selection.md",
+             ("smallest adequate implementation", "No mandatory option count")),
+            ("docs/implementation-patterns/verification.md",
+             ("correct the supported cause", "Do not weaken a required check")),
+            ("docs/agent-contract/workflows.md",
+             ("not additional stages", "do not treat engineering judgment as reserved-action approval")),
+            ("docs/README.md", ("| Make an engineering decision |",)),
+        ):
+            doc = (ROOT / path).read_text()
+            self.assertIn("methodology.md#engineering-reasoning-and-decision-making", doc)
+            for marker in markers:
+                self.assertIn(marker, doc)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
