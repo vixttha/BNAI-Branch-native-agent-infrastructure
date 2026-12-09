@@ -5,6 +5,8 @@
 
 ## How-to guides
 
+Choose [use BNAI, build a product or adopt a product](methodology.md#practical-adoption-foundation) by actual goal. Explanation is non-operational; advisory review defaults to read-only; authorized work follows the current assignment and actual facilities. For a new product use the [pattern selection route](implementation-patterns/README.md#reader-routes); for an existing product use the [adoption route](installation-workflows/README.md#reader-routes). No installation of the reference is required.
+
 | Goal | Guide |
 |---|---|
 | Design and adopt a minimal product | [Practical walkthrough](minimal-product-walkthrough.md) |
@@ -59,6 +61,7 @@ For operational BNAI start with the four pinned documents in [AGENTS](../AGENTS.
 | Make an engineering decision | [Engineering reasoning](methodology.md#engineering-reasoning-and-decision-making), [pattern selection](implementation-patterns/selection.md) | Relevant objective, evidence, constraints and material rationale; no mandatory decision matrix |
 | Design/adopt a minimal product | [Walkthrough](minimal-product-walkthrough.md), applicable installation guides | Source/target pins, rights, scope, preview and authority |
 | Design and develop a product | [Product development](methodology.md#product-design-and-development), [requirements](development-planning/requirements-scope.md), [work packages](development-planning/work-packages.md), applicable architecture and verification guides | Actual purpose, required outcomes, feasible design, authorized scope and sufficient implementation evidence; no mandatory product template |
+| Adopt an existing product | [Installation workflows](installation-workflows/README.md), [distribution](installation/distribution.md), [conformance](adopter-conformance/README.md) | Trusted source, exact target/baseline, reuse rights, selected material, preview and authority, actual readback and scoped evidence |
 | Develop a version | [Development planning](development-planning/README.md), [methodology](methodology.md), affected guides | Approved plan, current issue/state, candidate and regression evidence |
 | Utilize engineering capabilities | [Intelligent capability utilization](methodology.md#intelligent-capability-utilization), [discovery](capabilities/discovery.md), [composition](capabilities/composition.md), [execution models](capabilities/execution-models.md), applicable contracts and authority | Task-relevant pinned definitions, actual readiness, sufficient selected operations, verified neutral exchange and objective evidence; no mandatory registry or combination library |
 | Coordinate products | [Multi-installation](multi-installation/README.md), [capabilities](capabilities/README.md) | Independent pinned identities, contracts, authority and state |

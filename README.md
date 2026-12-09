@@ -2,9 +2,9 @@
 
 **An architectural methodology for persistent, composable agent engineering.**
 
-Design and use durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider. The .4 generation emphasizes [practical engineering outcomes](docs/methodology.md#apply-the-methodology-to-actual-work), not new layers or runtime.
+Design and use durable project-bound engineering infrastructure in version-control branches. Preserve context, select relevant capabilities and verify exact revisions without requiring a particular model, harness or provider. Use the [practical methodology](docs/methodology.md#apply-the-methodology-to-actual-work) for useful engineering outcomes, not new runtime.
 
-**Specification:** v0.0.0.4.9 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
+**Specification:** v0.0.0.5 reference checkpoint · [Version history](CHANGELOG.md) · [PolyForm Strict 1.0.0](LICENSE) · [Reuse terms](NOTICE.md)
 
 [Read the specification](docs/README.md) · [Review a project with BNAI](AGENTS.md) · [Explore source examples](examples/README.md)
 
@@ -34,29 +34,23 @@ BNAI-derived products must be designed to remain mutually unaware: a compatible 
 
 ## Start here
 
+Choose your goal:
+
 | Reader goal | Route |
 |---|---|
-| Understand the category | [Definition and scope](docs/definition.md) |
-| Build a minimal product | [Practical Layer 1 walkthrough](docs/minimal-product-walkthrough.md) |
-| Design an installation | [Design methodology](docs/methodology.md) · [Installation architecture](docs/installation/README.md) · [Layer composition](docs/composition.md) |
-| Design an agent operating contract | [Agent Operating Contract architecture](docs/agent-contract/README.md) |
-| Design durable engineering state | [Persistent State Architecture](docs/persistent-state/README.md) |
-| Design reusable engineering capabilities | [Capability Architecture](docs/capabilities/README.md) |
-| Install a product | [Installation Workflows & Portable Manifests](docs/installation-workflows/README.md) |
-| Coordinate independent installations | [Multi-Installation Architecture](docs/multi-installation/README.md) |
-| Evolve an installation | [Installation Lifecycle Architecture](docs/installation-lifecycle/README.md) |
-| Assess adopter conformance | [Reusable Adopter Conformance](docs/adopter-conformance/README.md) |
-| Plan and accept development | [Development Planning & Acceptance Architecture](docs/development-planning/README.md) |
-| Operate across agent harnesses | [Cross-Harness Portability Architecture](docs/cross-harness/README.md) |
-| Apply reusable implementation patterns | [Reusable Implementation Patterns](docs/implementation-patterns/README.md) |
-| Build or maintain a layer | [Implementation and lifecycle guides](docs/README.md) |
-| Review a project with an agent | [Agent instructions](AGENTS.md) and [review workflow](WORKFLOW.md) |
-| Check laws, evidence or examples | [Standard](STANDARD.md), [acceptance gates](GATE.md), [qualification journeys](docs/qualification-journeys.md), [examples](examples/README.md) |
-| Understand or propose changes | [Documentation strategy](docs/documentation-strategy.md), [contribution rules](CONTRIBUTING.md) |
+| Understand or use BNAI | [Definition](docs/definition.md) · [Agent instructions](AGENTS.md) · [review workflow](WORKFLOW.md) |
+| Build a product | [Minimal product walkthrough](docs/minimal-product-walkthrough.md) · [Patterns](docs/implementation-patterns/README.md) · [Design methodology](docs/methodology.md) |
+| Install an existing product | [Installation workflows](docs/installation-workflows/README.md) · [Installation architecture](docs/installation/README.md) |
+| Work or recover across hosts | [Task routes](docs/README.md#task-routes) · [Cross-harness portability](docs/cross-harness/README.md) |
+| Coordinate or maintain products | [Independent installations](docs/multi-installation/README.md) · [Lifecycle](docs/installation-lifecycle/README.md) |
+| Plan or verify work | [Development planning](docs/development-planning/README.md) · [Conformance](docs/adopter-conformance/README.md) |
+| Explore detailed contracts | [Agent contract](docs/agent-contract/README.md) · [Persistent state](docs/persistent-state/README.md) · [Capabilities](docs/capabilities/README.md) · [Specification guide](docs/README.md) |
+| Check rules and evidence | [Standard](STANDARD.md) · [Gates](GATE.md) · [Journeys](docs/qualification-journeys.md) · [Examples](examples/README.md) |
+| Improve the reference | [Documentation strategy](docs/documentation-strategy.md) · [Contribution rules](CONTRIBUTING.md) |
 
 ## BNAI Mode
 
-Prerequisites: a compatible agent with authorized read access to this reference and the target repository, and a known target repository/branch. No installation, local shell or runner is needed for an advisory review. Read [AGENTS.md](AGENTS.md) for the four pinned core documents and [applicable task context](docs/README.md#task-routes). Load target instructions, safety dependencies and evidence before action. [Maintainer history](MAINTAINER-HISTORY.md) is not mandatory activation context.
+Explanation needs no activation. Advisory review needs a compatible agent, authorized reference/target read access and a known target repository/branch; no installation, shell or runner. Authorized engineering work additionally needs actual assignment authority, applicable facilities and checks; review access alone grants no write authority. Read [AGENTS.md](AGENTS.md) for the four pinned core documents and [applicable task context](docs/README.md#task-routes). Load target instructions, safety dependencies and evidence before action. [Maintainer history](MAINTAINER-HISTORY.md) is not mandatory activation context.
 
 Copy this instruction into the agent (replace OWNER/REPO and BRANCH):
 
@@ -83,8 +77,8 @@ BNAI is a reference specification, not an adopter installation, agent harness, r
 | [GitHub Actions runs](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/actions) | Check exact candidate or main revision and outcome |
 | [Historical trials](docs/qualification/v0.0.0.3.2/README.md) and [real-world assessment](docs/qualification/v0.0.0.3.17/real-world-assessment.md) | Scoped source and prior workflow evidence; formal agent trials and practical independent-product witnesses deferred, unexecuted |
 
-VERSION identifies reference content, not approval, integration or publication. Verify actual merge for integrated checkpoints; stable designation and formal release require separate owner decisions. No stable release or universal certification asserted. Improve through real usage; reserve formal qualification for mature, explicitly selected capabilities. See [development and evidence stages](docs/methodology.md#development-and-evidence-stages). [Primary sources](docs/sources.md) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md).
+VERSION identifies reference content, not approval, integration or publication. Verify actual merge for integrated checkpoints; stable designation and formal release require separate owner decisions. No stable release or universal certification asserted. Design, implementation, installation, operation and qualification are distinct; formal qualification requires separate authority. See [development and evidence stages](docs/methodology.md#development-and-evidence-stages). [Primary sources](docs/sources.md) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md).
 
 ## Cite this reference
 
-Use the title *Branch-Native Agent Infrastructure (BNAI)*, the version in [VERSION](VERSION), the full commit SHA actually consulted and its commit-pinned repository URL. No DOI, personal author identity, or formal release is asserted. For reuse, read [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md); source-available does not mean open source.
+Use the title *Branch-Native Agent Infrastructure (BNAI)*, the version in [VERSION](VERSION), the full commit SHA actually consulted and its commit-pinned repository URL. No DOI, personal author identity, or formal release is asserted. For reuse, read [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md); source-available does not mean open source or unrestricted copying.
