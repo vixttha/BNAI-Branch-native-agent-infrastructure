@@ -1456,5 +1456,27 @@ class FoundationTests(unittest.TestCase):
             for marker in markers:
                 self.assertIn(marker, (ROOT / path).read_text())
 
+
+    def test_practical_engineering_foundation(self):
+        for path, markers in (
+            ("docs/methodology.md", ("owner's intended outcome and authorized target",
+                "not a checklist for every assignment", "No product is required merely because it exists",
+                "without repeated approval", "no such gains follow from this guidance alone",
+                "keep product-local defects with their product", "Narrow, combine or skip proposed future checkpoints")),
+            ("docs/implementation-patterns/selection.md", ("existing adequate implementation",
+                "When designing or adopting an installation, resolve all eight installation responsibilities")),
+            ("docs/implementation-patterns/adaptation.md", ("Distinguish using an existing capability",
+                "without intrinsic peer-specific integration", "never bypass a required dependency or denied operation")),
+            ("docs/implementation-patterns/verification.md", ("smallest sufficient verification for affected claims",
+                "integration retains all required checks", "optional review alone is not a blocker",
+                "reconcile material findings")),
+            ("docs/agent-contract/workflows.md", ("not new modes or mandatory sequences",
+                "Resume the existing assignment", "Authorized integration uses its existing gates and specific approval")),
+            ("docs/README.md", ("Resolve a routine engineering task", "no new checkpoint merely for routine work")),
+            ("README.md", ("practical engineering outcomes", "not new layers or runtime")),
+        ):
+            for marker in markers:
+                self.assertIn(marker, (ROOT / path).read_text())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

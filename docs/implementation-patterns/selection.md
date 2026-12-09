@@ -17,4 +17,4 @@ RIP-C02. Start from the engineering problem, not tools or desire to fill layers.
 | Read-only assessment | RIP-02, RIP-07, RIP-11 | Mutation actually required; obtain separate scope |
 | Independent cooperation | RIP-01, RIP-06, RIP-10, RIP-11 | No real relationship |
 
-Resolve all eight installation responsibilities, actual prerequisites, rationale and omitted mechanisms. No selection grants authority. Missing mandatory dependency or context blocks affected action. See [blueprints](blueprints.md).
+Select only patterns that contribute to the intended outcome; use an existing adequate implementation before designing another. For routine work, use applicable procedures without creating a new checkpoint or product. When designing or adopting an installation, resolve all eight installation responsibilities, actual prerequisites, rationale and omitted mechanisms. No selection grants authority. Missing mandatory dependency or context blocks affected action. See [blueprints](blueprints.md).
