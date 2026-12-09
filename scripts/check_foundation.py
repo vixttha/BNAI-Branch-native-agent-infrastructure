@@ -1687,5 +1687,35 @@ class FoundationTests(unittest.TestCase):
                 self.assertIn(marker, doc)
 
 
+    def test_product_evolution_and_long_term_maintenance(self):
+        guide = (ROOT / "docs/methodology.md").read_text()
+        section = guide.split("## Product evolution and long-term maintenance", 1)[1].split("## Design from the problem", 1)[0]
+        for responsibility in ("Identity", "Condition", "Change necessity", "Priorities",
+                               "Defect maintenance", "Technical debt", "Simplification",
+                               "Dependencies", "Compatibility", "Version evolution",
+                               "Documentation", "State preservation", "Upgrades",
+                               "Migrations", "Recovery", "History", "Retirement", "Completion"):
+            self.assertIn(f"| {responsibility} |", section)
+        for marker in ("preservation/no change", "proposed disposition is not authority",
+                       "removing applicable requirements needs appropriate approval",
+                       "no automatic latest-version update", "Unknown compatibility blocks affected operations",
+                       "never silently overwrite installation state", "not necessarily latest",
+                       "No generic migration engine", "product rollback is distinct from state rollback",
+                       "Git history is not an independent backup guarantee",
+                       "retirement is not deletion", "optional improvements need not prolong development",
+                       "not executed trials", "No live adopter lifecycle operation"):
+            self.assertIn(marker, section)
+        for path, markers in (
+            ("docs/installation-lifecycle/maintenance.md", ("Keep adequate working material unchanged", "Distinguish installation repair from reusable source evolution")),
+            ("docs/installation-lifecycle/upgrades.md", ("do not confer permission to alter an installation", "no automatic adoption of latest")),
+            ("docs/implementation-patterns/lifecycle.md", ("retain a working version", "retirement as deletion")),
+            ("docs/README.md", ("| Maintain or evolve a product |",)),
+        ):
+            doc = (ROOT / path).read_text()
+            self.assertIn("methodology.md#product-evolution-and-long-term-maintenance", doc)
+            for marker in markers:
+                self.assertIn(marker, doc)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
