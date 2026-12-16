@@ -678,7 +678,7 @@ class FoundationTests(unittest.TestCase):
                        "## Regression scenarios and evidence boundary",
                        "source-level regression coverage"):
             self.assertIn(marker.lower(), upgrades.lower())
-        scenarios = ("Clean existing installation", "Already-current installation",
+        scenarios = ("Clean existing installation", "Compatible update", "Already-current installation",
                      "Populated legacy workspace", "Local modification conflict",
                      "Stale expected head", "Interrupted or ambiguous operation",
                      "Migration required", "Unknown or incompatible requirement",
