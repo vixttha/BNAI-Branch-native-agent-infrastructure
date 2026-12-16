@@ -1625,6 +1625,7 @@ class FoundationTests(unittest.TestCase):
             "verify actual changed and retained state",
             "restrict only affected operations",
             "Source readiness is not distribution availability, installation readiness or observed operation.",
+            "not maturity levels or additional workflow stages",
             "Use these pillars jointly through the existing single-agent workflow.",
             "A reference correction does not authorize adoption or changes elsewhere.",
             "no universal layout, central registry, mandatory migration engine or synchronized releases",
