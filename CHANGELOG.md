@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.0.7.2 — Permanent Installation Architecture (development candidate)
+
+- Clarify canonical installation identity and discover-before-initialize using existing Layer 1, discovery, identity, ownership, lifecycle and continuity contracts. Distinguish source, authorized distribution, package, documentation, installation, host, target, schema and adopter-state revisions; define evidence required before concluding verified absence and selecting initialization versus reconciliation. Issue #53 / BNAI-PIA-PLAN-001 r1 / issue #92. No installer, universal schema, registry, live adopter operation, cross-repository write or advanced qualification.
+
 ## v0.0.0.7.1 — Architectural Integrity & Refinement (integrated reference checkpoint; not a public release)
 
 - Define a product-owned current adoption entry that exposes honest distribution status, exact identity and rights, current versus historical instructions, supported human/agent routes and existing safety/recovery contracts. Reconcile completed #66/#70 ownership and keep #53 separate for .7.2/.7.3. Validate against Provenistem .32 and A.R.C.H .1.7 source evidence; no external changes, live adoption or behavioral qualification. Integrated into main by fast-forward at `7854cb5c2c2e0488aa4f92cdf5acd8af106d34ec`; actual post-integration public CI run 49902845011 passed 54/54. BNAI-ARI-PLAN-001 r1 / issue #90.

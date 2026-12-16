@@ -6,15 +6,22 @@ Identity answers what is installed, where it belongs and which exact state is be
 
 | Identity | Required information | Change boundary |
 |---|---|---|
-| Product | Stable product ID; installed version | Different product changes ID; upgrade changes version |
-| Distribution | Source repository or package origin, selected ref/type, exact commit or artifact digest, available provenance | New distribution |
-| Installation | Stable installation ID, adopter repository and canonical installation branch | New independent instance; approved rename need not change ID |
-| Target | Authorized adopter repository and operation target/ref | Approved transfer or operation scope change |
-| State | Canonical state location or durable reference and observed revision | Each state change |
+| Product | Stable product ID and declared product version | Product identity changes only for a distinct product; version changes on product evolution |
+| Source | Source repository identity and exact immutable source commit | Source revision changes independently of a release or installation |
+| Distribution | Authorized distribution origin/release, exact source or artifact identity, digest, provenance and applicable rights | New authorized distribution selection |
+| Package | Package ID/version, exact manifest or content digest and selected profile/material set | Package contents, profile or package version changes |
+| Documentation | Documentation source and exact revision or documentation version | Documentation can change independently of package and product versions |
+| Installation | Stable installation ID, namespace, adopter host repository identity, canonical installation branch locator and observed installation head | New independent instance; approved rename preserves ID only after verified continuity |
+| Host repository | Provider-stable adopter repository ID where available, plus observed host branch/revision | Host product revision changes independently of installation head |
+| Target | Authorized operation repository/ref and exact observed baseline revision | Approved operation-scope or target change |
+| Schema | Metadata/record format identity and schema version | Format evolves independently of product, package and documentation versions |
+| State | Canonical adopter-state location or durable reference and observed revision/digest | Each state change |
 
 Record metadata format/schema version where machine-readable. Repository names and branches are mutable locators; use provider-stable repository identifiers where available and reconcile renames/transfers with owner approval. Reject mismatched adopter binding or ambiguous duplicate installation IDs. Installation IDs must be unique in their declared namespace, not necessarily globally.
 
-Resolve installation Git SHA externally and pin reads there. Do not embed a commit's own SHA in its content. Installed distribution revision, installation head and target operation revision are distinct. A branch or tag name alone is not a pin. External state needs its own revision/digest or explicit limitation.
+These roles may point to the same immutable object only when evidence establishes that equivalence. Do not collapse source, authorized distribution, package contents, documentation, installation head, host repository revision, operation target or adopter-state revision into one "version." A documentation update does not prove a package update; a host main commit does not prove the installation branch changed; and an installation branch commit does not prove its external state changed.
+
+Resolve installation Git SHA externally and pin reads there. Do not embed a commit's own SHA in its content. A branch or tag name alone is not a pin. External state needs its own revision/digest or explicit limitation.
 
 The [illustrative manifest](../examples/installation-manifest.json) uses fictional repository names and a fictional full-length commit. It is not a universal schema, authority grant, tested installation or command. Layer choices are descriptive; schema version identifies the example format only.
 

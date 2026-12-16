@@ -629,6 +629,39 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("product-owned current adoption entry", homepage.lower())
 
 
+    def test_canonical_installation_identity_and_discover_before_initialize(self):
+        architecture = (ROOT / "docs/installation/README.md").read_text()
+        for marker in ("| Package |", "| Host repository |", "| Documentation |",
+                       "semantic identities", "not a required manifest schema",
+                       "Decide whether initialization is safe"):
+            self.assertIn(marker, architecture)
+        identity = (ROOT / "docs/installation/identity.md").read_text()
+        for marker in ("| Product |", "| Source |", "| Distribution |", "| Package |",
+                       "| Documentation |", "| Installation |", "| Host repository |",
+                       "| Target |", "| Schema |", "| State |",
+                       "do not collapse source", "host repository revision"):
+            self.assertIn(marker.lower(), identity.lower())
+        discovery = (ROOT / "docs/installation/discovery.md").read_text()
+        for marker in ("provider-stable host repository identity", "exact commit",
+                       "exactly one canonical active branch", "pagination",
+                       "ref-prefix collisions", "## Establishing verified absence",
+                       "complete authorized enumeration", "does not by itself establish",
+                       "Partial", "Inaccessible", "Conflicting"):
+            self.assertIn(marker.lower(), discovery.lower())
+        initialization = (ROOT / "docs/installation-lifecycle/initialization.md").read_text()
+        for marker in ("Matching canonical installation", "Verified absence",
+                       "Partial or inaccessible discovery", "Conflicting identity",
+                       "Branch exists but metadata", "do not initialize or recreate",
+                       "expected-absence check", "read back the actual host repository"):
+            self.assertIn(marker.lower(), initialization.lower())
+        branch_patterns = (ROOT / "docs/installation/branch-patterns.md").read_text()
+        self.assertIn("one independently maintained dedicated branch", branch_patterns)
+        self.assertIn("exactly one canonical active ref", branch_patterns)
+        continuity = (ROOT / "docs/installation-lifecycle/continuity.md").read_text()
+        self.assertIn("Routine maintenance or compatible upgrade", continuity)
+        self.assertIn("Preserve after verified continuity and binding", continuity)
+
+
     def test_portable_installation_illustrative_records(self):
         base = ROOT / "docs/examples"
         source, plan, installed = (

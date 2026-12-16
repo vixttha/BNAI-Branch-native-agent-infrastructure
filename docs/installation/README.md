@@ -21,10 +21,19 @@ Layer 1 design guidance, not an installer, universal schema or mandatory runtime
 | Entity | Responsibility |
 |---|---|
 | Reference | BNAI architectural methodology; not an installation. |
-| Source product | Reusable engineering capabilities and development history. |
-| Distribution | Exact source revision or artifact selected for adoption. |
-| Installation | Durable adopter-bound instance with independent identity and state. |
+| Product | Stable product identity and declared product version. |
+| Source | Product source repository and exact immutable source revision. |
+| Distribution | Authorized release/origin and exact source or artifact identity, provenance and rights. |
+| Package | Versioned selected content set, package identity and exact manifest/content digest. |
+| Documentation | Exact documentation revision or version; may evolve independently of the package. |
+| Installation | Durable adopter-bound instance with stable identity, canonical branch and independent state. |
+| Host repository | Adopter repository identity and observed host branch/revision. |
+| Target | Authorized operation repository/ref and observed baseline revision. |
+| Schema | Product-defined metadata or record format identity/version. |
+| State | Canonical adopter-state location and observed revision or digest. |
 | Execution environment | Authorized host or compute, independent of architecture. |
+
+These are distinct semantic identities, not a required manifest schema or mandatory set of files. One physical commit or artifact may satisfy more than one role when evidence proves they are identical; record the roles separately rather than infer equivalence. In particular, a source commit does not prove an authorized distribution, a package version does not identify its documentation revision, and the host repository's main revision is not the installed branch head or adopter-state revision. Use the existing [identity responsibilities](identity.md) and [discovery process](discovery.md).
 
 ```mermaid
 flowchart TD
@@ -92,6 +101,7 @@ Descriptive vocabulary, not a mandatory state machine. Activation, suspension, r
 | Protect adopter records | [Ownership](ownership.md) |
 | Adopt a distribution | [Distribution](distribution.md) |
 | Locate installation | [Discovery](discovery.md) |
+| Decide whether initialization is safe | [Discovery](discovery.md) · [Initialization](../installation-lifecycle/initialization.md) |
 | Select a layout | [Profiles](profiles.md) |
 
 Layouts and manifests are illustrative. No actual installation, behavioral trial or cross-harness result is claimed. Detailed state algorithms, migrations, adapters and shared-branch extensions remain future scope.
