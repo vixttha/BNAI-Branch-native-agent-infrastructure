@@ -1881,6 +1881,19 @@ class FoundationTests(unittest.TestCase):
                        "optional metrics are not acceptance gates", "not executed trials",
                        "No mandatory scoring system", "No measured quality"):
             self.assertIn(marker, section)
+        law_doc = (ROOT / "docs/principles.md").read_text()
+        law = law_doc.split("## Owner-established law: Engineering value over version progression", 1)[1].split("## Qualification", 1)[0]
+        for marker in ("BNAI-LAW-ENGINEERING-VALUE-001",
+                       "Focus on making BNAI genuinely better, not making its version number look better.",
+                       "evidence-supported material risk", "No change, reuse, focused correction",
+                       "not a goal, quality measure, maturity signal, stability claim, qualification, publication or authority",
+                       "solely to maintain sequence or create an appearance of progress",
+                       "no change is a valid engineering outcome",
+                       "retain owner-controlled versioning"):
+            self.assertIn(marker, law)
+        for path in ("STANDARD.md", "AGENTS.md", "GATE.md", "CONTRIBUTING.md", "docs/methodology.md"):
+            self.assertIn("principles.md#owner-established-law-engineering-value-over-version-progression",
+                          (ROOT / path).read_text())
         for path, markers in (
             ("docs/implementation-patterns/selection.md", ("concrete uncovered failure", "preserve independent product boundaries")),
             ("docs/implementation-patterns/verification.md", ("Never weaken acceptance", "affected plus explicitly required checks")),
