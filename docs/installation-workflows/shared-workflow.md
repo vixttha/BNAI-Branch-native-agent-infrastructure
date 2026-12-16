@@ -31,15 +31,15 @@ Use the twelve responsibilities above at the actual condition of the assignment;
 
 Use this shared route for a previously initialized installation. It is the canonical application of the existing lifecycle responsibilities, not another gate, approval sequence or software component; human and agent interfaces use the same semantics.
 
-1. Discover the existing installation and verify its stable identity, host binding, canonical branch, exact current head/tree and relevant state revision. Do not initialize a replacement or infer absence from incomplete discovery.
-2. Pin the exact incoming source/distribution/package and applicable rights. Compare the original installed baseline where available, actual installation and incoming material by path, content identity, type/mode and the five ownership classes. Preserve local deviations and block unknown or incomplete destructive changes.
-3. Assess compatibility per affected concern. Resolve required conditions and any explicitly authorized state migration before planning publication.
-4. Preview exact additions, updates, retained material, exclusions, conflicts, migrations, removals, expected effects, safeguards and recovery. The preview is not authority.
-5. If the verified installation already matches the requested result, perform a true no-op: no commit, file rewrite, migration, state refresh or branch change.
-6. Verify operation-specific authority, actual permission, expected current head and relevant concurrency protection. If safe publication is unavailable, remain advisory.
-7. Apply only the approved delta to the same canonical branch using non-force expected-head publication; preserve history, identity, adopter state and unrelated refs.
-8. Read back actual branch/head/tree, changed paths and identities, preserved state/history and external effects; compare against the preview.
-9. For interruption or uncertainty, inspect actual effects and reconcile before any retry. Never blindly replay, reset, force or rewind later work.
+- **Discover the existing installation.** Verify its stable identity, host binding, canonical branch, exact current head/tree and relevant state revision. Do not initialize a replacement or infer absence from incomplete discovery.
+- **Pin the incoming material.** Resolve exact source/distribution/package identities and applicable rights. Compare the original installed baseline where available, actual installation and incoming material by path, content identity, type/mode and the five ownership classes. Preserve local deviations and block unknown or incomplete destructive changes.
+- **Assess compatibility.** Evaluate each affected concern. Resolve required conditions and any explicitly authorized state migration before planning publication.
+- **Preview exact effects.** List additions, updates, retained material, exclusions, conflicts, migrations, removals, expected effects, safeguards and recovery. The preview is not authority.
+- **Recognize a true no-op.** If the verified installation already matches the requested result, make no commit, file rewrite, migration, state refresh or branch change.
+- **Verify authority and protection.** Confirm operation-specific authority, actual permission, expected current head and relevant concurrency protection. If safe publication is unavailable, remain advisory.
+- **Update in place.** Apply only the approved delta to the same canonical branch using non-force expected-head publication; preserve history, identity, adopter state and unrelated refs.
+- **Read back actual results.** Inspect branch/head/tree, changed paths and identities, preserved state/history and external effects; compare against the preview.
+- **Reconcile interruption.** For uncertainty, inspect actual effects before any retry. Never blindly replay, reset, force or rewind later work.
 
 See [ownership-aware upgrades](../installation-lifecycle/upgrades.md), [migration](../installation-lifecycle/migrations.md), [publication](publication.md) and [recovery/readback](recovery-verification.md). No live adopter upgrade or universal updater is implied.
 
