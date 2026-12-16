@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.0.0.7.4 — Operational Reliability Integration & Regression Assurance (development candidate)
+## v0.0.0.7.4 — Operational Reliability Integration & Regression Assurance (integrated reference checkpoint; not a public release)
 
-- Strengthen the existing `test_practical_engineering_foundation` regression to protect all five established Engineering Maturity pillars, canonical responsibility links, operational authority/effect/recovery contracts and structural-versus-behavioral evidence boundaries. Bind the existing source-catalog `foundation_version` to this candidate. Retain the existing 56-test suite and architecture; no new files, layers, schemas, dependencies, runtime, live adopter operations, advanced qualification, integration or release. Issue #96 / BNAI-ORIRA-PLAN-001 r1.
+- Strengthen the existing `test_practical_engineering_foundation` regression to protect all five established Engineering Maturity pillars, canonical responsibility links, operational authority/effect/recovery contracts and structural-versus-behavioral evidence boundaries. Bind the existing source-catalog `foundation_version` to v0.0.0.7.4. Integrated into `main` by controlled fast-forward from approved baseline `63f0652cc1c6b89a4dd2d9acdddc59a6d954af08` at accepted candidate `4c66d2f0dd1a60be291aa75adba50dd906327f40`; actual post-integration main CI run `49926085682` passed 56/56. Preserve the exact accepted candidate on `foundation/v0.0.0.7.4`. No public release, advanced qualification, live adopter operations, new files, layers, schemas, dependencies or runtime. Issue #96 / BNAI-ORIRA-PLAN-001 r1.
 
 ## v0.0.0.7.3 — Independent Evolution & Upgrade Reliability (integrated reference checkpoint; not a public release)
 
