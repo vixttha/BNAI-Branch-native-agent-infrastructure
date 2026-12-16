@@ -24,16 +24,16 @@ Layer 1 design guidance, not an installer, universal schema or mandatory runtime
 | Product | Stable product identity and declared product version. |
 | Source | Product source repository and exact immutable source revision. |
 | Distribution | Authorized release/origin and exact source or artifact identity, provenance and rights. |
-| Package | Versioned selected content set, package identity and exact manifest/content digest. |
-| Documentation | Exact documentation revision or version; may evolve independently of the package. |
+| Package | Where defined: versioned selected content set, package identity and exact manifest/content digest. |
+| Documentation | If separately versioned: exact documentation revision or version; may evolve independently of the package. |
 | Installation | Durable adopter-bound instance with stable identity, canonical branch and independent state. |
 | Host repository | Adopter repository identity and observed host branch/revision. |
 | Target | Authorized operation repository/ref and observed baseline revision. |
-| Schema | Product-defined metadata or record format identity/version. |
-| State | Canonical adopter-state location and observed revision or digest. |
+| Schema | Where machine-readable metadata is used: format identity and schema version. |
+| State | When persistent adopter state exists: canonical location and observed revision or digest. |
 | Execution environment | Authorized host or compute, independent of architecture. |
 
-These are distinct semantic identities, not a required manifest schema or mandatory set of files. One physical commit or artifact may satisfy more than one role when evidence proves they are identical; record the roles separately rather than infer equivalence. In particular, a source commit does not prove an authorized distribution, a package version does not identify its documentation revision, and the host repository's main revision is not the installed branch head or adopter-state revision. Use the existing [identity responsibilities](identity.md) and [discovery process](discovery.md).
+These are distinct semantic identities, not a required manifest schema or mandatory set of files; not every product defines a separate package, documentation version or schema, or maintains external state. One physical commit or artifact may satisfy more than one role when evidence proves they are identical; record the roles separately rather than infer equivalence. In particular, a source commit does not prove an authorized distribution, a package version does not identify its documentation revision, and the host repository's main revision is not the installed branch head or adopter-state revision. Use the existing [identity responsibilities](identity.md) and [discovery process](discovery.md).
 
 ```mermaid
 flowchart TD
