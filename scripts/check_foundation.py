@@ -677,7 +677,12 @@ class FoundationTests(unittest.TestCase):
                        "version-named replacement branch", "product-declared update policy",
                        "all applicable state bindings",
                        "## Regression scenarios and evidence boundary",
-                       "source-level regression coverage"):
+                       "source-level regression coverage",
+                       "exact prior installed source/distribution/package references",
+                       "prior state revision(s)",
+                       "not an independent backup",
+                       "modify sibling installations",
+                       "merge the installation into host main"):
             self.assertIn(marker.lower(), upgrades.lower())
         scenarios = ("Clean existing installation", "Compatible update", "Already-current installation",
                      "Populated legacy workspace", "Local modification conflict",
