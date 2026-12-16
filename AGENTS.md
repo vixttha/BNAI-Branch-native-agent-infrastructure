@@ -26,7 +26,7 @@ On "turn BNAI off" or equivalent intent, stop the voluntary role and new actions
 
 ## Maintainer boundary
 
-Use approved standalone lane, review branches, public GitHub-hosted CI, exact receipts and separate integration/release approval. No self-installation, mandatory CLI/MCP, plugin or paid service. Follow [reuse terms](NOTICE.md). Keep one active Worker; current approved issue/plan and actual state govern, not history. Apply [BNAI-LAW-ENGINEERING-VALUE-001](docs/principles.md#owner-established-law-engineering-value-over-version-progression): require evidence-supported need; accept no change; never create a successor checkpoint for sequence alone. Use GATE and relevant [maintainer history](MAINTAINER-HISTORY.md).
+Use approved standalone lane, review branches, public GitHub-hosted CI, exact receipts and separate integration/release approval. No self-installation, mandatory CLI/MCP, plugin or paid service. Follow [reuse terms](NOTICE.md). Keep one active Worker; current approved issue/plan and actual state govern, not history. Use GATE and relevant [maintainer history](MAINTAINER-HISTORY.md).
 
 ## Documentation strategy
 

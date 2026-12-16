@@ -1891,9 +1891,10 @@ class FoundationTests(unittest.TestCase):
                        "no change is a valid engineering outcome",
                        "retain owner-controlled versioning"):
             self.assertIn(marker, law)
-        for path in ("STANDARD.md", "AGENTS.md", "GATE.md", "CONTRIBUTING.md", "docs/methodology.md"):
+        for path in ("STANDARD.md", "CONTRIBUTING.md", "docs/methodology.md"):
             self.assertIn("principles.md#owner-established-law-engineering-value-over-version-progression",
                           (ROOT / path).read_text())
+        self.assertIn("[Engineering Value law](STANDARD.md)", (ROOT / "GATE.md").read_text())
         for path, markers in (
             ("docs/implementation-patterns/selection.md", ("concrete uncovered failure", "preserve independent product boundaries")),
             ("docs/implementation-patterns/verification.md", ("Never weaken acceptance", "affected plus explicitly required checks")),
