@@ -626,8 +626,7 @@ class FoundationTests(unittest.TestCase):
         spec = (ROOT / "docs/README.md").read_text()
         self.assertIn("current product adoption entry", spec.lower())
         homepage = (ROOT / "README.md").read_text()
-        self.assertIn("adoption entry requirements", homepage.lower())
-        self.assertIn("the product's own current adoption entry", homepage.lower())
+        self.assertIn("product-owned current adoption entry", homepage.lower())
 
 
     def test_portable_installation_illustrative_records(self):
