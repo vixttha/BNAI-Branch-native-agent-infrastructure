@@ -682,7 +682,9 @@ class FoundationTests(unittest.TestCase):
                        "prior state revision(s)",
                        "not an independent backup",
                        "modify sibling installations",
-                       "merge the installation into host main"):
+                       "merge the installation into host main",
+                       "preserve git ancestry and installation identity",
+                       "unrelated refs"):
             self.assertIn(marker.lower(), upgrades.lower())
         scenarios = ("Clean existing installation", "Compatible update", "Already-current installation",
                      "Populated legacy workspace", "Local modification conflict",
@@ -699,7 +701,9 @@ class FoundationTests(unittest.TestCase):
         recovery = (base / "recovery.md").read_text()
         for marker in ("## Interrupted upgrade reconciliation", "no blind retry",
                        "preserve later work", "record partial", "record unknown",
-                       "product-file rollback and adopter-state rollback are distinct"):
+                       "product-file rollback and adopter-state rollback are distinct",
+                       "exact prior package/distribution and state revision references",
+                       "verify provenance, retrievability and compatibility"):
             self.assertIn(marker.lower(), recovery.lower())
         preservation = (ROOT / "docs/installation-workflows/preservation.md").read_text()
         for marker in ("## Three-way comparison", "original installed distribution/package baseline",
@@ -709,15 +713,22 @@ class FoundationTests(unittest.TestCase):
         publication = (ROOT / "docs/installation-workflows/publication.md").read_text()
         for marker in ("## Existing canonical installation upgrade",
                        "already discovered canonical installation branch",
-                       "expected-head/non-force", "do not force"):
+                       "expected-head/non-force", "do not force",
+                       "merge it into host main", "modify sibling installations"):
             self.assertIn(marker.lower(), publication.lower())
         shared = (ROOT / "docs/installation-workflows/shared-workflow.md").read_text()
         self.assertIn("## Practical existing-installation upgrade", shared)
         self.assertIn("true no-op", shared.lower())
         self.assertIn("same canonical branch", shared.lower())
+        self.assertIn("no live adopter upgrade or universal updater", shared.lower())
         for name in ("human-workflow", "agent-workflow"):
             route = (ROOT / "docs/installation-workflows" / (name + ".md")).read_text()
             self.assertIn("shared-workflow.md#practical-existing-installation-upgrade", route)
+            if name == "human-workflow":
+                self.assertIn("actually safe publication method", route.lower())
+                self.assertIn("affected mutation stops", route.lower())
+            else:
+                self.assertIn("actual revision-safe publication", route.lower())
 
 
     def test_portable_installation_illustrative_records(self):
