@@ -667,6 +667,53 @@ class FoundationTests(unittest.TestCase):
         self.assertIn("Preserve after verified continuity and binding", continuity)
 
 
+    def test_independent_in_place_upgrade_reliability(self):
+        base = ROOT / "docs/installation-lifecycle"
+        upgrades = (base / "upgrades.md").read_text()
+        for marker in ("canonical sequence for an existing installation",
+                       "original installed distribution/package baseline",
+                       "actual current canonical installation", "true no-op",
+                       "expected-head", "non-force", "same canonical branch",
+                       "version-named replacement branch",
+                       "## Regression scenarios and evidence boundary",
+                       "source-level regression coverage"):
+            self.assertIn(marker.lower(), upgrades.lower())
+        scenarios = ("Clean existing installation", "Already-current installation",
+                     "Populated legacy workspace", "Local modification conflict",
+                     "Stale expected head", "Interrupted or ambiguous operation",
+                     "Migration required", "Unknown or incompatible requirement",
+                     "Later unrelated work exists")
+        for scenario in scenarios:
+            self.assertIn(f"| {scenario} |", upgrades)
+        migrations = (base / "migrations.md").read_text()
+        for marker in ("## Upgrade-bound migration", "exact current state revision",
+                       "source-to-destination mappings", "unknown-field treatment",
+                       "do not repeat a transformation", "no shared migration engine"):
+            self.assertIn(marker.lower(), migrations.lower())
+        recovery = (base / "recovery.md").read_text()
+        for marker in ("## Interrupted upgrade reconciliation", "no blind retry",
+                       "preserve later work", "record partial", "record unknown",
+                       "product-file rollback and adopter-state rollback are distinct"):
+            self.assertIn(marker.lower(), recovery.lower())
+        preservation = (ROOT / "docs/installation-workflows/preservation.md").read_text()
+        for marker in ("## Three-way comparison", "original installed distribution/package baseline",
+                       "actual current canonical installation", "incoming distribution/package",
+                       "content identity, file type and mode", "unknown ownership"):
+            self.assertIn(marker.lower(), preservation.lower())
+        publication = (ROOT / "docs/installation-workflows/publication.md").read_text()
+        for marker in ("## Existing canonical installation upgrade",
+                       "already discovered canonical installation branch",
+                       "expected-head/non-force", "do not force"):
+            self.assertIn(marker.lower(), publication.lower())
+        shared = (ROOT / "docs/installation-workflows/shared-workflow.md").read_text()
+        self.assertIn("## Practical existing-installation upgrade", shared)
+        self.assertIn("true no-op", shared.lower())
+        self.assertIn("same canonical branch", shared.lower())
+        for name in ("human-workflow", "agent-workflow"):
+            route = (ROOT / "docs/installation-workflows" / (name + ".md")).read_text()
+            self.assertIn("shared-workflow.md#practical-existing-installation-upgrade", route)
+
+
     def test_portable_installation_illustrative_records(self):
         base = ROOT / "docs/examples"
         source, plan, installed = (

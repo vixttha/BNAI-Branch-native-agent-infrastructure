@@ -1,6 +1,6 @@
 # Human installation workflow
 
-Use accessible authorized repository interfaces; no terminal, local machine or provider is required. Follow [shared responsibilities](shared-workflow.md), and review the [plan](installation-plan.md) before any mutation.
+Use accessible authorized repository interfaces; no terminal, local machine or provider is required. Follow [shared responsibilities](shared-workflow.md), and review the [plan](installation-plan.md) before any mutation. For an existing installation, use the same [shared in-place upgrade route](shared-workflow.md#practical-existing-installation-upgrade); the browser interface must still provide an actually safe publication method or the affected mutation stops.
 
 ## GitHub browser walkthrough (illustrative, not executed)
 

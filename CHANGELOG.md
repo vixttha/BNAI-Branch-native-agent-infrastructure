@@ -1,8 +1,12 @@
 # Changelog
 
-## v0.0.0.7.2 — Permanent Installation Architecture (development candidate)
+## v0.0.0.7.3 — Independent Evolution & Upgrade Reliability (development candidate)
 
-- Clarify canonical installation identity and discover-before-initialize using existing Layer 1, discovery, identity, ownership, lifecycle and continuity contracts. Distinguish source, authorized distribution, package, documentation, installation, host, target, schema and adopter-state revisions; define evidence required before concluding verified absence and selecting initialization versus reconciliation. Issue #53 / BNAI-PIA-PLAN-001 r1 / issue #92. No installer, universal schema, registry, live adopter operation, cross-repository write or advanced qualification.
+- Clarify the exact-revision, ownership-aware in-place upgrade sequence, true no-op, compatibility/migration preconditions, expected-head non-force publication and interrupted-effect reconciliation by reusing existing lifecycle and workflow contracts. Add source-level public-runner regression coverage for supported dispositions. Issue #53 / BNAI-IUER-PLAN-001 r1 / issue #93. No upgrade engine, schema, runtime, live adopter mutation, advanced qualification or release.
+
+## v0.0.0.7.2 — Permanent Installation Architecture (integrated reference checkpoint; not a public release)
+
+- Clarify canonical installation identity and discover-before-initialize using existing Layer 1, discovery, identity, ownership, lifecycle and continuity contracts. Distinguish source, authorized distribution, package, documentation, installation, host, target, schema and adopter-state revisions; define evidence required before concluding verified absence and selecting initialization versus reconciliation. Integrated into main by fast-forward at `e73a885b48daa5917a796a6bf9894cdf6cff5b26`; actual post-integration public CI run 49906541538 passed 55/55. BNAI-PIA-PLAN-001 r1 / issue #92.
 
 ## v0.0.0.7.1 — Architectural Integrity & Refinement (integrated reference checkpoint; not a public release)
 
