@@ -1599,6 +1599,89 @@ class FoundationTests(unittest.TestCase):
         ):
             for marker in markers:
                 self.assertIn(marker, (ROOT / path).read_text())
+        methodology = (ROOT / "docs/methodology.md").read_text()
+        maturity = methodology.split("## Engineering maturity foundation", 1)[1].split("\n## ", 1)[0]
+        pillars = (
+            "Architectural Maturity",
+            "Permanent Installation Architecture",
+            "Independent Evolution & Upgrade Reliability",
+            "Operational Reliability",
+            "Engineering Refinement",
+        )
+        for pillar in pillars:
+            self.assertIn(f"**{pillar}:**", maturity)
+        for marker in (
+            "[laws](principles.md)",
+            "[installation architecture](installation/README.md)",
+            "[continuity](installation-lifecycle/continuity.md)",
+            "[portable material selection](installation-workflows/distribution-manifest.md)",
+            "[ownership-aware upgrades](installation-lifecycle/upgrades.md)",
+            "[recovery](installation-lifecycle/recovery.md)",
+            "[product evolution and long-term maintenance](#product-evolution-and-long-term-maintenance)",
+            "[bounded maintenance](installation-lifecycle/maintenance.md)",
+            "actual prerequisites, authority, affected consumers, safe execution",
+            "Reconcile partial or uncertain effects before repetition",
+            "preserve valid independent work",
+            "verify actual changed and retained state",
+            "restrict only affected operations",
+            "Source readiness is not distribution availability, installation readiness or observed operation.",
+            "Use these pillars jointly through the existing single-agent workflow.",
+            "A reference correction does not authorize adoption or changes elsewhere.",
+            "no universal layout, central registry, mandatory migration engine or synchronized releases",
+            "A reference or source-level improvement does not prove upgrade success, behavioral effectiveness or ecosystem reliability.",
+            "advanced qualification requires separate owner authority",
+        ):
+            self.assertIn(marker.lower(), maturity.lower())
+
+        for path, markers in (
+            ("docs/agent-contract/authority.md", (
+                "effective authority is the intersection",
+                "an available write tool is not authorization",
+                "a denied operation must not be bypassed through a different tool",
+            )),
+            ("docs/installation-lifecycle/verification.md", (
+                "applicable authority",
+                "current revision bindings",
+                "preservation requirements",
+                "recovery and limitations",
+                "execution safeguards",
+                "actual outcome and disposition",
+            )),
+            ("docs/installation-lifecycle/recovery.md", (
+                "read back before retry",
+                "record partial",
+                "record unknown",
+                "preserve later work",
+                "no blind retry",
+                "never silently rewind unrelated records",
+            )),
+            ("docs/installation-workflows/recovery-verification.md", (
+                "planned, blocked, no-op (verified matching intent), completed (verified authorized effects), partial, failed (observed failure) and unknown",
+                "reference checkpoint ve-01/02 only",
+                "no actual product distribution, installation, execution, interface or behavioral qualification is claimed",
+            )),
+            ("docs/installation-lifecycle/compatibility.md", (
+                "unknown",
+                "block affected upgrade",
+                "block affected changes, not unrelated authorized operations",
+            )),
+            ("docs/installation-lifecycle/upgrades.md", (
+                "routine upgrades remain on this existing canonical branch",
+                "non-force, expected-head publication",
+                "never blindly replay, force, reset, delete or rewind later work",
+                "do not create a version-named replacement branch",
+            )),
+            ("docs/adopter-conformance/evidence.md", (
+                "reference structural ci establishes reference checks, not actual adopter ve-03/04/05",
+                "same-agent assessment",
+                "not independent review",
+                "fresh-session agent behavior",
+            )),
+        ):
+            doc = (ROOT / path).read_text().lower()
+            for marker in markers:
+                self.assertIn(marker.lower(), doc)
+
 
     def test_intelligent_repository_orientation(self):
         guide = (ROOT / "docs/agent-contract/context-loading.md").read_text()
