@@ -5,13 +5,19 @@ Bind exact current/incoming distribution, installation, target and state revisio
 Apply [five ownership classes](../installation/ownership.md). Replace approved product-controlled material; preserve or explicitly migrate adopter-controlled identity, settings, records and historical evidence; reconcile joint material; regenerate appropriate derived views but retain historical receipts; revalidate external references. Where appropriate compare original distribution, current installation and incoming distribution. Distinguish local modifications, upstream changes and collisions; explicitly retain, merge, replace, migrate or separately authorize removal. Unknown baseline or ownership blocks destructive changes; no mandatory merge algorithm.
 
 ## Execution
-1. Discover and pin exact revisions; assess [compatibility](compatibility.md).
-2. Plan scope, preservation, recovery and checks; resolve conflicts.
-3. Verify authority before any write including staging.
-4. Stage when risk requires; simple authorized changes may use protected direct publication. Verify staged effects before promotion.
-5. Recheck current pins and authority; use actual non-force revision guards, serialization or transactions as applicable. Check-then-write is not atomic; a Git guard does not cover external services. If protection is unavailable, restrict to inspection.
-6. Read back actual source, installation, state and external effects; verify preservation and affected contracts.
-7. Reconcile partial or uncertain effects before retry. Failed verification is not acceptance; restrict affected operations and assess recovery.
+
+The following is the canonical sequence for an existing installation. It composes existing identity, ownership, compatibility, authority, concurrency, publication and recovery responsibilities; it is not a new lifecycle state machine or mandatory software engine.
+
+1. **Bind the existing installation.** Discover the canonical installation using [identity and discovery](../installation/README.md); confirm the adopter host/repository binding, stable installation ID, canonical branch, exact current branch head/tree, installed source/distribution/package pins where available, and relevant state revision. Routine upgrades remain on this existing canonical branch. A version change does not create a new permanent branch or installation identity.
+2. **Resolve the incoming material.** Pin the exact incoming source revision and authorized distribution/package identity, selected material, content identities, file types/modes, provenance, license/notices and compatibility requirements. Do not select a moving ref or infer authorization from a version label.
+3. **Compare the installed baseline, current installation and incoming material.** Where the original installed distribution/package baseline is available, compare all three at repository-relative path level. Distinguish upstream changes from local deviations and damage using path, exact content identity, type/mode and existing ownership classification. If the original baseline is unavailable, do not invent an upstream diff or infer that a local file is disposable; proceed only for paths whose product control and target identity are independently established. Missing required inventory or unknown ownership blocks affected writes.
+4. **Classify compatibility and migration.** Assess each affected product, state, schema, configuration, capability, interface, operating-contract and environment concern using [compatibility](compatibility.md). Satisfy explicit conditions before proceeding. A migration-required result needs its own exact source/destination state mapping, preservation, recovery, verification and applicable authority; migration is never inferred from a version label alone. Incompatible or unknown requirements block the affected change.
+5. **Preview the exact effects.** List selected additions, updates, retained items, exclusions, local deviations, conflicts, proposed removals, migrations, generated outputs and expected repository/external effects. Bind exact paths and content identities, ownership, expected current branch/state revisions, preservation references, recovery limitations, safeguards and verification. Removal and migration require their applicable authority; a preview is not permission or a receipt.
+6. **Recognize a true no-op.** If the requested incoming source/distribution/package already matches the verified installed material, the canonical identity and state bindings are current, and all applicable checks support the requested result, record a verified no-op. Do not create a commit, rewrite identical files, refresh pins, regenerate state, rerun migrations, change the canonical branch or perform incidental maintenance merely to make the operation appear active. A newer available release alone is not a reason to change a sufficient installed pin.
+7. **Authorize and protect publication.** Verify valid operation-specific authority, actual write permission, target identity, exact expected canonical branch head, relevant state revisions and all actual writers. Use a mechanically enforced expected-revision guard, real serialization, transaction or another applicable CC-01–05 safeguard. Staging is appropriate only when its intermediate state is safe and recoverable. A read-before-write check alone is not atomic; if adequate protection or safe publication cannot be established, restrict the affected operation to inspection/preparation.
+8. **Update in place.** Apply only approved changes to the existing canonical branch with non-force, expected-head publication. Preserve Git ancestry and installation identity; do not create a version-named replacement branch, reset/force-update the canonical ref, merge the installation into host main, or modify sibling installations. Keep state migrations separately scoped and verify any staged effects before promotion.
+9. **Read back and reconcile.** Inspect the actual canonical ref/head/tree, changed paths and content identities/modes, retained adopter-owned and joint material, local deviations, legal notices, history/ancestry, state references/revisions and unrelated refs. Compare actual effects to the approved preview and verify relevant postconditions. Report completed, no-op, partial, failed, blocked or unknown according to observed evidence.
+10. **Handle interruption before repetition.** If a response is lost or effects are partial/ambiguous, follow [upgrade recovery](recovery.md#interrupted-upgrade-reconciliation) and [workflow readback](../../installation-workflows/recovery-verification.md). Inspect actual state before any retry; continue only verified remaining safe work. Never blindly replay, force, reset, delete or rewind later work.
 
 Reuse [concurrency](../persistent-state/concurrency.md), [operations](../persistent-state/operations.md) and [recovery](recovery.md). No mandatory separate gates or upgrade engine. [Illustrative plan](../examples/upgrade-plan.json) and [operation](../examples/lifecycle-operation.json) have not executed.
 
@@ -26,3 +32,21 @@ Use [product evolution and long-term maintenance](../methodology.md#product-evol
 ## Decide whether change is needed
 
 Start with the current installed pin and intended operation. Compare only relevant upstream changes, actual affected contracts, rights, safety, compatibility and existing evidence. A newer version or another project's upgrade is not itself a requirement. If the current pin satisfies the task, keep it; if installed material is damaged, propose bounded repair; if a needed compatible change or relevant defect requires an upgrade, propose exact scoped changes; if necessary information or safe authority is missing, block only the affected work. Explain the reason and preserved state using existing records, not a mandatory new assessment artifact. No automatic synchronization, global release coordination or unrelated pause. Revalidate affected claims; retain valid unaffected evidence.
+
+## Regression scenarios and evidence boundary
+
+These scenarios are source-level regression coverage for the reference responsibilities. They do not execute a product updater or qualify an adopter installation.
+
+| Scenario | Required disposition |
+|---|---|
+| Clean existing installation | Resolve the existing canonical branch and exact pins; apply only approved compatible changes in place. |
+| Already-current installation | Verified true no-op; no incidental commit, file rewrite, migration or state refresh. |
+| Populated legacy workspace | Preserve adopter records, local settings, evidence, legal notices, custom files, history and unrelated content. |
+| Local modification conflict | Identify and retain the local deviation; block the affected replacement until an explicit reconciliation is authorized. |
+| Stale expected head | Reject stale publication, rediscover current state and rebuild the preview; never refresh the pin and blindly resubmit. |
+| Interrupted or ambiguous operation | Read back actual effects; classify completed, partial or unknown and continue only verified safe remaining work. |
+| Migration required | Use exact source/destination state revisions, explicit mapping, preservation and verification; do not apply twice. |
+| Unknown or incompatible requirement | Block only the affected change; preserve independently safe work. |
+| Later unrelated work exists | Preserve valid later commits and unrelated refs; no reset, force update or broad rollback. |
+
+Structural checks can verify that these dispositions remain documented. They are not mechanical tests of a universal updater; no such updater exists in BNAI.
