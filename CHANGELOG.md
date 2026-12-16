@@ -1,12 +1,12 @@
 # Changelog
 
-## v0.0.0.7.1 — Architectural Integrity & Refinement (candidate)
+## v0.0.0.7.1 — Architectural Integrity & Refinement (integrated reference checkpoint; not a public release)
 
-- Define a product-owned current adoption entry that exposes honest distribution status, exact identity and rights, current versus historical instructions, supported human/agent routes and existing safety/recovery contracts. Reconcile completed #66/#70 ownership and keep #53 separate for .7.2/.7.3. Validate against Provenistem .32 and A.R.C.H .1.7 source evidence; no external changes, live adoption or behavioral qualification. BNAI-ARI-PLAN-001 r1 / issue #90.
+- Define a product-owned current adoption entry that exposes honest distribution status, exact identity and rights, current versus historical instructions, supported human/agent routes and existing safety/recovery contracts. Reconcile completed #66/#70 ownership and keep #53 separate for .7.2/.7.3. Validate against Provenistem .32 and A.R.C.H .1.7 source evidence; no external changes, live adoption or behavioral qualification. Integrated into main by fast-forward at `7854cb5c2c2e0488aa4f92cdf5acd8af106d34ec`; actual post-integration public CI run 49902845011 passed 54/54. BNAI-ARI-PLAN-001 r1 / issue #90.
 
 ## v0.0.0.7 — Engineering Maturity Foundation (integrated reference checkpoint)
 
-- Establish five complementary maturity pillars using existing architecture; clarify ordinary permanent-branch continuity, independent upgrades, reliability and bounded refinement. Integrated into main through PR #89 with actual post-merge public CI 53/53. EMF-PLAN-001 r1 / issue #88; reference VE-01/02 only. Issue #53 remains open for detailed work; .7.1 is the current development candidate, .7.2–.7.6 remain provisional; v0.0.1 postponed. No executed adopter upgrades or qualification claims.
+- Establish five complementary maturity pillars using existing architecture; clarify ordinary permanent-branch continuity, independent upgrades, reliability and bounded refinement. Integrated into main through PR #89 with actual post-merge public CI 53/53. EMF-PLAN-001 r1 / issue #88; reference VE-01/02 only. Issue #53 remains open. v0.0.0.7.1 is the current integrated reference checkpoint; .7.2 and .7.3 are the sequential next checkpoints tracked by issues #92 and #93; .7.4–.7.6 remain conditional for reassessment after .7.3. v0.0.1 postponed. No executed adopter upgrades or qualification claims.
 
 ## v0.0.0.6.5 — Engineering Intelligence & Effectiveness Consolidation (candidate)
 
