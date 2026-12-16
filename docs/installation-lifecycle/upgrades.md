@@ -40,6 +40,7 @@ These scenarios are source-level regression coverage for the reference responsib
 | Scenario | Required disposition |
 |---|---|
 | Clean existing installation | Resolve the existing canonical branch and exact pins; apply only approved compatible changes in place. |
+| Compatible update | Apply the exact approved compatible delta to the same canonical branch after preview, authority and expected-head protection. |
 | Already-current installation | Verified true no-op; no incidental commit, file rewrite, migration or state refresh. |
 | Populated legacy workspace | Preserve adopter records, local settings, evidence, legal notices, custom files, history and unrelated content. |
 | Local modification conflict | Identify and retain the local deviation; block the affected replacement until an explicit reconciliation is authorized. |
