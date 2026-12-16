@@ -672,8 +672,8 @@ class FoundationTests(unittest.TestCase):
         upgrades = (base / "upgrades.md").read_text()
         for marker in ("canonical sequence for an existing installation",
                        "original installed distribution/package baseline",
-                       "actual current canonical installation", "true no-op",
-                       "expected-head", "non-force", "same canonical branch",
+                       "current installation", "true no-op",
+                       "expected-head", "non-force", "existing canonical branch",
                        "version-named replacement branch",
                        "## Regression scenarios and evidence boundary",
                        "source-level regression coverage"):
