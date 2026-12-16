@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.0.0.7.3 — Independent Evolution & Upgrade Reliability (development candidate)
+## v0.0.0.7.3 — Independent Evolution & Upgrade Reliability (integrated reference checkpoint; not a public release)
 
-- Clarify the exact-revision, ownership-aware in-place upgrade sequence, true no-op, compatibility/migration preconditions, expected-head non-force publication and interrupted-effect reconciliation by reusing existing lifecycle and workflow contracts. Add source-level public-runner regression coverage for supported dispositions. Issue #53 / BNAI-IUER-PLAN-001 r1 / issue #93. No upgrade engine, schema, runtime, live adopter mutation, advanced qualification or release.
+- Clarify the exact-revision, ownership-aware in-place upgrade sequence, true no-op, compatibility/migration preconditions, expected-head non-force publication and interrupted-effect reconciliation by reusing existing lifecycle and workflow contracts. Add source-level public-runner regression coverage for supported dispositions. Issue #53 / BNAI-IUER-PLAN-001 r1 / issue #93. Integrated into main at `94f3ecae857a69c6c90b13b40155db7422d930a6`; actual post-integration public CI run `49915060951` passed 56/56. Exact approved candidate snapshot retained on `foundation/v0.0.0.7.3` at `a5e6e7de8a516bd24150a704fb84b3702b467f49`. No upgrade engine, schema, runtime, live adopter mutation, advanced qualification or release.
 
 ## v0.0.0.7.2 — Permanent Installation Architecture (integrated reference checkpoint; not a public release)
 
