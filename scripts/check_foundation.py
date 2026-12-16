@@ -609,6 +609,27 @@ class FoundationTests(unittest.TestCase):
         for name in ("portable-distribution-manifest", "installation-plan", "portable-installation-manifest"):
             self.assertIn(f"](../examples/{name}.json)", read("profiles"))
 
+    def test_current_product_adoption_entry(self):
+        guide = (ROOT / "docs/installation/distribution.md").read_text()
+        section = guide.split("## Current product adoption entry", 1)[1].split(
+            "## Practical distribution preparation and adoption", 1)[0]
+        for marker in ("product-owned current adoption entry", "human-facing", "agent-facing",
+                       "no supported distribution", "immutable source revision or release asset",
+                       "historical", "no-install/read-only evaluation", "fresh installation",
+                       "existing installation", "license/reuse permissions", "compatibility",
+                       "preview", "preservation", "readback", "recovery", "does not authorize",
+                       "no universal updater", "no fixed filename",
+                       "duplicate BNAI onboarding procedure"):
+            self.assertIn(marker.lower(), section.lower())
+        workflows = (ROOT / "docs/installation-workflows/README.md").read_text()
+        self.assertIn("current product adoption entry", workflows.lower())
+        spec = (ROOT / "docs/README.md").read_text()
+        self.assertIn("current product adoption entry", spec.lower())
+        homepage = (ROOT / "README.md").read_text()
+        self.assertIn("adoption entry requirements", homepage.lower())
+        self.assertIn("the product's own current adoption entry", homepage.lower())
+
+
     def test_portable_installation_illustrative_records(self):
         base = ROOT / "docs/examples"
         source, plan, installed = (

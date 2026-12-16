@@ -27,6 +27,26 @@ If repeated, discover the existing instance and decide whether this is a no-op, 
 
 For reusable material selection and exact file identity see [Portable manifest responsibilities](../installation-workflows/distribution-manifest.md).
 
+## Current product adoption entry
+
+A BNAI-derived product that offers or intends to support independent adoption must provide a product-owned current adoption entry. It must be reachable from the product's normal human-facing project entry and agent-facing entry. One shared page may serve both audiences; separate human and agent routes may converge on the same current instructions. No fixed filename, page layout, metadata schema, registry, installer or separate onboarding procedure is required. A product that has no supported distribution may say so explicitly; honest unavailability is preferable to implying that a development source is installable.
+
+The entry lets a prospective adopter establish the actual current state before choosing an operation:
+
+| Information | Required clarification |
+|---|---|
+| Product and distribution status | Identify the product and state whether a supported official distribution exists, or whether the available material is a prerelease/candidate, source-only, retired or otherwise unavailable. Do not imply a supported release where none exists. |
+| Exact identity and provenance | Where available, identify the exact supported version, immutable source revision or release asset, artifact digest/checksum, trusted origin and relevant preparation evidence. A branch name, VERSION value or source commit alone does not prove an authorized distribution. |
+| Current versus historical guidance | Put the current supported route first. Label older versions, superseded procedures and historical evidence so they cannot be mistaken for current instructions. Retain history without routing a new adopter into an obsolete procedure. |
+| Available adoption routes | Explain no-install/read-only evaluation, fresh installation and existing-installation handling where supported. For an existing installation, direct the adopter to discover and inspect it before selecting no change, repair, upgrade, migration/conflict reconciliation or a safe stop. Explicitly identify unsupported or gated routes. |
+| Rights and prerequisites | Identify applicable license/reuse permissions, provenance, dependencies, compatibility, supported environment, target requirements and actual authorization. Public source availability or a successful development check is not a distribution grant. |
+| Human and agent entry | Provide usable human and agent routes to the same product-owned instructions and semantics. Reuse existing product onboarding and authority contracts; do not create a duplicate BNAI onboarding procedure. |
+| Safe effects and recovery | Direct the adopter to the existing product-specific material selection, preview, ownership/preservation, authorization, safe application/publication, readback, verification and recovery instructions. State material limitations and stop conditions. |
+
+The entry may link to authoritative product documents rather than repeat them. Its normal human-facing and agent-facing entry points must lead to the same current status and supported routes without requiring a private handoff, prior conversation or knowledge of development branch names. If an operation is unsupported, gated or unavailable, say so before the adopter attempts it.
+
+Discovery is navigation, not authority or evidence of an installed state. Reading an entry, finding a branch, seeing a version label or accessing source does not authorize installation, modification, activation, upgrade, merge, publication or redistribution. Do not select "latest" automatically, infer a release from a mutable ref, recreate a matching installation, overwrite adopter state or imply compatibility without evidence. Use the existing installation, lifecycle, ownership, authority and recovery contracts. No universal updater, central registry, synchronized release train, new schema, new layer or BNAI installation is required.
+
 ## Practical distribution preparation and adoption
 
 Start from an actual completed or adequately scoped reusable product, not its development ledger or a description of unimplemented functionality. Reuse [functional construction evidence](../implementation-patterns/verification.md#functional-construction-evidence), existing source distribution responsibilities and [portable manifest responsibilities](../installation-workflows/distribution-manifest.md). The following are practical applications, not a new publication process or installer.
