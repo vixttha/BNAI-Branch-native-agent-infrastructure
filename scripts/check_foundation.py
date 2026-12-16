@@ -674,7 +674,8 @@ class FoundationTests(unittest.TestCase):
                        "original installed distribution/package baseline",
                        "current installation", "true no-op",
                        "expected-head", "non-force", "existing canonical branch",
-                       "version-named replacement branch",
+                       "version-named replacement branch", "product-declared update policy",
+                       "all applicable state bindings",
                        "## Regression scenarios and evidence boundary",
                        "source-level regression coverage"):
             self.assertIn(marker.lower(), upgrades.lower())
