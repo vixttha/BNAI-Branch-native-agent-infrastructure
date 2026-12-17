@@ -63,7 +63,7 @@ Responsibilities may be satisfied by existing product records or independent hos
 | ID | Invariant |
 | --- | --- |
 | CHP-I01 | Engineering infrastructure remains independent of the harness. |
-| CHP-I02 | Host, session, installation and execution identities remain distinguishable. |
+| CHP-I02 | Host, persistent agent, installation, functional role, session and execution identities remain distinguishable. |
 | CHP-I03 | Discovery does not automatically grant activation or authority. |
 | CHP-I04 | Applicable canonical operating semantics remain preserved. |
 | CHP-I05 | Mandatory context cannot be silently omitted. |
