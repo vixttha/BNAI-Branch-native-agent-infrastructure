@@ -246,6 +246,8 @@ class FoundationTests(unittest.TestCase):
             ids = re.findall(r"^\| (" + prefix + r"\d{2}) \|", doc, re.M)
             self.assertEqual(ids, [f"{prefix}{i:02d}" for i in range(1, count + 1)])
         self.assertIn("Explicit product, persistent-agent and installation binding", doc)
+        self.assertIn("existing installation invariants", doc)
+        self.assertNotIn("ten installation invariants", doc)
         for name in ("identity", "instructions", "authority", "activation", "workflows",
                      "context-loading", "continuity", "profiles"):
             self.assertTrue((base / (name + ".md")).is_file())
