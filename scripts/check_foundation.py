@@ -674,6 +674,7 @@ class FoundationTests(unittest.TestCase):
                         "data-memory", "history-archive", "release-distribution", "experimental", "unclassified"):
             self.assertIn(f"`{purpose}`", branch_patterns)
         self.assertIn("Branch purpose, BNAI installation-discovery status", branch_patterns)
+        self.assertIn("qualification trials/fixtures", branch_patterns)
         activation = (ROOT / "docs/agent-contract/activation.md").read_text()
         self.assertIn("Agent identity and branch purpose (AIBCR-001)", activation)
         self.assertIn("block affected writes", activation)
