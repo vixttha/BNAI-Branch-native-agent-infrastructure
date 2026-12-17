@@ -642,7 +642,7 @@ class FoundationTests(unittest.TestCase):
         architecture = (ROOT / "docs/installation/README.md").read_text()
         for marker in ("| Package |", "| Agent |", "| Host repository |", "| Documentation |",
                        "semantic identities", "not a required manifest schema",
-                       "not every product defines a separate package",
+                       "not every product defines a persistent agent",
                        "Decide whether initialization is safe"):
             self.assertIn(marker, architecture)
         identity = (ROOT / "docs/installation/identity.md").read_text()
