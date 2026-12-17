@@ -44,7 +44,7 @@ Each function must be addressed in a dedicated contract. Binding can reference e
 
 ## Twelve invariants
 
-These refine, not replace, the six ecosystem laws, isolation/safety and ten installation invariants.
+These refine, not replace, the six ecosystem laws, isolation/safety and existing installation invariants.
 
 | ID | Invariant |
 |---|---|
