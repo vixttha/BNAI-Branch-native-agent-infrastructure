@@ -1,6 +1,6 @@
 # Installation discovery
 
-Foundational discovery uses authorized repository branch inspection and metadata. An optional catalog, native skill/plugin, CLI or MCP discovery interface can accelerate this but cannot override actual identity, target or permissions.
+Foundational discovery verifies **BNAI Layer 1 installations** using authorized repository branch inspection and metadata. It does not by itself discover or qualify every agent architecture in a repository. A Repo Agent home may be explicitly identified without being a BNAI installation. Classify branch purpose separately using [AIBCR-001 branch-purpose classifications](branch-patterns.md). An optional catalog, native skill/plugin, CLI or MCP discovery interface can accelerate this but cannot override actual identity, target or permissions.
 
 1. Resolve the provider-stable host repository identity where available, authorized inspection scope and intended installation identity. If the canonical branch is known, inspect that exact ref and its relevant ref-prefix collisions. If it is not known, enumerate the relevant accessible candidate refs and record complete coverage, pagination and inaccessible/unresolved portions.
 2. Resolve each candidate to its exact commit before reading entry points and metadata. A familiar branch name, catalog entry, README or VERSION value is not proof of installation identity.
@@ -14,9 +14,9 @@ Foundational discovery uses authorized repository branch inspection and metadata
 | Partial | Accessible evidence is incomplete or provenance/essential responsibilities unresolved |
 | Conflicting | Positive evidence of inconsistent identity, source, canonical ref or target binding |
 | Inaccessible | Required sources cannot be accessed or resolved sufficiently to inspect |
-| Not an installation | Sufficient positive evidence shows the branch does not meet the foundational definition |
+| Not an installation | Sufficient positive evidence shows this candidate branch does not meet the BNAI Layer 1 installation definition; this does not establish that no Repo Agent or other agent architecture exists in the repository. |
 
-Do not classify inaccessible or incomplete branches as not an installation simply because information is absent. Report observed conflicts even if other data is missing. Discovery is not security, runtime or adopter qualification and grants no write authority. A catalog is a hint; verify the actual pinned branch. No catalog on main is mandatory.
+These five outcomes classify candidate branches for BNAI installation discovery; they are not branch-purpose labels or general agent-presence classifications. Apply branch-purpose classification independently. Do not classify inaccessible or incomplete branches as not an installation simply because information is absent. Report observed conflicts even if other data is missing. Discovery is not security, runtime or adopter qualification and grants no write authority. A catalog is a hint; verify the actual pinned branch. No catalog on main is mandatory.
 
 ## Establishing verified absence
 
@@ -32,4 +32,4 @@ For the independent-product invariant, discover unfamiliar conforming branches w
 
 ## Targeted orientation in a working repository
 
-For the requested task, distinguish reusable source/distribution, installed product, project-owned catalog/workspace, development candidate and historical snapshot. A branch can contain more than one role; identify the applicable content and pin separately rather than treating its name as the product version. Resolve the actual entry point from inspectable instructions or metadata; no particular AGENTS, README, marker or manifest filename is required. Missing one marker is not absence. If needed evidence or coverage is incomplete, report partial/inaccessible rather than inventing identity or classifying absent. Do not inspect unrelated products just to satisfy an inventory. Project-local branch navigation can use role labels and real destinations; it is not a product registry or permission. No latest-version requirement follows from discovery.
+For the requested task, distinguish reusable source/distribution, installed product, project-owned catalog/workspace, development candidate and historical snapshot. A branch can have multiple explicitly declared purposes; identify the applicable roles and pin separately rather than treating its name as the product version. Resolve the actual entry point from inspectable instructions or metadata; no particular AGENTS, README, marker or manifest filename is required. A default branch or the presence of agent instructions does not alone establish a Repo Agent home. Missing one marker is not absence. If needed evidence or coverage is incomplete, report partial/inaccessible rather than inventing identity or classifying absent. Do not inspect unrelated products just to satisfy an inventory. Project-local branch navigation can use role labels and real destinations; it is not a product registry or permission. No latest-version requirement follows from discovery.
