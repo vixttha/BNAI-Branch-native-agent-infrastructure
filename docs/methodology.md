@@ -1,6 +1,6 @@
 # Design methodology
 
-BNAI is a way to design reusable project-bound engineering infrastructure, not a way to build or host an AI model. Begin with the owner's engineering problem, not an agent harness or a list of tools. This guide connects the existing [definition](definition.md), [architecture](architecture.md), [composition](composition.md) and [lifecycle](lifecycle-guide.md) into a usable design process. It is guidance, not a mandatory schema or runtime.
+BNAI is a way to design reusable project-bound engineering infrastructure, not a way to build or host an AI model. Begin with the owner's engineering problem, not an agent harness or a list of tools. This guide connects the existing [definition](definition.md), [architecture](architecture.md), [composition](composition.md) and [lifecycle](lifecycle-guide.md) into a usable design process. Apply the [Engineering Value law](principles.md#owner-established-law-engineering-value-over-version-progression) throughout: improve actual engineering outcomes, not version appearance; no change is valid when no evidence-supported gap or owner requirement exists. It is guidance, not a mandatory schema or runtime.
 
 ## Apply the methodology to actual work
 
