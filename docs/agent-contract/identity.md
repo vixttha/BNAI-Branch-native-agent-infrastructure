@@ -1,6 +1,6 @@
 # Functional specialist identity
 
-A specialist identity defines an engineering function, not a personality, AI model, credential or host registration. A product may define one role with many capabilities or several roles when responsibilities justify it.
+A specialist identity defines an engineering function, not a personality, AI model, credential or host registration. A product may define one role with many capabilities or several roles when responsibilities justify it. This guide describes functional role identity; it does not by itself establish a persistent agent architecture identity. Apply [AIBCR-001](../installation/identity.md) to distinguish Repo Agent and BNAI Branch Agent identities, installations, canonical homes, host/sessions and operation targets.
 
 | ID | Component | Purpose |
 |---|---|---|
@@ -19,9 +19,11 @@ Use the [Layer 1 identity model](../installation/identity.md) for product, distr
 
 | Concept | Meaning |
 |---|---|
-| Identity | Functional responsibility |
+| Persistent agent | Durable agent identity and declared architecture type, where one exists |
+| Functional role | Engineering responsibility being performed |
 | Model | Intelligence performing work |
 | Host | Environment supplying tools and interaction |
+| Session | Temporary execution context and assignment |
 | Capability | A selectable operation |
 | Workflow role | Temporary responsibility during a procedure |
 

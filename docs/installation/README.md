@@ -22,6 +22,7 @@ Layer 1 design guidance, not an installer, universal schema or mandatory runtime
 |---|---|
 | Reference | BNAI architectural methodology; not an installation. |
 | Product | Stable product identity and declared product version. |
+| Agent | Where a persistent agent exists: stable agent identity and declared architecture type, distinct from product, installation, functional role and execution context. |
 | Source | Product source repository and exact immutable source revision. |
 | Distribution | Authorized release/origin and exact source or artifact identity, provenance and rights. |
 | Package | Where defined: versioned selected content set, package identity and exact manifest/content digest. |
@@ -33,7 +34,7 @@ Layer 1 design guidance, not an installer, universal schema or mandatory runtime
 | State | When persistent adopter state exists: canonical location and observed revision or digest. |
 | Execution environment | Authorized host or compute, independent of architecture. |
 
-These are distinct semantic identities, not a required manifest schema or mandatory set of files; not every product defines a separate package, documentation version or schema, or maintains external state. One physical commit or artifact may satisfy more than one role when evidence proves they are identical; record the roles separately rather than infer equivalence. In particular, a source commit does not prove an authorized distribution, a package version does not identify its documentation revision, and the host repository's main revision is not the installed branch head or adopter-state revision. Use the existing [identity responsibilities](identity.md) and [discovery process](discovery.md).
+These are distinct semantic identities, not a required manifest schema or mandatory set of files; not every product defines a persistent agent, separate package, documentation version or schema, or maintains external state. One physical commit or artifact may satisfy more than one role when evidence proves they are identical; record the roles separately rather than infer equivalence. In particular, a source commit does not prove an authorized distribution, a package version does not identify its documentation revision, and the host repository's main revision is not the installed branch head or adopter-state revision. Use the existing [identity responsibilities](identity.md) and [discovery process](discovery.md). A persistent agent identity, when present, is distinct from its product, installation, functional role, model, host/session and operation target. Apply [AIBCR-001](identity.md) and the [branch-purpose classifications](branch-patterns.md); these specialize IR-01 discovery and IR-02 identity without creating a new installation responsibility or universal schema.
 
 ```mermaid
 flowchart TD
@@ -51,7 +52,7 @@ A common distribution does not share adopter state, credentials or authority. BN
 | ID | Responsibility | Required function | Illustrative artifact |
 |---|---|---|---|
 | IR-01 | Discovery | Explain purpose and operating entry points | README.md |
-| IR-02 | Identity | Bind product, distribution, installation and adopter | install-manifest.json |
+| IR-02 | Identity | Bind product, persistent agent where present, distribution, installation and adopter | install-manifest.json |
 | IR-03 | Capabilities | Versioned engineering operations or procedures | capabilities/ |
 | IR-04 | Configuration | Adopter settings, scope and authorization references | configuration/ |
 | IR-05 | Persistent state | Recoverable adopter records or durable references | state/ |
@@ -77,6 +78,7 @@ These refine the existing six laws and isolation/safety principles, not replace 
 | IA-08 | Upgrades preserve applicable adopter state and historical evidence, or explicitly migrate under approval. |
 | IA-09 | Layers 2–5 remain independently optional. |
 | IA-10 | Recoverable lifecycle and verifiable execution path. |
+| IA-11 | Persistent agent architecture identity and relevant branch purposes remain explicit and distinct from product, installation, functional role, host/session, target, discovery status and authority. |
 
 ## Lifecycle vocabulary
 
@@ -98,6 +100,7 @@ Descriptive vocabulary, not a mandatory state machine. Activation, suspension, r
 |---|---|
 | Choose topology | [Branch patterns](branch-patterns.md) |
 | Identify source and installation | [Identity](identity.md) |
+| Identify agent architecture and branch purposes | [Identity](identity.md) · [Branch patterns](branch-patterns.md) |
 | Protect adopter records | [Ownership](ownership.md) |
 | Adopt a distribution | [Distribution](distribution.md) |
 | Locate installation | [Discovery](discovery.md) |

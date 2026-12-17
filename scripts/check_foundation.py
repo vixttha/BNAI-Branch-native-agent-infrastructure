@@ -84,6 +84,8 @@ class FoundationTests(unittest.TestCase):
         for p in ("AGENTS.md", "STANDARD.md", "WORKFLOW.md", "GATE.md", "LIFECYCLE.md", "LICENSE", "NOTICE.md", "CONTRIBUTING.md", "SECURITY.md"):
             self.assertTrue((ROOT / p).is_file(), p)
         self.assertIn("PolyForm Strict License 1.0.0", (ROOT / "LICENSE").read_text())
+        self.assertIn("AIBCR-001", (ROOT / "docs/installation/README.md").read_text())
+        self.assertIn("AIBCR-001", (ROOT / "docs/development-planning/gates.md").read_text())
         self.assertIn("Head → Worker → Validate → Internal Auditor → Head", (ROOT / "WORKFLOW.md").read_text())
         self.assertIn("turn BNAI off", (ROOT / "AGENTS.md").read_text())
         self.assertIn("read-only", (ROOT / "AGENTS.md").read_text())
@@ -206,9 +208,11 @@ class FoundationTests(unittest.TestCase):
     def test_installation_architecture_inventory(self):
         base = ROOT / "docs" / "installation"
         doc = (base / "README.md").read_text()
-        for prefix, count in (("IA-D", 5), ("IR-", 8), ("IA-", 10)):
+        for prefix, count in (("IA-D", 5), ("IR-", 8), ("IA-", 11)):
             ids = re.findall(r"^\| (" + prefix + r"\d{2}) \|", doc, re.M)
             self.assertEqual(ids, [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        self.assertIn("AIBCR-001", doc)
+        self.assertIn("| Agent |", doc)
         for name in ("branch-patterns", "identity", "ownership", "distribution", "discovery", "profiles"):
             self.assertTrue((base / (name + ".md")).is_file())
             self.assertIn(f"]({name}.md)", doc)
@@ -241,6 +245,9 @@ class FoundationTests(unittest.TestCase):
         for prefix, count in (("AOC-D", 8), ("AOC-", 8), ("AOC-I", 12)):
             ids = re.findall(r"^\| (" + prefix + r"\d{2}) \|", doc, re.M)
             self.assertEqual(ids, [f"{prefix}{i:02d}" for i in range(1, count + 1)])
+        self.assertIn("Explicit product, persistent-agent and installation binding", doc)
+        self.assertIn("existing installation invariants", doc)
+        self.assertNotIn("ten installation invariants", doc)
         for name in ("identity", "instructions", "authority", "activation", "workflows",
                      "context-loading", "continuity", "profiles"):
             self.assertTrue((base / (name + ".md")).is_file())
@@ -257,6 +264,9 @@ class FoundationTests(unittest.TestCase):
         read = lambda name: (base / (name + ".md")).read_text()
         self.assertEqual(re.findall(r"^\| (ID-\d{2}) \|", read("identity"), re.M),
                          [f"ID-{i:02d}" for i in range(1, 11)])
+        self.assertIn("Persistent agent", read("identity"))
+        self.assertIn("Functional role", read("identity"))
+        self.assertIn("does not by itself establish a persistent agent architecture identity", read("identity"))
         self.assertEqual(re.findall(r"^\| (W\d) \|", read("workflows").split("Each procedure")[0], re.M),
                          [f"W{i}" for i in range(1, 6)])
         self.assertEqual(re.findall(r"^\| (T\d) —", read("context-loading"), re.M),
@@ -631,37 +641,45 @@ class FoundationTests(unittest.TestCase):
 
     def test_canonical_installation_identity_and_discover_before_initialize(self):
         architecture = (ROOT / "docs/installation/README.md").read_text()
-        for marker in ("| Package |", "| Host repository |", "| Documentation |",
+        for marker in ("| Package |", "| Agent |", "| Host repository |", "| Documentation |",
                        "semantic identities", "not a required manifest schema",
-                       "not every product defines a separate package",
+                       "not every product defines a persistent agent",
                        "Decide whether initialization is safe"):
             self.assertIn(marker, architecture)
         identity = (ROOT / "docs/installation/identity.md").read_text()
-        for marker in ("| Product |", "| Source |", "| Distribution |", "| Package |",
+        for marker in ("| Product |", "| Agent |", "| Source |", "| Distribution |", "| Package |",
                        "| Documentation |", "| Installation |", "| Host repository |",
                        "| Target |", "| Schema |", "| State |",
                        "do not collapse source", "host repository revision",
-                       "if the product defines a package", "if a supported distribution exists"):
+                       "if the product defines a package", "if a supported distribution exists", "AIBCR-001", "Repo Agent", "BNAI Branch Agent", "default branch", "does not grant authority"):
             self.assertIn(marker.lower(), identity.lower())
         discovery = (ROOT / "docs/installation/discovery.md").read_text()
-        for marker in ("provider-stable host repository identity", "exact commit",
+        for marker in ("BNAI Layer 1 installations", "provider-stable host repository identity", "exact commit",
                        "exactly one canonical active branch per installation identity", "pagination",
                        "ref-prefix collisions", "## Establishing verified absence",
                        "complete authorized enumeration", "installation identity itself is absent",
                        "proves only that the named ref is absent", "wider identity search is incomplete",
                        "do not initialize an alternate branch", "does not by itself establish",
-                       "Partial", "Inaccessible", "Conflicting"):
+                       "Partial", "Inaccessible", "Conflicting", "does not establish that no Repo Agent", "branch-purpose labels"):
             self.assertIn(marker.lower(), discovery.lower())
         initialization = (ROOT / "docs/installation-lifecycle/initialization.md").read_text()
         for marker in ("Matching canonical installation", "Verified absence",
                        "Partial or inaccessible discovery", "Conflicting identity",
                        "Branch exists but metadata", "do not initialize or recreate",
                        "expected-absence check", "complete authorized inspection has ruled out",
-                       "read back the actual host repository"):
+                       "read back the actual host repository", "does not prove that no Repo Agent"):
             self.assertIn(marker.lower(), initialization.lower())
         branch_patterns = (ROOT / "docs/installation/branch-patterns.md").read_text()
         self.assertIn("one independently maintained dedicated branch", branch_patterns)
         self.assertIn("exactly one canonical active ref", branch_patterns)
+        for purpose in ("repo-agent-home", "bnai-installation", "project-workspace", "product-tool",
+                        "data-memory", "history-archive", "release-distribution", "experimental", "unclassified"):
+            self.assertIn(f"`{purpose}`", branch_patterns)
+        self.assertIn("Branch purpose, BNAI installation-discovery status", branch_patterns)
+        self.assertIn("qualification trials/fixtures", branch_patterns)
+        activation = (ROOT / "docs/agent-contract/activation.md").read_text()
+        self.assertIn("Agent identity and branch purpose (AIBCR-001)", activation)
+        self.assertIn("block affected writes", activation)
         continuity = (ROOT / "docs/installation-lifecycle/continuity.md").read_text()
         self.assertIn("Routine maintenance or compatible upgrade", continuity)
         self.assertIn("Preserve after verified continuity and binding", continuity)
@@ -983,6 +1001,8 @@ class FoundationTests(unittest.TestCase):
                          ["Execution", "Acceptance", "Dependency", "Freshness"])
         self.assertIn("pass, fail, blocked, not-run, not-applicable", read("progress"))
         self.assertEqual(re.findall(r"^\| (G\d) \|", read("gates"), re.M), [f"G{i}" for i in range(1, 9)])
+        for marker in ("AIBCR-001", "At G1 bind", "At G3 verify", "At G4 adversarially check", "G5 accepts only evidence-backed"):
+            self.assertIn(marker, read("gates"))
         self.assertEqual(re.findall(r"^\| (Development plan|Development progress|Development acceptance) \|",
                                     read("records"), re.M),
                          ["Development plan", "Development progress", "Development acceptance"])
@@ -1189,6 +1209,11 @@ class FoundationTests(unittest.TestCase):
                     target = (base / link.split("#", 1)[0]).resolve()
                     self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), link)
         self.assertIn("not a sixth layer", overview)
+        boundaries = read("boundaries")
+        for marker in ("AIBCR-001", "Repo Agent", "BNAI Branch Agent", "not a BNAI installation", "session is not the persistent identity"):
+            self.assertIn(marker, boundaries)
+        self.assertIn("persistent agent, installation, functional role, session and execution identities", overview)
+        self.assertIn("does not establish that no Repo Agent", read("discovery-binding"))
         self.assertIn("no alternate-interface bypass", read("authority"))
         self.assertIn("never route around denial", read("execution"))
         self.assertIn("check-then-write is not atomic", read("continuity"))
