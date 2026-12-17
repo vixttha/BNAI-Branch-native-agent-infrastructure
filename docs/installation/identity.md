@@ -7,6 +7,7 @@ Identity answers what is installed, where it belongs and which exact state is be
 | Identity | Required information | Change boundary |
 |---|---|---|
 | Product | Stable product ID and declared product version | Product identity changes only for a distinct product; version changes on product evolution |
+| Agent | Where a persistent agent exists: stable agent ID, declared architecture type and namespace, and canonical home/installation binding | New independent agent identity; approved relocation preserves identity only after verified continuity |
 | Source | Where source is available: source repository identity and exact immutable source commit | Source revision changes independently of a release or installation |
 | Distribution | If a supported distribution exists: authorized origin/release, exact source or artifact identity, digest, provenance and applicable rights; otherwise record that it is unavailable | New authorized distribution selection |
 | Package | If the product defines a package: package ID/version, exact manifest or content digest and selected profile/material set | Package contents, profile or package version changes |
