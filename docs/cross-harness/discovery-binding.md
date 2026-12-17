@@ -14,6 +14,6 @@ CHP-D04; CHP-C02 Host Binding Contract. Specialize [installation discovery](../i
 | Partial | Accessible evidence incomplete or essential responsibilities unresolved |
 | Conflicting | Positive evidence of inconsistent identity, provenance, canonical ref or target |
 | Inaccessible | Required sources cannot be accessed sufficiently |
-| Not an installation | Sufficient positive evidence that foundational definition is not met |
+| Not an installation | For BNAI installation discovery, sufficient positive evidence that this candidate does not meet the BNAI Layer 1 installation definition; this does not establish that no Repo Agent or other agent architecture exists. |
 
 Inaccessible is not absent. A familiar branch name, copied manifest or a repository connector's presence is insufficient binding evidence. If the target is unclear, do not select an unrelated project or guess a pin. Preserve the actual state, seek the specific missing information, and continue only safely separable authorized inspection. Never copy foreign adopter state. See [activation](activation.md), [authority](authority.md) and [continuity](continuity.md).
