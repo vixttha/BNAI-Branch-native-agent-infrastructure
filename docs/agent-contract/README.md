@@ -49,7 +49,7 @@ These refine, not replace, the six ecosystem laws, isolation/safety and ten inst
 | ID | Invariant |
 |---|---|
 | AOC-I01 | Discoverable contract entry point. |
-| AOC-I02 | Explicit product and installation binding. |
+| AOC-I02 | Explicit product, persistent-agent and installation binding where applicable. |
 | AOC-I03 | No unauthorized permission grants. |
 | AOC-I04 | Identifiable instruction provenance and revisions. |
 | AOC-I05 | Defined procedures, responsibilities and exit criteria. |
