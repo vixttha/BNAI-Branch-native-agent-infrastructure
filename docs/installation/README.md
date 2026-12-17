@@ -52,7 +52,7 @@ A common distribution does not share adopter state, credentials or authority. BN
 | ID | Responsibility | Required function | Illustrative artifact |
 |---|---|---|---|
 | IR-01 | Discovery | Explain purpose and operating entry points | README.md |
-| IR-02 | Identity | Bind product, distribution, installation and adopter | install-manifest.json |
+| IR-02 | Identity | Bind product, persistent agent where present, distribution, installation and adopter | install-manifest.json |
 | IR-03 | Capabilities | Versioned engineering operations or procedures | capabilities/ |
 | IR-04 | Configuration | Adopter settings, scope and authorization references | configuration/ |
 | IR-05 | Persistent state | Recoverable adopter records or durable references | state/ |
