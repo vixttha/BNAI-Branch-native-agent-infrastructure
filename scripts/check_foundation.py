@@ -999,6 +999,8 @@ class FoundationTests(unittest.TestCase):
                          ["Execution", "Acceptance", "Dependency", "Freshness"])
         self.assertIn("pass, fail, blocked, not-run, not-applicable", read("progress"))
         self.assertEqual(re.findall(r"^\| (G\d) \|", read("gates"), re.M), [f"G{i}" for i in range(1, 9)])
+        for marker in ("AIBCR-001", "At G1 bind", "At G3 verify", "At G4 adversarially check", "G5 accepts only evidence-backed"):
+            self.assertIn(marker, read("gates"))
         self.assertEqual(re.findall(r"^\| (Development plan|Development progress|Development acceptance) \|",
                                     read("records"), re.M),
                          ["Development plan", "Development progress", "Development acceptance"])
