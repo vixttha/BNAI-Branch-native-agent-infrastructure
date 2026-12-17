@@ -84,9 +84,8 @@ class FoundationTests(unittest.TestCase):
         for p in ("AGENTS.md", "STANDARD.md", "WORKFLOW.md", "GATE.md", "LIFECYCLE.md", "LICENSE", "NOTICE.md", "CONTRIBUTING.md", "SECURITY.md"):
             self.assertTrue((ROOT / p).is_file(), p)
         self.assertIn("PolyForm Strict License 1.0.0", (ROOT / "LICENSE").read_text())
-        self.assertIn("AIBCR-001", (ROOT / "STANDARD.md").read_text())
-        self.assertIn("AIBCR-001", (ROOT / "AGENTS.md").read_text())
-        self.assertIn("AIBCR-001", (ROOT / "GATE.md").read_text())
+        self.assertIn("AIBCR-001", (ROOT / "docs/installation/README.md").read_text())
+        self.assertIn("AIBCR-001", (ROOT / "docs/development-planning/gates.md").read_text())
         self.assertIn("Head → Worker → Validate → Internal Auditor → Head", (ROOT / "WORKFLOW.md").read_text())
         self.assertIn("turn BNAI off", (ROOT / "AGENTS.md").read_text())
         self.assertIn("read-only", (ROOT / "AGENTS.md").read_text())
