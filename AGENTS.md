@@ -32,10 +32,8 @@ Use approved standalone lane, review branches, public GitHub-hosted CI, exact re
 
 Preserve Set 1 for README and Sets 4 and 9 for supporting docs: [strategy](docs/documentation-strategy.md). Adapt to reference scope; no README HQ installation or silent changes. Record pending evidence honestly.
 
-## Maintainer version workflow — VIB
+## Maintainer version workflow — VIB retired
 
-VIB is not required for standalone maintenance. Earlier owner selection applies only to separately authorized, compatible qualified checkpoints. [Issue #5](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/5) records blocked five-component adoption, not a blocker for the owner-approved cooperative lane. If unavailable, retired or incompatible, use the already approved alternative. No false baseline, renumbering, upstream modification, invented assignment or retroactive ledger. No standing authorization from historical plans.
-
-Only if separately authorized to assign VIB: inspect the dedicated branch at an exact revision. Verify the package source, target, baseline, ledger/handoff, open issue, compatibility and clean adoption; follow installed contract, approved criteria and exact evidence. Do not merge the dedicated VIB branch into main, copy foreign state or promote untested evidence. No parallel lane. Prior decisions and pins are [historical](MAINTAINER-HISTORY.md).
+VIB is permanently retired across the owner's ecosystem. Do not install, assign, activate, discover or invoke it; the earlier adoption proposal in [Issue #5](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/5) is superseded. Use the already-approved independent single-agent workflow and ordinary GitHub issue/version evidence. Preserve [historical decisions](MAINTAINER-HISTORY.md) without resuming or rewriting prior assignments. [Central retirement declaration](https://github.com/vixttha/Version-Issues-Hub/blob/02e6afb1e44758219aa9ecec3f9b748e7dff1689/README.md).
 
 Use methodology and GATE; exploratory reviews scoped, formal behavioral/adopter qualification requires separate owner approval. Preserve evidence and reconcile actual post-merge state before closure.
