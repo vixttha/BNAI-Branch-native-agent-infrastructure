@@ -163,3 +163,5 @@ Operation, authority, recovery and limits: Inspect → propose → authorize →
 **Construction application (illustrative):** Start with a read-only repository branch inventory and a useful proposed retirement disposition. Implement actual inventory/report procedures and only the bounded maintenance operation required by approved scope, with distinct source, actual ref and decision ownership. Verify known refs and history, incomplete coverage or protected/stale refs, exact authorized before/after mapping and recovery from uncertain effects for any permitted mutation. Retirement does not mean deletion; no default rename or main change. Complete when required inspection and any expressly scoped maintenance behavior are supported. Prepare reusable procedures and defaults without adopter ref mappings, historical receipts or authority records.
 
 Evidence status: illustrative; authorization not granted; execution not run; observed effects unknown; no actual qualification.
+
+For home selection and recovery examples see [installation homes](../installation/homes.md).

@@ -42,3 +42,5 @@ Keep each canonical installation on its own dedicated branch. Apply [Multi-Insta
 For practical installation use [Installation Workflows & Portable Manifests](../installation-workflows/README.md).
 
 For a compact end-to-end Layer 1-only design and adoption illustration, use the [minimal product walkthrough](../minimal-product-walkthrough.md). It maps all eight installation responsibilities without requiring Layers 2–5; it is not an actual installation or qualification.
+
+See the [installation home proposal](../installation/homes.md) for the dedicated, default and local profiles and their recovery checks. Existing branch requirements remain in force.

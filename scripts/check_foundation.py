@@ -143,7 +143,7 @@ class FoundationTests(unittest.TestCase):
                     validate_journeys(bad)
     def test_maintainer_version_workflow(self):
         contract = (ROOT / "AGENTS.md").read_text()
-        for required in ("Maintainer version workflow — VIB", "Verify the package source", "Do not merge the dedicated VIB branch into main", "one active Worker", "15 qualification journeys"):
+        for required in ("Maintainer version workflow — VIB", "VIB is permanently retired", "Do not install, assign, activate, discover or invoke it", "one active Worker", "15 qualification journeys"):
             self.assertIn(required, contract)
         self.assertNotIn("Version-Issues-Hub", {p.name for p in ROOT.iterdir()})
         self.assertFalse((ROOT / "ledger").exists())
@@ -1546,10 +1546,8 @@ class FoundationTests(unittest.TestCase):
         index = (ROOT / "docs/README.md").read_text()
         principles = (ROOT / "docs/principles.md").read_text()
         for text, markers in (
-            (agents, ("VIB is not required for standalone maintenance",
-                      "not a blocker for the owner-approved cooperative lane",
-                      "Only if separately authorized to assign VIB",
-                      "No standing authorization from historical plans")),
+            (agents, ("independent single-agent workflow", "ordinary GitHub issue/version evidence",
+                      "without resuming or rewriting prior assignments")),
             (gates, ("Standalone cooperative maintenance does not require VIB",
                      "not unrelated authorized work")),
             (lifecycle, ("VERSION alone does not establish acceptance, integration, stability or publication",
@@ -1960,6 +1958,19 @@ class FoundationTests(unittest.TestCase):
             self.assertIn("methodology.md#product-evolution-and-long-term-maintenance", doc)
             for marker in markers:
                 self.assertIn(marker, doc)
+
+
+class HomeProfiles(unittest.TestCase):
+    def test_profile_contract(self):
+        guide = (ROOT / "docs/installation/homes.md").read_text(encoding="utf8")
+        for profile, proof in (("dedicated", "target heads"), ("default", "live default"),
+                               ("local", "No Git")):
+            rows = [line for line in guide.splitlines() if line.startswith(f"| {profile} |")]
+            self.assertEqual(len(rows), 1)
+            self.assertIn(proof, rows[0])
+        for marker in ("Source only", "Installed", "Ready", "Active", "Blocked",
+                       "copied bindings", "expected revision", "fresh-process readback"):
+            self.assertIn(marker, guide)
 
 
 if __name__ == "__main__":

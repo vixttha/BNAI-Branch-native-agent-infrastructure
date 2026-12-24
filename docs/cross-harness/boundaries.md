@@ -38,3 +38,5 @@ BNAI installation discovery answers whether a candidate branch satisfies the BNA
 Distinguish a documented host feature, present configuration, and actual session access. A product name, marketing claim or historical session is not current evidence. Do not guess unavailable editions, versions or identities; record unknown and block only affected claims. No host description grants authority, native registration, availability or actual execution. Do not record authentication material. Use flexible representations as described in [records](records.md).
 
 Example: a connector can expose a pinned repository without a shell. It does not establish a local workspace or any specific compute availability. A workspace tool may use remote compute; inspect the actual operation context before selection. Both may consult the same installation without requiring equivalent tools.
+
+See the [installation home proposal](../installation/homes.md) for the dedicated, default and local profiles and their recovery checks. Existing branch requirements remain in force.
