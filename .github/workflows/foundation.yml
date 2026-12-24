@@ -15,3 +15,5 @@ jobs:
           persist-credentials: false
       - name: Check foundation
         run: python3 scripts/check_foundation.py
+      - name: Check disposable Git homes
+        run: python3 scripts/check_branch_homes.py

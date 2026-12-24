@@ -29,3 +29,5 @@ Run each example in an isolated fixture. Keep an unrelated file and compare its 
 | Other products | Preserve existing eligibility | Unassessed | Unassessed |
 
 Product maintainers must publish supported operations, package rights and migration procedures before general adoption. Host maintainers own binding, containment, approval and recovery tests. Reference maintainers track outstanding product inventory and cross-profile evidence in [issue 102](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/102). This proposal grants no migration, qualification or release authority.
+
+Run [the offline Git examples](../../scripts/check_branch_homes.py) with Python 3 and Git. Two temporary bare repositories simulate dedicated and non-main default homes. Tests cover source-only rejection, unrelated content, a foreign installation, target drift, branch collision and a changed default. Repository identity is synthetic. These tests make no GitHub API calls.
