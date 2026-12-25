@@ -24,7 +24,7 @@ Run each example in an isolated fixture. Keep an unrelated file and compare its 
 
 Use the three homes above as host profiles. Continue to resolve any existing branch installation with its product's current procedure. A trial demonstrates one host operation. It grants no new production profile. A dash means unsupported by this proposal pending product review. Existing procedures require a verified installation and current action authority. Source alone never qualifies.
 
-Each row assigns the next check to the named product's maintainer. The inventory starts with the [eight assessed surfaces](../qualification/v0.0.0.3.17/real-world-assessment.md), including adjacent adopters, and adds the vehicle template and pilot host. BNAI has no required central registry. Confirm the maintained set with the owner before claiming complete coverage.
+Each row assigns the next check to the named product's maintainer. The inventory starts with the [eight assessed surfaces](../qualification/v0.0.0.3.17/real-world-assessment.md), including adjacent adopters, and adds public templates and the pilot host identified through the owner’s default-branch README and AGENTS entries. BNAI has no required central registry. Confirm the maintained set with the owner before claiming complete coverage.
 
 | Product or surface | Dedicated | Default | Local | Prerequisite and next check |
 | --- | --- | --- | --- | --- |
@@ -36,7 +36,8 @@ Each row assigns the next check to the named product's maintainer. The inventory
 | Lydite | Existing procedure | — | — | Bind vault identity and distinguish stored tests from execution receipts. |
 | RepoTracelith | — | — | — | Viewer owner must bind snapshot freshness and define any independently installable component. |
 | Instructions HQ | Existing branch procedure | — | — | Verify profile activation by host readback. A Git commit alone is insufficient. |
-| A.A.V.M.T / OTTO | Existing procedure | — | — | Identify the adopted vehicle workspace and verify isolated maintenance history with synthetic data. |
+| [WaifuDex](https://github.com/vixttha/WaifuDex-Agent-Template/blob/0b4ccfeaf1aac3817f5411e5911d4ffb89cd14fa/README.md) | — | — | Orientation candidate only. Define private adoption and recovery with synthetic records before enabling a home. |
+| A.A.V.M.T / OTTO | Branch design | — | — | Identify the adopted vehicle workspace and verify isolated maintenance history with synthetic data. |
 | Kelzorithen | Test host | Test host | Windows UI and portable worker | Host maintainer owns scope checks and recovery. GitHub experiments use the CLI. |
 
 ## Reproduction and boundaries
@@ -45,6 +46,6 @@ The [host revision](https://github.com/vixttha/Kelzorithen/tree/1e1bfd410c1920f9
 
 On Windows 11 build 26300, Python 3.12.10 and Kelzorithen 0.1.0 reproduced both GitHub trees from fresh clones. Provenistem 0.0.2.32 validated IDEA-000001 linked to FEAT-000001. Code Stack 0.0.3.4 development generated a Git report and receipt. In local mode, installation revision 1 advanced to 2 on capture or folder review. Isolated processes recovered both results in a plain folder and a checkout with PATH empty and source packages absent during recovery. The folder review binds file hashes. It omits Git history and full component analysis.
 
-The [hosted matrix](https://github.com/vixttha/Kelzorithen/actions/runs/51696643264) logs platform, action, before and after revisions, source and result evidence. Runners read the public fixtures. The PC created them. The lifecycle test swaps disposable snapshots from Provenistem 0.0.2.31 and Code Stack 0.0.3.3, checks recovery, detaches, reinstalls and restores the originals. This tests data compatibility. A production upgrade command, authorized rebinding and native desktop ports remain separate work. Denied writes and interruption include fault injection. Windows tests a read-only file and junction, POSIX tests a read-only directory and symlink. Empty PATH exercises tool independence. The tests do not enforce network isolation.
+The [hosted matrix](https://github.com/vixttha/Kelzorithen/actions/runs/51696643264) logs platform, action, before and after revisions, source and result evidence. Runners read the public fixtures. The PC created them. The lifecycle test swaps disposable snapshots from Provenistem 0.0.2.31 and Code Stack 0.0.3.3, checks recovery, detaches, reinstalls and restores the originals. This tests data compatibility. A production upgrade command, authorized rebinding and native desktop ports remain separate work. Denied writes and interruption include fault injection. Windows tests a read-only file and junction, POSIX tests a read-only directory and symlink. Empty PATH exercises tool independence. Hosted jobs have network access. A separate Windows check denied Python socket calls in the worker and validator during both operations and fresh recovery. A temporary Windows directory with file and directory creation denied blocked both installs without leaving files.
 
 Run [the offline Git examples](../../scripts/check_branch_homes.py) with Python 3 and Git. Two temporary bare repositories simulate dedicated and non-main default homes. Tests cover source-only rejection, unrelated content, a foreign installation, target drift, branch collision and a changed default. Repository identity is synthetic. These tests make no GitHub API calls.
