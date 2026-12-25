@@ -11,3 +11,5 @@ Reference assessments default to read-only. Agent instructions are advisory; ind
 ## Independent products
 
 For BNAI-derived products, independence and composability mean **mutual product unawareness; automatic agent-mediated composability**. No mandatory or optional built-in peer-specific awareness in operative implementation, instructions, installation or lifecycle contracts. Ordinary external technology dependencies remain valid. Products retain independent identity, state, provenance, authority and lifecycle; their standalone operation cannot require a sibling. The authorized operating agent discovers, selects and combines relevant compatible capabilities through declared product-neutral interfaces. No automatic authority, mandatory coordinator, pairwise adapter, common runtime, registry or synchronized release. This owner-approved specialization governs interpretation of general cross-installation relationships for BNAI-derived products; see [disposition of MI-D05 and MI-I05](docs/multi-installation/dependencies.md). No behavioral claim follows from the rule.
+
+[Installation homes under review](docs/installation/homes.md)

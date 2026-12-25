@@ -41,3 +41,5 @@ Issue #30 / IPA-PLAN-001 r1. Each row is a prospective scenario definition, not 
 | IPA-S14 | Agent uses only relevant authorized products; selected multi-product task exchanges scoped data without peer edits or mandatory unrelated participants | J11, J13 | not run |
 
 Source inspection for peer-specific code/instructions/lifecycle must distinguish non-operative illustrations and project-local records from operative integration; verify both optional and mandatory paths. Static checks cannot establish semantic interoperability or actual absence of all hidden runtime coupling.
+
+See the [installation home proposal](../installation/homes.md) for the dedicated, default and local profiles and their recovery checks. Existing branch requirements remain in force.

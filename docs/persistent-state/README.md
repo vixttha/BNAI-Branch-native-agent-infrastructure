@@ -84,3 +84,5 @@ Refine the six existing laws, isolation/safety, installation and AOC invariants 
 | Choose complexity and examples | [Profiles](profiles.md) |
 
 Layer 1 holds or binds state; Layer 2 may describe operating procedures; optional Layer 3 guidance, Layer 4 CLI and Layer 5 MCP may access authorized state through existing [interfaces](../composition.md). No optional layer becomes mandatory. Actual storage enforcement, migration tooling, cross-installation transactions, visualization engines and formal qualification are outside this development checkpoint.
+
+See the [installation home proposal](../installation/homes.md) for the dedicated, default and local profiles and their recovery checks. Existing branch requirements remain in force.

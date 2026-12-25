@@ -114,3 +114,5 @@ For coexistence and cooperation of independently bound installations, see [Multi
 For practical human/agent adoption see [Installation Workflows & Portable Manifests](../installation-workflows/README.md). Existing identities, invariants and profiles remain unchanged.
 
 For assessment of applicable responsibilities use [Reusable Adopter Conformance](../adopter-conformance/README.md). Installation architecture and identity requirements remain unchanged.
+
+See the [installation home proposal](homes.md) for the dedicated, default and local profiles and their recovery checks. Existing branch requirements remain in force.

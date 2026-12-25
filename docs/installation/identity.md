@@ -57,3 +57,5 @@ BNAI remains Branch-Native Agent Infrastructure and a reference architecture, no
 A repository's default-branch setting, name, branch name, README, agent instructions, manifest or available tools alone proves neither a Repo Agent identity nor a BNAI installation. Resolve the declared identity and exact revision at its canonical location. Identity and discovery do not establish capability readiness, permission, activation or qualification.
 
 For branch-purpose labels, which are separate from BNAI installation-discovery outcomes, see [permanent branch patterns](branch-patterns.md). For the meaning of the BNAI discovery classifications, see [installation discovery](discovery.md).
+
+See the [installation home proposal](homes.md) for the dedicated, default and local profiles and their recovery checks. Existing branch requirements remain in force.
